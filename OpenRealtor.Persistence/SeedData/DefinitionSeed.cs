@@ -1,0 +1,120 @@
+﻿using Microsoft.VisualBasic;
+using OpenRealtor.Domain.Entities.Definition;
+using Shared.Dto;
+using Shared.Helper;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OpenRealtor.Domain.SeedData;
+public static class DefinitionSeed
+{
+    public static List<Definition> Data()
+    {
+        return
+        [
+            new Definition()
+            {
+                Id = DefinitionKeyModel.UserRoleKey,
+                Value = "User_Role",
+                Description = "Role of users",
+                DmlUserId = 1,
+                IsActive = true,
+                DmlType = "I",
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.UserStatusKey,
+                Value = "User_Status",
+                Description = "Status of users",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.PropertyStatusKey,
+                Value = "Property_Status_Key",
+                Description = "Property status",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.PropertyTypeKey,
+                Value = "Property_Type_Key",
+                Description = "Property type",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.PropertyListingStatusKey,
+                Value = "Property_Listening_Type_Key",
+                Description = "Property listening type",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.PropertyListingStatusKey,
+                Value = "Property_Listening_Status_Key",
+                Description = "Property listening status",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.FeatureParameterKey,
+                Value = "Feature_Parameter_Key",
+                Description = "Feature Parameter",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            }
+        ];
+    }
+}
+

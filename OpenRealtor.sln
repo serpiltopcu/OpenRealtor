@@ -1,0 +1,54 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.8.34330.188
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRealtor.Domain", "OpenRealtor.Domain\OpenRealtor.Domain.csproj", "{82A5DA4C-6F14-476F-BF54-CB1E99A0FB36}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRealtor.Persistence", "OpenRealtor.Persistence\OpenRealtor.Persistence.csproj", "{6D449A38-9928-4382-AF5A-D4DFE9333181}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRealtor.Application", "OpenRealtor.Application\OpenRealtor.Application.csproj", "{F67B05E5-4A90-4A6E-B1E3-6127D1BA4A10}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRealtor.API", "OpenRealtor.API\OpenRealtor.API.csproj", "{DA692EEF-ADE6-4B5F-BC4E-82E26BEFA909}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{099BDD35-CC11-4197-8D2B-AD9C0F72E9C4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Shared", "Shared\Shared.csproj", "{8A1D914B-C4DA-4F94-8AC2-1B444A413E3F}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{82A5DA4C-6F14-476F-BF54-CB1E99A0FB36}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{82A5DA4C-6F14-476F-BF54-CB1E99A0FB36}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{82A5DA4C-6F14-476F-BF54-CB1E99A0FB36}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{82A5DA4C-6F14-476F-BF54-CB1E99A0FB36}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6D449A38-9928-4382-AF5A-D4DFE9333181}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6D449A38-9928-4382-AF5A-D4DFE9333181}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6D449A38-9928-4382-AF5A-D4DFE9333181}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6D449A38-9928-4382-AF5A-D4DFE9333181}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F67B05E5-4A90-4A6E-B1E3-6127D1BA4A10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F67B05E5-4A90-4A6E-B1E3-6127D1BA4A10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F67B05E5-4A90-4A6E-B1E3-6127D1BA4A10}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F67B05E5-4A90-4A6E-B1E3-6127D1BA4A10}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DA692EEF-ADE6-4B5F-BC4E-82E26BEFA909}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DA692EEF-ADE6-4B5F-BC4E-82E26BEFA909}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DA692EEF-ADE6-4B5F-BC4E-82E26BEFA909}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DA692EEF-ADE6-4B5F-BC4E-82E26BEFA909}.Release|Any CPU.Build.0 = Release|Any CPU
+		{8A1D914B-C4DA-4F94-8AC2-1B444A413E3F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8A1D914B-C4DA-4F94-8AC2-1B444A413E3F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8A1D914B-C4DA-4F94-8AC2-1B444A413E3F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8A1D914B-C4DA-4F94-8AC2-1B444A413E3F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8A1D914B-C4DA-4F94-8AC2-1B444A413E3F} = {099BDD35-CC11-4197-8D2B-AD9C0F72E9C4}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {4410AA34-A1E9-425A-8EB4-A1B3C37A74D1}
+	EndGlobalSection
+EndGlobal
