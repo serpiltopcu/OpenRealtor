@@ -1,23 +1,163 @@
+using System.Reflection;
+using FluentValidation.AspNetCore;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Localization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.JsonWebTokens;
+using Microsoft.IdentityModel.Tokens;
+using Microsoft.OpenApi.Models;
+using OpenRealtor.API.Helpers.ActionFilter;
+using OpenRealtor.Application;
+using Shared.Dto;
+
 var builder = WebApplication.CreateBuilder(args);
+var services = builder.Services;
+IConfiguration configuration = new ConfigurationBuilder()
+                           // .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}.json", true, true)
+                            .AddJsonFile($"appsettings.dev.json", true, true)
+                            .AddJsonFile($"appsettings.json", true, true)
+                            .Build();
 
-// Add services to the container.
+Console.WriteLine($"ASPNETCORE_ENVIRONMENT:${Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}");
 
-builder.Services.AddControllers();
-// Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Configuration.AddConfiguration(configuration);
+builder.WebHost.ConfigureKestrel(serverOptions => { serverOptions.Limits.MaxRequestBodySize = 10 * 1024 * 1024; });
+
+services.AddControllers().AddJsonOptions(options =>
+{
+    options.JsonSerializerOptions.PropertyNamingPolicy = null;
+});
+services.AddFluentValidationAutoValidation();
+services.AddHttpContextAccessor();
+
+services.Configure<CustomTokenOption>(builder.Configuration.GetSection("TokenOption"));
+var tokenOptions = builder.Configuration.GetSection("TokenOption").Get<CustomTokenOption>();
+
+services.AddAuthentication(options =>
+{
+    options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
+    options.DefaultChallengeScheme = JwtBearerDefaults.AuthenticationScheme;
+}).AddJwtBearer(JwtBearerDefaults.AuthenticationScheme, options =>
+{
+    options.TokenValidationParameters = new TokenValidationParameters
+    {
+        ValidateIssuer = true,
+        ValidateAudience = false,
+        ValidateIssuerSigningKey = false,
+        SignatureValidator = delegate (string token, TokenValidationParameters parameters)
+        {
+            var jwt = new JsonWebToken(token); 
+            if (parameters.ValidateIssuer && parameters.ValidIssuer != jwt.Issuer)
+                return null;
+            return jwt;
+        },
+        ValidIssuer = tokenOptions.Issuer,
+        ValidAudience = tokenOptions.Audience[0],
+        RequireSignedTokens = false,
+        ClockSkew = TimeSpan.Zero
+    };
+#if DEBUG
+    options.IncludeErrorDetails = true;
+#endif
+});
+
+builder.Services.Configure<RequestLocalizationOptions>(
+    options =>
+    {
+        options.DefaultRequestCulture = new RequestCulture(culture:  "en");
+        options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async context =>
+        {
+            var cookieValueFromContext = context.Request.Cookies["langCp"];
+            if (string.IsNullOrEmpty(cookieValueFromContext))
+            {
+                return new ProviderCultureResult("en");
+            }
+            return await Task.FromResult(new ProviderCultureResult(cookieValueFromContext));
+        }));
+    });
+
+
+if ((bool)builder.Configuration.GetSection("Swagger").GetValue(typeof(bool), "UseSwagger"))
+{
+    services.AddSwaggerGen(c =>
+    {
+        c.SwaggerDoc("general", new OpenApiInfo { Title = "General API", Version = "module 1" });
+
+        c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+        {
+            Description = "Jwt auth header",
+            Name = "Authorization",
+            In = ParameterLocation.Header,
+            Type = SecuritySchemeType.ApiKey,
+            Scheme = "Bearer"
+        });
+        c.AddSecurityRequirement(new OpenApiSecurityRequirement
+                {
+                    {
+                        new OpenApiSecurityScheme
+                        {
+                            Reference = new OpenApiReference
+                            {
+                                Type = ReferenceType.SecurityScheme,
+                                Id = "Bearer"
+                            },
+                            Scheme = "oauth2",
+                            Name = "Bearer",
+                            In = ParameterLocation.Header
+                        },
+                        new List<string>()
+                    }
+                });
+
+        var baseDirectory = AppDomain.CurrentDomain.BaseDirectory;
+        var commentsFileName = Assembly.GetExecutingAssembly().GetName().Name + ".xml";
+        var commentsFile = Path.Combine(baseDirectory, commentsFileName);
+        c.IncludeXmlComments(commentsFile);
+    });
+}
+
+services.Configure<ApiBehaviorOptions>(apiBehavourOptions => apiBehavourOptions.InvalidModelStateResponseFactory = actionContext =>
+{
+    return new BadRequestObjectResult(new DefaultResponse
+    {
+        Success = false,
+        Result = 0,
+        ResultText = string.Join(",", actionContext.ModelState.Values.SelectMany(a => a.Errors).Select(x => x.ErrorMessage).ToList())
+    });
+});
+
+services.AddOpenRealtorApplication(builder.Configuration);
+
+services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
+
+services.AddMvc().AddMvcOptions(options =>
+{
+    options.Filters.Add<RequestFilterAttribute>();
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+#if DEBUG
+app.UseDeveloperExceptionPage();
+#endif
+if ((bool)builder.Configuration.GetSection("Swagger").GetValue(typeof(bool), "UseSwagger"))
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.SwaggerEndpoint("/swagger/general/swagger.json", "General API");
+    });
 }
 
-app.UseHttpsRedirection();
+app.UseCors(x => x
+   .AllowAnyOrigin()
+   .AllowAnyMethod()
+   .AllowAnyHeader());
 
+app.Use((context, next) => next(context));
+
+app.UseRouting();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

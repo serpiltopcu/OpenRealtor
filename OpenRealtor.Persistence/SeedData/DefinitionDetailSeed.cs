@@ -1,15 +1,8 @@
-﻿using Microsoft.VisualBasic;
-using OpenRealtor.Domain.Entities.Definition;
+﻿using System.Globalization;
+using OpenRealtor.Domain.Entities.Definitions;
 using Shared.Dto;
-using Shared.Helper;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace OpenRealtor.Domain.SeedData;
+namespace OpenRealtor.Persistence.SeedData;
 public static class DefinitionDetailSeed
 {
     public static List<DefinitionDetail> Data()
@@ -372,6 +365,172 @@ public static class DefinitionDetailSeed
                 Key = "HeatingType",
                 Value = "HeatingType",
                 Description = "Heating Type",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+            #endregion
+            #region DownPaymentTypeKey
+              new DefinitionDetail()
+            {
+                Id = Guid.Parse("15a8197f-4874-4387-95b4-c55b1323c055"),
+                DefinitionId = DefinitionKeyModel.DownPaymentTypeKey,
+                Key = "%",
+                Value = "%",
+                Description = "%",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+               new DefinitionDetail()
+            {
+                Id = Guid.Parse("fa890078-f593-4cc4-83d0-ca2675db9d61"),
+                DefinitionId = DefinitionKeyModel.DownPaymentTypeKey,
+                Key = "$",
+                Value = "$",
+                Description = "$",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+            #endregion
+              #region OfferStatusKey
+              new DefinitionDetail()
+            {
+                Id = Guid.Parse("0fb6b4cb-6608-4f56-a6e4-bb3204c6930d"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "Pending",
+                Value = "Pending",
+                Description = "Pending",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+               new DefinitionDetail()
+            {
+                Id = Guid.Parse("669d5182-3a9a-45e4-8f1b-b1214e4fb0ec"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "Accepted",
+                Value = "Accepted",
+                Description = "Accepted",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("9003d91b-3d82-48a9-a8e8-60502a766e3d"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "Rejected",
+                Value = "Rejected",
+                Description = "Rejected",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+            new DefinitionDetail()
+            {
+                Id = Guid.Parse("b818f3da-338f-4e1e-b651-d44b13d8c699"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "Withdrawn",
+                Value = "Withdrawn",
+                Description = "Withdrawn",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+            #endregion  
+            #region DownPaymentTypeKey
+              new DefinitionDetail()
+            {
+                Id = Guid.Parse("4bda18f9-bcd4-48b8-a77b-2e4fb01bc81a"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "M",
+                Value = "Mortgage",
+                Description = "Mortgage",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+               new DefinitionDetail()
+            {
+                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "I",
+                Value = "Inspection",
+                Description = "Inspection",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+              new DefinitionDetail()
+            {
+                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "PI",
+                Value = "Pest Inspection",
+                Description = "Pest Inspection",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },  new DefinitionDetail()
+            {
+                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "R",
+                Value = "Radon",
+                Description = "Radon",
                 IsActive = true,
                 DmlUserId = 1,
                 DmlDate = DateTime.Parse(

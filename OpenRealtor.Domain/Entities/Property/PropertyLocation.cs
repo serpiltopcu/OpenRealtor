@@ -6,20 +6,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OpenRealtor.Domain.Entities.Property
-{
+namespace OpenRealtor.Domain.Entities.Property;
 
-    public class PropertyLocation : BaseEntity
-    {
-        public long PropertyId { get; set; }
-        [ForeignKey("PropertyId")]
-        public Properties Property { get; set; }
-        /// <summary>
-        /// DECIMAL(10,7)
-        /// </summary>
-        public decimal Lat { get; set; }
-        public decimal Lng { get; set; }
-        public string Country { get; set; }
-        public string City { get; set; }
-    }
+
+public class PropertyLocation : BaseEntityOnlyDml
+{
+    public long PropertyId { get; set; }
+    [ForeignKey("PropertyId")]
+    public Properties Property { get; set; }
+    public decimal Lat { get; set; }
+    public decimal Lng { get; set; }
+    public string Country { get; set; }
+    public string City { get; set; }
 }

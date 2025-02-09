@@ -1,5 +1,5 @@
 ﻿using Microsoft.VisualBasic;
-using OpenRealtor.Domain.Entities.Definition;
+using OpenRealtor.Domain.Entities.Definitions;
 using Shared.Dto;
 using Shared.Helper;
 using System;
@@ -9,7 +9,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OpenRealtor.Domain.SeedData;
+namespace OpenRealtor.Persistence.SeedData;
 public static class DefinitionSeed
 {
     public static List<Definition> Data()
@@ -105,6 +105,48 @@ public static class DefinitionSeed
                 Id = DefinitionKeyModel.FeatureParameterKey,
                 Value = "Feature_Parameter_Key",
                 Description = "Feature Parameter",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+             new Definition()
+            {
+                Id = DefinitionKeyModel.OfferStatusKey,
+                Value = "OfferStatusKey",
+                Description = "OfferStatusKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            }, 
+            new Definition()
+            {
+                Id = DefinitionKeyModel.DownPaymentTypeKey,
+                Value = "DownPaymentTypeKey",
+                Description = "DownPaymentTypeKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.ContingencyTypeKey,
+                Value = "ContingencyTypeKey",
+                Description = "ContingencyTypeKey",
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
