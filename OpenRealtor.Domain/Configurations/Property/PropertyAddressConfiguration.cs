@@ -14,13 +14,11 @@ namespace OpenRealtor.Domain.Configurations.Property;
 
 public class PropertyAddressConfiguration(string providerName) : BaseEntityConfiguration<PropertyAddress>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<PropertyAddress> builder)
+    public override void Configure(EntityTypeBuilder<PropertyAddress> builder)
     {
         
         builder.ToTable("PropertyAddresses");
 
-         
-        builder.HasKey(pa => pa.Id);
 
         builder.HasOne(bg => bg.Property)
               .WithMany()
@@ -29,24 +27,19 @@ public class PropertyAddressConfiguration(string providerName) : BaseEntityConfi
 
         builder.Property(pa => pa.Address)
                 .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                .HasMaxLength(500);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(500), providerName));
 
         builder.Property(pa => pa.City)
                .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(pa => pa.State)
-               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(pa => pa.ZipCode)
-               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(20);
+               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
 
         builder.Property(pa => pa.Country)
-               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
     }
 }

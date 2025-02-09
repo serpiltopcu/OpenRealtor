@@ -14,13 +14,11 @@ namespace OpenRealtor.Domain.Configurations.Offers
 {
     public class OfferContingencyConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferContingency>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<OfferContingency> builder)
+        public override void Configure(EntityTypeBuilder<OfferContingency> builder)
         {
             
             builder.ToTable("OfferContingencies");
              
-            builder.HasKey(oc => oc.Id);
-
             builder.HasOne(bg => bg.Offer)
              .WithMany()
              .HasForeignKey(bg => bg.OfferId)
@@ -28,8 +26,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
 
             builder.Property(oc => oc.ContingencyTypeKey)
                    .IsRequired()
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(50);
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
         }
     }
 }

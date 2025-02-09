@@ -14,22 +14,19 @@ namespace OpenRealtor.Domain.Configurations.Users;
 
 public class BuyerGroupConfiguration(string providerName) : BaseDmlEntityConfiguration<BuyerGroup>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<BuyerGroup> builder)
+    public override void Configure(EntityTypeBuilder<BuyerGroup> builder)
     {
         
         builder.ToTable("BuyerGroups");
 
-         
-        builder.HasKey(bg => bg.Id);
-
         builder.HasOne(bg => bg.Property)
                .WithMany()
                .HasForeignKey(bg => bg.PropertyId)
-               .IsRequired();
+               .IsRequired().OnDelete(DeleteBehavior.NoAction);
 
         builder.HasOne(bg => bg.User)
                .WithMany()
                .HasForeignKey(bg => bg.UserId)
-               .IsRequired();
+               .IsRequired().OnDelete(DeleteBehavior.NoAction);
     }
 }

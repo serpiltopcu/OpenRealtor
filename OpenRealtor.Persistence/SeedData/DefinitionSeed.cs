@@ -74,7 +74,7 @@ public static class DefinitionSeed
             },
             new Definition()
             {
-                Id = DefinitionKeyModel.PropertyListingStatusKey,
+                Id = DefinitionKeyModel.PropertyListingTypeKey,
                 Value = "Property_Listening_Type_Key",
                 Description = "Property listening type",
                 DmlUserId = 1,

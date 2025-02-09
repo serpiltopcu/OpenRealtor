@@ -22,7 +22,6 @@ namespace OpenRealtor.Persistence.Services
         {
         }
 
-        // Tasarım zamanı (Design-time) için parametresiz constructor
         public OpenRealtorContext() { }
 
         public DbSet<User> Users { get; set; }
@@ -36,7 +35,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<DefinitionDetail> DefinitionDetails { get; set; }
         public DbSet<BuyerGroup> BuyerGroups { get; set; }
         public DbSet<BuyerGroupMember> BuyerGroupMembers { get; set; }
-        public DbSet<Property> Properties { get; set; }
+        public DbSet<Properties> Properties { get; set; }
         public DbSet<PropertyDetail> PropertyDetails { get; set; }
         public DbSet<PropertyFeature> PropertyFeatures { get; set; }
         public DbSet<PropertyLocation> PropertyLocations { get; set; }

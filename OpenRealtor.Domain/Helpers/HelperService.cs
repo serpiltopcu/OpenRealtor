@@ -34,9 +34,9 @@ namespace OpenRealtor.Domain.Helpers
         /// oracle, mssql, mysql, postgre
         /// </summary>
         /// <returns></returns>
-        public static  string[] GetStringType()
+        public static  string[] GetStringType(int length)
         {
-            return ["VARCHAR2", "NVARCHAR", "VARCHAR", "VARCHAR"];
+            return [$"VARCHAR2({length})", $"NVARCHAR({length})", $"VARCHAR({length})", $"VARCHAR({length})"];
         }
 
         public static  string[] GetLongStringType()

@@ -25,20 +25,17 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.HasOne(dd => dd.Definition)
                    .WithMany()
-                   .HasForeignKey(dd => dd.DefinitionId).IsRequired();
+                   .HasForeignKey(dd => dd.DefinitionId).IsRequired()  ;
 
             builder.Property(dd => dd.Key)
             .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(100);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
             builder.Property(dd => dd.Value)
             .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(500);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
-            builder.Property(dd => dd.Description).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(500);
+            builder.Property(dd => dd.Description).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(dd => dd.Order)
                    .IsRequired();
@@ -55,8 +52,7 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(e => e.DmlType)
                     .IsRequired()
-                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                    .HasMaxLength(10)
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName))
                     .HasDefaultValue("I");
         }
     }

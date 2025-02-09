@@ -15,12 +15,10 @@ namespace OpenRealtor.Domain.Configurations.Guides
 
     public class GuideDetailConfiguration(string providerName) : BaseDmlEntityConfiguration<GuideDetail>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<GuideDetail> builder)
+        public  override void Configure(EntityTypeBuilder<GuideDetail> builder)
         {
             
             builder.ToTable("GuideDetails");
-
-            builder.HasKey(gd => gd.Id);
 
             builder.HasOne(gd => gd.Guide)
                    .WithMany()
@@ -28,8 +26,7 @@ namespace OpenRealtor.Domain.Configurations.Guides
 
             builder.Property(gd => gd.Title)
                    .IsRequired()
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(100);
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
 
             builder.Property(gd => gd.Description)
@@ -38,8 +35,7 @@ namespace OpenRealtor.Domain.Configurations.Guides
             builder.Property(gd => gd.Order)
                    .IsRequired();
 
-            builder.Property(gd => gd.Icon).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(100);
+            builder.Property(gd => gd.Icon).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
         }
     }
 }

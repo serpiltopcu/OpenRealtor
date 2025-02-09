@@ -14,21 +14,19 @@ namespace OpenRealtor.Domain.Configurations.Users
 {
     public class FavouriteConfiguration(string providerName) : BaseEntityConfiguration<Favourite>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<Favourite> builder)
+        public override void Configure(EntityTypeBuilder<Favourite> builder)
         {
             
             builder.ToTable("Favourites");
              
-            builder.HasKey(f => f.Id);
 
             builder.HasOne(f => f.User)
                    .WithMany()
                    .HasForeignKey(f => f.UserId).IsRequired();
 
             builder.Property(f => f.Title)
-            .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(255);
+                   .IsRequired()
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(f => f.IsActive)
                    .IsRequired();

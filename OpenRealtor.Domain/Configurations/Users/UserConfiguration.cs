@@ -14,7 +14,7 @@ namespace OpenRealtor.Domain.Configurations.Users;
 
 public class UserConfiguration(string providerName) : BaseEntityConfiguration<User>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<User> builder)
+    public override void Configure(EntityTypeBuilder<User> builder)
     {
         base.Configure(builder);
 
@@ -22,35 +22,28 @@ public class UserConfiguration(string providerName) : BaseEntityConfiguration<Us
 
         builder.Property(u => u.Name)
                .IsRequired()
-               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.LastName)
                .IsRequired()
-               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.Email)
                .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                .HasMaxLength(255);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.PhoneNumber)
                .IsRequired()
-               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(15);
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(15), providerName));
 
         builder.Property(u => u.Password)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(255)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName))
                .IsRequired();
 
-        builder.Property(u => u.RoleTypeKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(50)
+        builder.Property(u => u.RoleTypeKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName))
                .IsRequired();
 
-        builder.Property(u => u.StatusKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(50)
+        builder.Property(u => u.StatusKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName))
                .IsRequired();
     }
 }

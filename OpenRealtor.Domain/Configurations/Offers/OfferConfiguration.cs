@@ -14,12 +14,10 @@ namespace OpenRealtor.Domain.Configurations.Offers;
 
 public class OfferConfiguration(string providerName) : BaseEntityConfiguration<Offer>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<Offer> builder)
+    public override void Configure(EntityTypeBuilder<Offer> builder)
     {
 
         builder.ToTable("Offers");
-
-        builder.HasKey(o => o.Id);
 
         builder.HasOne(bg => bg.Property)
             .WithMany()
@@ -41,8 +39,7 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
 
         builder.Property(o => o.StatusKey)
             .IsRequired()
-             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(50);
+             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(o => o.ClosingDate)
              .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
@@ -52,13 +49,11 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
 
         builder.Property(o => o.DownPaymentTypeKey)
             .IsRequired()
-              .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(50);
+              .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(o => o.DownPayment)
             .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-            .HasMaxLength(100);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
     }
 }
 

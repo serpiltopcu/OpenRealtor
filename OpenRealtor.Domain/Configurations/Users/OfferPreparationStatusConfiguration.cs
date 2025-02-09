@@ -18,8 +18,6 @@ namespace OpenRealtor.Domain.Configurations.Users
             
             builder.ToTable("OfferPreparationStatuses");
 
-            builder.HasKey(ops => ops.Id);
-
             builder.HasOne(ops => ops.User)
                    .WithMany()
                    .HasForeignKey(ops => ops.UserId).IsRequired();

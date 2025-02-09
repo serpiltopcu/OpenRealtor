@@ -13,7 +13,7 @@ namespace OpenRealtor.Domain.Configurations.Base
 {
     public class BaseDmlEntityConfiguration<T>(string providerName) : IEntityTypeConfiguration<T> where T : BaseEntityOnlyDml
     {
-        public void Configure(EntityTypeBuilder<T> builder)
+        public virtual void Configure(EntityTypeBuilder<T> builder)
         {
             builder.HasKey(e => e.Id);
 
@@ -26,8 +26,7 @@ namespace OpenRealtor.Domain.Configurations.Base
 
             builder.Property(e => e.DmlType)
                     .IsRequired()
-                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                    .HasMaxLength(10)
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName))
                     .HasDefaultValue("I");
         }
 

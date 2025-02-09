@@ -14,11 +14,10 @@ namespace OpenRealtor.Domain.Configurations.Property;
 
 public class TourRequestConfiguration(string providerName) : BaseDmlEntityConfiguration<TourRequest>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<TourRequest> builder)
+    public override void Configure(EntityTypeBuilder<TourRequest> builder)
     {
         builder.ToTable("TourRequests");
 
-        builder.HasKey(tr => tr.Id);
 
         builder.HasOne(bg => bg.Property)
               .WithMany()
@@ -36,11 +35,9 @@ public class TourRequestConfiguration(string providerName) : BaseDmlEntityConfig
 
         builder.Property(tr => tr.StatusKey)
                .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(50);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(tr => tr.Note)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(2000);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(200), providerName));
     }
 }

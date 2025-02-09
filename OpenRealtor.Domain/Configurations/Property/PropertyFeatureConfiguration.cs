@@ -14,12 +14,10 @@ namespace OpenRealtor.Domain.Configurations.Property;
 
 public class PropertyFeatureConfiguration(string providerName) : BaseEntityConfiguration<PropertyFeature>(providerName)
 {
-    public  new void Configure(EntityTypeBuilder<PropertyFeature> builder)
+    public  override void Configure(EntityTypeBuilder<PropertyFeature> builder)
     {
         
         builder.ToTable("PropertyFeatures");
-
-        builder.HasKey(pf => pf.Id);
 
         builder.HasOne(bg => bg.Property)
               .WithMany()
@@ -28,12 +26,10 @@ public class PropertyFeatureConfiguration(string providerName) : BaseEntityConfi
 
         builder.Property(pf => pf.ParameterKey)
                .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(pf => pf.ParameterValue)
                 .IsRequired()
-                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(255);
+                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
     }
 }

@@ -25,12 +25,10 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(d => d.Value)
                    .IsRequired()
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(255);
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(d => d.Description)
-                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(500);
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(d => d.IsActive)
                    .IsRequired();
@@ -44,8 +42,7 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(e => e.DmlType)
                  .IsRequired()
-                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                 .HasMaxLength(10)
+                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName))
                     .HasDefaultValue("I");
         }
     }

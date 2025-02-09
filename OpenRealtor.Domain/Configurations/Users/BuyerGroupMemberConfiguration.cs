@@ -8,26 +8,32 @@ using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Interfaces;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Users
 {
     public class BuyerGroupMemberConfiguration(string providerName) : BaseDmlEntityConfiguration<BuyerGroupMember>(providerName)
     {
-        public void Configure(EntityTypeBuilder<BuyerGroupMember> builder)
+        public override void Configure(EntityTypeBuilder<BuyerGroupMember> builder)
         {
             
             builder.ToTable("BuyerGroupMembers");
 
-             
-            builder.HasKey(bgm => bgm.Id);
-
             builder.HasOne(bgm => bgm.BuyerGroup)
                    .WithMany()
-                   .HasForeignKey(bgm => bgm.BuyerGroupId).IsRequired();
+                   .HasForeignKey(bgm => bgm.BuyerGroupId).IsRequired().OnDelete(DeleteBehavior.NoAction);
 
-            builder.HasOne(bgm => bgm.User)
-                   .WithMany()
-                   .HasForeignKey(bgm => bgm.UserId).IsRequired();
+            builder.Property(u => u.Name)
+                .IsRequired()
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
+
+            builder.Property(u => u.LastName)
+                   .IsRequired()
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
+
+            builder.Property(u => u.Email)
+                   .IsRequired()
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
         }
     }
 }

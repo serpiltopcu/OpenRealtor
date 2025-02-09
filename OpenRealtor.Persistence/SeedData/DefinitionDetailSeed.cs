@@ -511,7 +511,7 @@ public static class DefinitionDetailSeed
             },
               new DefinitionDetail()
             {
-                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                Id = Guid.Parse("1d95bb0a-012c-4495-86be-cbc6d400cf2b"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
                 Key = "PI",
                 Value = "Pest Inspection",
@@ -526,7 +526,7 @@ public static class DefinitionDetailSeed
                 DmlType = "I",
             },  new DefinitionDetail()
             {
-                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                Id = Guid.Parse("687d537f-5f84-421e-bec8-cd1877483c06"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
                 Key = "R",
                 Value = "Radon",

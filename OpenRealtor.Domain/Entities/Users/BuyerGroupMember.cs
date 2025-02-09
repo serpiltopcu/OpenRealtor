@@ -14,8 +14,8 @@ namespace OpenRealtor.Domain.Entities.Users
         public long BuyerGroupId { get; set; }
         [ForeignKey("BuyerGroupId")]
         public BuyerGroup BuyerGroup { get; set; }
-        public long UserId { get; set; }
-        [ForeignKey("UserId")]
-        public User User { get; set; }
+        public string Name { get; set; }
+        public string LastName { get; set; }
+        public string Email { get; set; }
     }
 }

@@ -14,13 +14,11 @@ namespace OpenRealtor.Domain.Configurations.Property;
 
 public class PropertyDetailConfiguration(string providerName) : BaseEntityConfiguration<PropertyDetail>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<PropertyDetail> builder)
+    public override void Configure(EntityTypeBuilder<PropertyDetail> builder)
     {
         
         builder.ToTable("PropertyDetails");
 
-         
-        builder.HasKey(pd => pd.Id);
         
         builder.HasOne(bg => bg.Property)
                .WithMany()

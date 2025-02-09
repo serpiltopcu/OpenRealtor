@@ -14,13 +14,10 @@ namespace OpenRealtor.Domain.Configurations.Offers
 {
     public class OfferDetailConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferDetail>(providerName)
     {
-        public void Configure(EntityTypeBuilder<OfferDetail> builder)
+        public override void Configure(EntityTypeBuilder<OfferDetail> builder)
         {
 
             builder.ToTable("OfferDetails");
-
-
-            builder.HasKey(od => od.Id);
 
             builder.HasOne(bg => bg.Offer)
                   .WithMany()
@@ -53,8 +50,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.Note)
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(2000);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
         }
     }
 

@@ -14,12 +14,10 @@ namespace OpenRealtor.Domain.Configurations.Guides
 {
     public class GuideDetailAttachmentConfiguration(string providerName) : BaseDmlEntityConfiguration<GuideDetailAttachment>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<GuideDetailAttachment> builder)
+        public  override void Configure(EntityTypeBuilder<GuideDetailAttachment> builder)
         {
             
             builder.ToTable("GuideDetailAttachments");
-
-            builder.HasKey(gda => gda.Id);
 
             builder.HasOne(gda => gda.GuideDetail)
                    .WithMany()
@@ -27,16 +25,13 @@ namespace OpenRealtor.Domain.Configurations.Guides
 
             builder.Property(gda => gda.FileName)
             .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(255);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(gda => gda.FileUrl)
-                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(500);
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(500), providerName));
 
             builder.Property(gda => gda.FileType)
-                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-                   .HasMaxLength(50);
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(gda => gda.FileSize)
                    .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetVarBinaryType(), providerName));

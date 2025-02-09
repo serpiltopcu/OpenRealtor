@@ -14,14 +14,12 @@ namespace OpenRealtor.Domain.Configurations.Property;
 
 public class PropertyLocationConfiguration(string providerName) : BaseDmlEntityConfiguration<PropertyLocation>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<PropertyLocation> builder)
+    public override void Configure(EntityTypeBuilder<PropertyLocation> builder)
     {
         
         builder.ToTable("PropertyLocations");
 
          
-        builder.HasKey(pl => pl.Id);
-
         builder.HasOne(bg => bg.Property)
               .WithMany()
               .HasForeignKey(bg => bg.PropertyId)
@@ -37,13 +35,11 @@ public class PropertyLocationConfiguration(string providerName) : BaseDmlEntityC
 
         builder.Property(pl => pl.Country)
                .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(pl => pl.City)
                .IsRequired()
-                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
-               .HasMaxLength(100);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
     }
 }
 
