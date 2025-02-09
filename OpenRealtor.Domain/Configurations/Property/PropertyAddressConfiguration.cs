@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
-public class PropertyAddressConfiguration(IHelperService helperService) : BaseEntityConfiguration<PropertyAddress>(helperService)
+public class PropertyAddressConfiguration(string providerName) : BaseEntityConfiguration<PropertyAddress>(providerName)
 {
     public new void Configure(EntityTypeBuilder<PropertyAddress> builder)
     {
@@ -29,24 +29,24 @@ public class PropertyAddressConfiguration(IHelperService helperService) : BaseEn
 
         builder.Property(pa => pa.Address)
                 .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                 .HasMaxLength(500);
 
         builder.Property(pa => pa.City)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(100);
 
         builder.Property(pa => pa.State)
-               .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(100);
 
         builder.Property(pa => pa.ZipCode)
-               .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(20);
 
         builder.Property(pa => pa.Country)
-               .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+               .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(100);
     }
 }

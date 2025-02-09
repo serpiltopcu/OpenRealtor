@@ -8,10 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Base;
 using Microsoft.EntityFrameworkCore.Storage;
 using OpenRealtor.Domain.Interfaces;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Base
 {
-    public class BaseEntityConfiguration<T>(IHelperService helperService) : IEntityTypeConfiguration<T> where T : BaseEntity
+    public class BaseEntityConfiguration<T>(string providerName) : IEntityTypeConfiguration<T> where T : BaseEntity
     {
         public void Configure(EntityTypeBuilder<T> builder)
         {
@@ -19,21 +20,21 @@ namespace OpenRealtor.Domain.Configurations.Base
 
             builder.Property(e => e.CreatedDate)
                     .IsRequired()
-                    .HasDefaultValueSql(helperService.GetCurrentTimestampFunction());
+                    .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.CreatedByUserId)
                    .IsRequired();
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
-                    .HasDefaultValueSql(helperService.GetCurrentTimestampFunction());
+                    .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)
                     .IsRequired();
 
             builder.Property(e => e.DmlType)
                     .IsRequired()
-                    .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                     .HasMaxLength(10)
                     .HasDefaultValue("I");
         }

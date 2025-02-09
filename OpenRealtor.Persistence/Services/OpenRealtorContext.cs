@@ -15,14 +15,11 @@ using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Persistence.Services
 {
-    public class OpenRealtorContext : DbContext
+    public class OpenRealtorContext : DbContext, IOpenRealtorContext
     {
-        private readonly IHelperService _helperService;
-
-        public OpenRealtorContext(DbContextOptions<OpenRealtorContext> options, IHelperService helperService)
+        public OpenRealtorContext(DbContextOptions<OpenRealtorContext> options)
             : base(options)
         {
-            _helperService = helperService;
         }
 
         // Tasarım zamanı (Design-time) için parametresiz constructor
@@ -50,26 +47,29 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            modelBuilder.ApplyConfiguration(new UserConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new OfferConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new FavouriteConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new FavouriteDetailConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new GuideConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new GuideDetailConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new GuideDetailAttachmentConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new DefinitionConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new DefinitionDetailConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new BuyerGroupConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new BuyerGroupMemberConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new PropertiesConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new PropertyDetailConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new PropertyFeatureConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new PropertyLocationConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new PropertyAddressConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new TourRequestConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new OfferContingencyConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new OfferDetailConfiguration(_helperService));
-            modelBuilder.ApplyConfiguration(new OfferPreparationStatusConfiguration(_helperService));
+            var providerName = this.Database.ProviderName;
+
+
+            modelBuilder.ApplyConfiguration(new UserConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new FavouriteConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new FavouriteDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new GuideConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new GuideDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new GuideDetailAttachmentConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new DefinitionConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new DefinitionDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new BuyerGroupConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new BuyerGroupMemberConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new PropertiesConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new PropertyDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new PropertyFeatureConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new PropertyLocationConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new PropertyAddressConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new TourRequestConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferContingencyConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferPreparationStatusConfiguration(providerName));
 
             #region SeedData
             modelBuilder.Entity<Definition>().HasData(SeedData.DefinitionSeed.Data());

@@ -7,11 +7,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Property;
+using OpenRealtor.Domain.Helpers;
 using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
-public class PropertyFeatureConfiguration(IHelperService helperService) : BaseEntityConfiguration<PropertyFeature>(helperService)
+public class PropertyFeatureConfiguration(string providerName) : BaseEntityConfiguration<PropertyFeature>(providerName)
 {
     public  new void Configure(EntityTypeBuilder<PropertyFeature> builder)
     {
@@ -27,12 +28,12 @@ public class PropertyFeatureConfiguration(IHelperService helperService) : BaseEn
 
         builder.Property(pf => pf.ParameterKey)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(100);
 
         builder.Property(pf => pf.ParameterValue)
                 .IsRequired()
-                 .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(255);
     }
 }

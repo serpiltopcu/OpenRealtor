@@ -13,7 +13,7 @@ using OpenRealtor.Domain.Configurations.Base;
 namespace OpenRealtor.Domain.Configurations.Guides
 {
 
-    public class GuideConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<Guide>(helperService)
+    public class GuideConfiguration(string providerName) : BaseDmlEntityConfiguration<Guide>(providerName)
     {
         public new void Configure(EntityTypeBuilder<Guide> builder)
         {
@@ -24,12 +24,12 @@ namespace OpenRealtor.Domain.Configurations.Guides
 
             builder.Property(g => g.Title)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
             .HasMaxLength(100);
 
             builder.Property(g => g.Description)
                 .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(500);
 
             builder.Property(g => g.Order)

@@ -8,10 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Interfaces;
 using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Offers
 {
-    public class OfferDetailConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<OfferDetail>(helperService)
+    public class OfferDetailConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferDetail>(providerName)
     {
         public void Configure(EntityTypeBuilder<OfferDetail> builder)
         {
@@ -28,31 +29,31 @@ namespace OpenRealtor.Domain.Configurations.Offers
 
             builder.Property(od => od.LoanApplicationDate)
                    .IsRequired()
-                     .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.LoanCommitmentDate)
                    .IsRequired()
-                      .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+                      .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.InspectionDate)
                    .IsRequired()
-                      .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+                      .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.InspectionRevokeDate)
-                   .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.DefectAllowanceDate)
-                   .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.PestInspectionDate)
-                   .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()))
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                    .IsRequired();
 
             builder.Property(od => od.PestInspectionRevokeDate)
-                   .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(od => od.Note)
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(2000);
         }
     }

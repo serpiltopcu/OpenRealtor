@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Configurations.Base;
 namespace OpenRealtor.Domain.Configurations.Users;
 
 
-public class BuyerGroupConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<BuyerGroup>(helperService)
+public class BuyerGroupConfiguration(string providerName) : BaseDmlEntityConfiguration<BuyerGroup>(providerName)
 {
     public new void Configure(EntityTypeBuilder<BuyerGroup> builder)
     {

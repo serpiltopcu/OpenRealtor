@@ -7,11 +7,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Property;
+using OpenRealtor.Domain.Helpers;
 using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
-public class PropertyLocationConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<PropertyLocation>(helperService)
+public class PropertyLocationConfiguration(string providerName) : BaseDmlEntityConfiguration<PropertyLocation>(providerName)
 {
     public new void Configure(EntityTypeBuilder<PropertyLocation> builder)
     {
@@ -28,20 +29,20 @@ public class PropertyLocationConfiguration(IHelperService helperService) : BaseD
 
         builder.Property(pl => pl.Lat)
                .IsRequired()
-                   .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(10, 7)));
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(10, 7), providerName));
 
         builder.Property(pl => pl.Lng)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(10, 7)));
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(10, 7), providerName));
 
         builder.Property(pl => pl.Country)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(100);
 
         builder.Property(pl => pl.City)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                .HasMaxLength(100);
     }
 }

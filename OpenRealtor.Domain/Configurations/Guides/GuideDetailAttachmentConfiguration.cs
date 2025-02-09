@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Guides
 {
-    public class GuideDetailAttachmentConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<GuideDetailAttachment>(helperService)
+    public class GuideDetailAttachmentConfiguration(string providerName) : BaseDmlEntityConfiguration<GuideDetailAttachment>(providerName)
     {
         public new void Configure(EntityTypeBuilder<GuideDetailAttachment> builder)
         {
@@ -23,23 +23,23 @@ namespace OpenRealtor.Domain.Configurations.Guides
 
             builder.HasOne(gda => gda.GuideDetail)
                    .WithMany()
-                   .HasForeignKey(gda => gda.GuideDetailId);
+                   .HasForeignKey(gda => gda.GuideDetailId).IsRequired();
 
             builder.Property(gda => gda.FileName)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(255);
 
             builder.Property(gda => gda.FileUrl)
-                   .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(500);
 
             builder.Property(gda => gda.FileType)
-                   .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(50);
 
             builder.Property(gda => gda.FileSize)
-                   .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetVarBinaryType()));
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetVarBinaryType(), providerName));
 
             builder.Property(gda => gda.Order)
                    .IsRequired();

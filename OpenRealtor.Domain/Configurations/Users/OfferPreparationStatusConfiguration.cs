@@ -11,7 +11,7 @@ using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Configurations.Users
 {
-    public class OfferPreparationStatusConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<OfferPreparationStatus>(helperService)
+    public class OfferPreparationStatusConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferPreparationStatus>(providerName)
     {
         public void Configure(EntityTypeBuilder<OfferPreparationStatus> builder)
         {
@@ -22,7 +22,7 @@ namespace OpenRealtor.Domain.Configurations.Users
 
             builder.HasOne(ops => ops.User)
                    .WithMany()
-                   .HasForeignKey(ops => ops.UserId);
+                   .HasForeignKey(ops => ops.UserId).IsRequired();
 
             builder.Property(ops => ops.HasPreApproval)
                    .IsRequired();

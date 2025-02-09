@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Users
 {
-    public class FavouriteConfiguration(IHelperService helperService) : BaseEntityConfiguration<Favourite>(helperService)
+    public class FavouriteConfiguration(string providerName) : BaseEntityConfiguration<Favourite>(providerName)
     {
         public new void Configure(EntityTypeBuilder<Favourite> builder)
         {
@@ -23,11 +23,11 @@ namespace OpenRealtor.Domain.Configurations.Users
 
             builder.HasOne(f => f.User)
                    .WithMany()
-                   .HasForeignKey(f => f.UserId);
+                   .HasForeignKey(f => f.UserId).IsRequired();
 
             builder.Property(f => f.Title)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
             .HasMaxLength(255);
 
             builder.Property(f => f.IsActive)

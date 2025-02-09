@@ -25,7 +25,7 @@ public abstract class DesignTimeDbContextFactoryBase<TContext> : IDesignTimeDbCo
 
     private TContext Create(string basePath, string environment)
     {
-
+        environment = "dev";
         var configuration = new ConfigurationBuilder()
             .SetBasePath(basePath)
             .AddJsonFile("appsettings.json")
@@ -34,7 +34,6 @@ public abstract class DesignTimeDbContextFactoryBase<TContext> : IDesignTimeDbCo
             .Build();
 
         CurrentDatabase = configuration.GetConnectionString("CurrentDatabase");
-        var helperService = new HelperService();
         var connectionString = configuration.GetConnectionString(CurrentDatabase);
 
 

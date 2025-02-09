@@ -8,10 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Interfaces;
 using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
-public class PropertyDetailConfiguration(IHelperService helperService) : BaseEntityConfiguration<PropertyDetail>(helperService)
+public class PropertyDetailConfiguration(string providerName) : BaseEntityConfiguration<PropertyDetail>(providerName)
 {
     public new void Configure(EntityTypeBuilder<PropertyDetail> builder)
     {
@@ -39,10 +40,10 @@ public class PropertyDetailConfiguration(IHelperService helperService) : BaseEnt
 
         builder.Property(pd => pd.LotSize)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(10, 2)));
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(10, 2), providerName));
 
         builder.Property(pd => pd.SquareSize)
                .IsRequired()
-                     .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(10, 2)));
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(10, 2), providerName));
     }
 }

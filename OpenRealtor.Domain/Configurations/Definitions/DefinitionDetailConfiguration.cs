@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Interfaces;
 namespace OpenRealtor.Domain.Configurations.Definitions
 {
 
-    public class DefinitionDetailConfiguration(IHelperService helperService) : IEntityTypeConfiguration<DefinitionDetail>
+    public class DefinitionDetailConfiguration(string providerName) : IEntityTypeConfiguration<DefinitionDetail>
     {
         public void Configure(EntityTypeBuilder<DefinitionDetail> builder)
         {
@@ -25,19 +25,19 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.HasOne(dd => dd.Definition)
                    .WithMany()
-                   .HasForeignKey(dd => dd.DefinitionId);
+                   .HasForeignKey(dd => dd.DefinitionId).IsRequired();
 
             builder.Property(dd => dd.Key)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(100);
 
             builder.Property(dd => dd.Value)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(500);
 
-            builder.Property(dd => dd.Description).HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+            builder.Property(dd => dd.Description).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(500);
 
             builder.Property(dd => dd.Order)
@@ -48,14 +48,14 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
-                    .HasDefaultValueSql(helperService.GetCurrentTimestampFunction());
+                    .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)
                     .IsRequired();
 
             builder.Property(e => e.DmlType)
                     .IsRequired()
-                    .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                     .HasMaxLength(10)
                     .HasDefaultValue("I");
         }

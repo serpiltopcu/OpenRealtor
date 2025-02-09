@@ -11,7 +11,7 @@ using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Configurations.Users
 {
-    public class BuyerGroupMemberConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<BuyerGroupMember>(helperService)
+    public class BuyerGroupMemberConfiguration(string providerName) : BaseDmlEntityConfiguration<BuyerGroupMember>(providerName)
     {
         public void Configure(EntityTypeBuilder<BuyerGroupMember> builder)
         {
@@ -23,11 +23,11 @@ namespace OpenRealtor.Domain.Configurations.Users
 
             builder.HasOne(bgm => bgm.BuyerGroup)
                    .WithMany()
-                   .HasForeignKey(bgm => bgm.BuyerGroupId);
+                   .HasForeignKey(bgm => bgm.BuyerGroupId).IsRequired();
 
             builder.HasOne(bgm => bgm.User)
                    .WithMany()
-                   .HasForeignKey(bgm => bgm.UserId);
+                   .HasForeignKey(bgm => bgm.UserId).IsRequired();
         }
     }
 }

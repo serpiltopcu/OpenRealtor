@@ -7,27 +7,26 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Base;
 using OpenRealtor.Domain.Interfaces;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Base
 {
-    public class BaseDmlEntityConfiguration<T>(IHelperService helperService) : IEntityTypeConfiguration<T> where T : BaseEntityOnlyDml
+    public class BaseDmlEntityConfiguration<T>(string providerName) : IEntityTypeConfiguration<T> where T : BaseEntityOnlyDml
     {
-        
-
         public void Configure(EntityTypeBuilder<T> builder)
         {
             builder.HasKey(e => e.Id);
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
-                    .HasDefaultValueSql(helperService.GetCurrentTimestampFunction());
+                    .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)
                     .IsRequired();
 
             builder.Property(e => e.DmlType)
                     .IsRequired()
-                    .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                     .HasMaxLength(10)
                     .HasDefaultValue("I");
         }

@@ -12,11 +12,11 @@ namespace OpenRealtor.Domain.Configurations.Definitions
     using OpenRealtor.Domain.Helpers;
     using OpenRealtor.Domain.Interfaces;
 
-    public class DefinitionConfiguration(IHelperService helperService) : IEntityTypeConfiguration<Definition>
+    public class DefinitionConfiguration(string providerName) : IEntityTypeConfiguration<Definition>
     {
         public void Configure(EntityTypeBuilder<Definition> builder)
         {
-            
+          
             builder.ToTable("Definitions");
 
             builder.HasKey(d => d.Id);
@@ -25,11 +25,11 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(d => d.Value)
                    .IsRequired()
-                   .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(255);
 
             builder.Property(d => d.Description)
-                    .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(500);
 
             builder.Property(d => d.IsActive)
@@ -37,14 +37,14 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
-                  .HasDefaultValueSql(helperService.GetCurrentTimestampFunction());
+                  .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)
                     .IsRequired();
 
             builder.Property(e => e.DmlType)
                  .IsRequired()
-                 .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                  .HasMaxLength(10)
                     .HasDefaultValue("I");
         }

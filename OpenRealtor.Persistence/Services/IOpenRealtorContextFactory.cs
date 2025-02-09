@@ -8,10 +8,10 @@ using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Persistence.Services;
 
-public class IOpenRealtorContextFactory(IHelperService helperService) : DesignTimeDbContextFactoryBase<OpenRealtorContext>
+public class IOpenRealtorContextFactory : DesignTimeDbContextFactoryBase<OpenRealtorContext>
 {
     protected override OpenRealtorContext CreateNewInstance(DbContextOptions<OpenRealtorContext> options)
     {
-        return new OpenRealtorContext(options, helperService);
+        return new OpenRealtorContext(options);
     }
 }

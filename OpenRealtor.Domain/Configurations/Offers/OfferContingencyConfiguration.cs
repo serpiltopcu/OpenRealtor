@@ -8,10 +8,11 @@ using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Interfaces;
 using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Offers
 {
-    public class OfferContingencyConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<OfferContingency>(helperService)
+    public class OfferContingencyConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferContingency>(providerName)
     {
         public new void Configure(EntityTypeBuilder<OfferContingency> builder)
         {
@@ -27,7 +28,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
 
             builder.Property(oc => oc.ContingencyTypeKey)
                    .IsRequired()
-                   .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(), providerName))
                    .HasMaxLength(50);
         }
     }

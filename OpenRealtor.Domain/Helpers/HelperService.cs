@@ -3,13 +3,11 @@ using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Helpers
 {
-    public class HelperService(DbContext context) : IHelperService
+    public static   class HelperService
     {
-        private readonly string _databaseProvider = context.Database.ProviderName;
-
-        public string GetCurrentTimestampFunction()
+        public static  string GetCurrentTimestampFunction(string provider)
         {
-            return _databaseProvider switch
+            return provider switch
             {
                 "Microsoft.EntityFrameworkCore.SqlServer" => "GETDATE()",          // SQL Server
                 "Oracle.EntityFrameworkCore" => "SYSDATE",                          // Oracle
@@ -20,9 +18,9 @@ namespace OpenRealtor.Domain.Helpers
         }
 
 
-        public string GetColumnType(string[] types)
+        public static  string GetColumnType(string[] types, string provider)
         {
-            return _databaseProvider switch
+            return provider switch
             {
                 "Oracle.EntityFrameworkCore" => types[0],
                 "Microsoft.EntityFrameworkCore.SqlServer" => types[1],
@@ -36,32 +34,32 @@ namespace OpenRealtor.Domain.Helpers
         /// oracle, mssql, mysql, postgre
         /// </summary>
         /// <returns></returns>
-        public string[] GetStringType()
+        public static  string[] GetStringType()
         {
             return ["VARCHAR2", "NVARCHAR", "VARCHAR", "VARCHAR"];
         }
 
-        public string[] GetLongStringType()
+        public static  string[] GetLongStringType()
         {
             return ["CLOB", "NVARCHAR(MAX)", "LONGTEXT", "TEXT"];
         }
 
-        public string[] GetDecimalType(int p, int s)
+        public static  string[] GetDecimalType(int p, int s)
         {
             return [$"NUMBER({p},{s})", $"DECIMAL({p},{s})", $"DECIMAL({p},{s})", $"DECIMAL({p},{s})"];
         }
 
-        public string[] GetDatetimeType()
+        public static  string[] GetDatetimeType()
         {
             return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "DATETIME"];
         }
 
-        public string[] GetTimestampType()
+        public static  string[] GetTimestampType()
         {
             return ["TIMESTAMP(7)", "DATETIME2(7)", "DATETIME(6)", "TIMESTAMPTZ"];
         }
 
-        public string[] GetVarBinaryType()
+        public static  string[] GetVarBinaryType()
         {
             return ["VARBINARY(MAX)", "BLOB", "LONGBLOB", "BYTEA"];
         }
