@@ -12,11 +12,11 @@ using System.Threading.Tasks;
 namespace OpenRealtor.Persistence.SeedData;
 public static class DefinitionSeed
 {
-    public static List<DefinitionLog> Data()
+    public static List<Definition> Data()
     {
         return
         [
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.UserRoleKey,
                 Value = "User_Role",
@@ -30,7 +30,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.UserStatusKey,
                 Value = "User_Status",
@@ -44,7 +44,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.PropertyStatusKey,
                 Value = "Property_Status_Key",
@@ -58,7 +58,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.PropertyTypeKey,
                 Value = "Property_Type_Key",
@@ -72,7 +72,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.PropertyListingTypeKey,
                 Value = "Property_Listening_Type_Key",
@@ -86,7 +86,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.PropertyListingStatusKey,
                 Value = "Property_Listening_Status_Key",
@@ -100,7 +100,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.FeatureParameterKey,
                 Value = "Feature_Parameter_Key",
@@ -114,7 +114,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-             new DefinitionLog()
+             new Definition()
             {
                 Id = DefinitionKeyModel.OfferStatusKey,
                 Value = "OfferStatusKey",
@@ -128,7 +128,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             }, 
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.DownPaymentTypeKey,
                 Value = "DownPaymentTypeKey",
@@ -142,7 +142,7 @@ public static class DefinitionSeed
                     DateTimeStyles.None
                     )
             },
-            new DefinitionLog()
+            new Definition()
             {
                 Id = DefinitionKeyModel.ContingencyTypeKey,
                 Value = "ContingencyTypeKey",

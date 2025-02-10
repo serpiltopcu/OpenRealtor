@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 using OpenRealtor.Domain.Entities.Base;
 using OpenRealtor.Domain.Entities.Logs.BaseLog;
 
-namespace OpenRealtor.Domain.Entities.Logs.OfferLogs;
+namespace OpenRealtor.Domain.Entities.Logs.OfferLogs
 {
     public class OfferDetailLog : BaseLogEntityOnlyDml
     {
