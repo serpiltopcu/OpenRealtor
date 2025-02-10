@@ -16,7 +16,7 @@ namespace OpenRealtor.Domain.Configurations.Users
     {
         public override void Configure(EntityTypeBuilder<BuyerGroupMember> builder)
         {
-            
+            base.Configure(builder);
             builder.ToTable("BuyerGroupMembers");
 
             builder.HasOne(bgm => bgm.BuyerGroup)

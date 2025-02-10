@@ -13,7 +13,7 @@ public class DefinitionDetail
 
     public Guid DefinitionId { get; set; }
     [ForeignKey("DefinitionId")]
-    public Definition Definition { get; set; }
+    public DefinitionLog Definition { get; set; }
     public string Key { get; set; }
     public string Value { get; set; }
     public string Description { get; set; }

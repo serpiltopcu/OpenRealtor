@@ -8,30 +8,31 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace OpenRealtor.Persistence.Migrations.mssql
 {
     /// <inheritdoc />
-    public partial class openrealtor2 : Migration
+    public partial class openrealtor : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.CreateTable(
-                name: "Agent",
+                name: "Agents",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Name = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Phone = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    OfficeName = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Name = table.Column<string>(type: "NVARCHAR(200)", nullable: false),
+                    Phone = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
+                    Email = table.Column<string>(type: "NVARCHAR(200)", nullable: false),
+                    OfficeName = table.Column<string>(type: "NVARCHAR(200)", nullable: false),
+                    MlsId = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Agent", x => x.Id);
+                    table.PrimaryKey("PK_Agents", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -61,8 +62,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     Description = table.Column<string>(type: "NVARCHAR(500)", nullable: false),
                     Order = table.Column<short>(type: "smallint", nullable: false),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -83,9 +84,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     RoleTypeKey = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
                     StatusKey = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
                     DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
@@ -108,18 +109,18 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     ListingTypeKey = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
                     AgentId = table.Column<long>(type: "bigint", nullable: true),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Properties", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Properties_Agent_AgentId",
+                        name: "FK_Properties_Agents_AgentId",
                         column: x => x.AgentId,
-                        principalTable: "Agent",
+                        principalTable: "Agents",
                         principalColumn: "Id");
                 });
 
@@ -161,8 +162,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     Order = table.Column<short>(type: "smallint", nullable: false),
                     Icon = table.Column<string>(type: "NVARCHAR(100)", nullable: true),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -186,10 +187,10 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     UserId1 = table.Column<long>(type: "bigint", nullable: true),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -218,7 +219,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     HasInitialDeposit = table.Column<bool>(type: "bit", nullable: false),
                     HideOfferPage = table.Column<bool>(type: "bit", nullable: false),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
                     DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
@@ -242,8 +243,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     UserId = table.Column<long>(type: "bigint", nullable: false),
                     UserId1 = table.Column<long>(type: "bigint", nullable: true),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -282,10 +283,10 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     DownPayment = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
                     UserId1 = table.Column<long>(type: "bigint", nullable: true),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -322,10 +323,10 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     ZipCode = table.Column<string>(type: "NVARCHAR(20)", nullable: false),
                     Country = table.Column<string>(type: "NVARCHAR(100)", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -351,10 +352,10 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     LotSize = table.Column<decimal>(type: "DECIMAL(10,2)", nullable: false),
                     SquareSize = table.Column<decimal>(type: "DECIMAL(10,2)", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -377,10 +378,10 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     ParameterKey = table.Column<string>(type: "NVARCHAR(100)", nullable: false),
                     ParameterValue = table.Column<string>(type: "NVARCHAR(250)", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlUserId = table.Column<long>(type: "bigint", nullable: true),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: true),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlUserId = table.Column<long>(type: "bigint", nullable: false),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -405,8 +406,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     Country = table.Column<string>(type: "NVARCHAR(100)", nullable: false),
                     City = table.Column<string>(type: "NVARCHAR(100)", nullable: false),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -429,10 +430,10 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     UserId = table.Column<long>(type: "bigint", nullable: false),
                     RequestDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false),
                     StatusKey = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
-                    Note = table.Column<string>(type: "NVARCHAR(200)", nullable: true),
+                    Note = table.Column<string>(type: "NVARCHAR(2000)", nullable: true),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -464,8 +465,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     FileSize = table.Column<string>(type: "BLOB", nullable: false),
                     Order = table.Column<short>(type: "smallint", nullable: false),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -488,9 +489,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     PropertyId = table.Column<long>(type: "bigint", nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
-                    CreatedDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
+                    CreatedDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
                     DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
@@ -522,8 +523,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     Email = table.Column<string>(type: "NVARCHAR(100)", nullable: false),
                     UserId = table.Column<long>(type: "bigint", nullable: true),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -549,8 +550,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     OfferId = table.Column<long>(type: "bigint", nullable: false),
                     ContingencyTypeKey = table.Column<string>(type: "NVARCHAR(50)", nullable: false),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -579,8 +580,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     PestInspectionRevokeDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false),
                     Note = table.Column<string>(type: "NVARCHAR(2000)", nullable: true),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    DmlType = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    DmlDate = table.Column<DateTime>(type: "DATETIME2(0)", nullable: false, defaultValueSql: "GETDATE()"),
+                    DmlType = table.Column<string>(type: "NVARCHAR(10)", nullable: false, defaultValue: "I")
                 },
                 constraints: table =>
                 {
@@ -840,7 +841,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                 name: "Users");
 
             migrationBuilder.DropTable(
-                name: "Agent");
+                name: "Agents");
         }
     }
 }

@@ -16,6 +16,7 @@ public class TourRequestConfiguration(string providerName) : BaseDmlEntityConfig
 {
     public override void Configure(EntityTypeBuilder<TourRequest> builder)
     {
+        base.Configure(builder);
         builder.ToTable("TourRequests");
 
 
@@ -38,6 +39,6 @@ public class TourRequestConfiguration(string providerName) : BaseDmlEntityConfig
                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(tr => tr.Note)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(200), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
     }
 }

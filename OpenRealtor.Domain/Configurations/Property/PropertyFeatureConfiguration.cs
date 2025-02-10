@@ -16,7 +16,7 @@ public class PropertyFeatureConfiguration(string providerName) : BaseEntityConfi
 {
     public  override void Configure(EntityTypeBuilder<PropertyFeature> builder)
     {
-        
+        base.Configure(builder);
         builder.ToTable("PropertyFeatures");
 
         builder.HasOne(bg => bg.Property)

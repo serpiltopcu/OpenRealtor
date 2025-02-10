@@ -16,7 +16,7 @@ public class PropertyDetailConfiguration(string providerName) : BaseEntityConfig
 {
     public override void Configure(EntityTypeBuilder<PropertyDetail> builder)
     {
-        
+        base.Configure(builder);
         builder.ToTable("PropertyDetails");
 
         

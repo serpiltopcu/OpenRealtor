@@ -635,10 +635,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("NVARCHAR(500)");
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -667,10 +672,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("NVARCHAR(MAX)");
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -704,10 +714,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -756,15 +771,24 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<string>("DownPayment")
@@ -821,10 +845,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("NVARCHAR(50)");
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -851,10 +880,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("DATETIME2(0)");
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -902,32 +936,49 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<string>("Email")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(200)");
+
+                    b.Property<string>("MlsId")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(50)");
 
                     b.Property<string>("Name")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(200)");
 
                     b.Property<string>("OfficeName")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(200)");
 
                     b.Property<string>("Phone")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(50)");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Agent");
+                    b.ToTable("Agents", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Property.Properties", b =>
@@ -945,19 +996,28 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("NVARCHAR(MAX)");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<string>("ListingStatusKey")
@@ -1014,15 +1074,24 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<long>("PropertyId")
@@ -1055,15 +1124,24 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<decimal>("LotSize")
@@ -1103,15 +1181,24 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<string>("ParameterKey")
@@ -1149,10 +1236,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("NVARCHAR(100)");
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -1182,16 +1274,21 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
 
                     b.Property<string>("Note")
-                        .HasColumnType("NVARCHAR(200)");
+                        .HasColumnType("NVARCHAR(2000)");
 
                     b.Property<long>("PropertyId")
                         .HasColumnType("bigint");
@@ -1224,10 +1321,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -1264,10 +1366,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long>("DmlUserId")
                         .HasColumnType("bigint");
@@ -1308,15 +1415,24 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
-                        .HasColumnType("datetime2");
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
-                        .HasColumnType("datetime2");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
-                        .HasColumnType("nvarchar(max)");
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
 
                     b.Property<long?>("DmlUserId")
+                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<bool>("IsActive")
@@ -1354,13 +1470,13 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
+                        .HasColumnType("DATETIME2(0)")
                         .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
+                        .HasColumnType("DATETIME2(0)")
                         .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
@@ -1401,7 +1517,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
+                        .HasColumnType("DATETIME2(0)")
                         .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")
@@ -1446,13 +1562,13 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
+                        .HasColumnType("DATETIME2(0)")
                         .HasDefaultValueSql("GETDATE()");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("datetime2")
+                        .HasColumnType("DATETIME2(0)")
                         .HasDefaultValueSql("GETDATE()");
 
                     b.Property<string>("DmlType")

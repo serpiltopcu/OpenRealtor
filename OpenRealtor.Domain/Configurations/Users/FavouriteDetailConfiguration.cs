@@ -15,7 +15,7 @@ namespace OpenRealtor.Domain.Configurations.Users
     {
         public void Configure(EntityTypeBuilder<FavouriteDetail> builder)
         {
-            
+            base.Configure(builder);
             builder.ToTable("FavouriteDetails");
 
             builder.HasOne(fd => fd.Favourite)

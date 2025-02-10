@@ -15,7 +15,7 @@ namespace OpenRealtor.Domain.Configurations.Users
     {
         public void Configure(EntityTypeBuilder<OfferPreparationStatus> builder)
         {
-            
+            base.Configure(builder);
             builder.ToTable("OfferPreparationStatuses");
 
             builder.HasOne(ops => ops.User)

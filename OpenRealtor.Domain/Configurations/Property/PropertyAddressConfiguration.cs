@@ -16,7 +16,7 @@ public class PropertyAddressConfiguration(string providerName) : BaseEntityConfi
 {
     public override void Configure(EntityTypeBuilder<PropertyAddress> builder)
     {
-        
+        base.Configure(builder);
         builder.ToTable("PropertyAddresses");
 
 

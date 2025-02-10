@@ -13,5 +13,6 @@ namespace OpenRealtor.Domain.Entities.Property
         public string Phone { get; set; }
         public string Email { get; set; }
         public string OfficeName { get; set; }
+        public string MlsId { get; set; }
     }
 }

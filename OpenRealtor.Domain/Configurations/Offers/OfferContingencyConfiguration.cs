@@ -16,7 +16,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
     {
         public override void Configure(EntityTypeBuilder<OfferContingency> builder)
         {
-            
+            base.Configure(builder);
             builder.ToTable("OfferContingencies");
              
             builder.HasOne(bg => bg.Offer)

@@ -16,6 +16,7 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
 {
     public override void Configure(EntityTypeBuilder<Offer> builder)
     {
+        base.Configure(builder);
 
         builder.ToTable("Offers");
 

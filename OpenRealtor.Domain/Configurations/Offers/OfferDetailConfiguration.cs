@@ -16,6 +16,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
     {
         public override void Configure(EntityTypeBuilder<OfferDetail> builder)
         {
+            base.Configure(builder);
 
             builder.ToTable("OfferDetails");
 

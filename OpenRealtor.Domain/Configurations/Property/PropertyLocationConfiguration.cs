@@ -16,7 +16,8 @@ public class PropertyLocationConfiguration(string providerName) : BaseDmlEntityC
 {
     public override void Configure(EntityTypeBuilder<PropertyLocation> builder)
     {
-        
+        base.Configure(builder);
+
         builder.ToTable("PropertyLocations");
 
          

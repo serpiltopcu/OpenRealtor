@@ -16,7 +16,7 @@ public class BuyerGroupConfiguration(string providerName) : BaseDmlEntityConfigu
 {
     public override void Configure(EntityTypeBuilder<BuyerGroup> builder)
     {
-        
+        base.Configure(builder);
         builder.ToTable("BuyerGroups");
 
         builder.HasOne(bg => bg.Property)

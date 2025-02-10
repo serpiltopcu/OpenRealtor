@@ -19,6 +19,7 @@ namespace OpenRealtor.Domain.Configurations.Base
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)

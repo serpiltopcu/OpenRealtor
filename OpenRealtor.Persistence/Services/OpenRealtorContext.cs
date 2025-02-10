@@ -24,6 +24,7 @@ namespace OpenRealtor.Persistence.Services
 
         public OpenRealtorContext() { }
 
+        public DbSet<Agent> Agents { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Offer> Offers { get; set; }
         public DbSet<Favourite> Favourites { get; set; }
@@ -31,8 +32,8 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<Guide> Guides { get; set; }
         public DbSet<GuideDetail> GuideDetails { get; set; }
         public DbSet<GuideDetailAttachment> GuideDetailAttachments { get; set; }
-        public DbSet<Definition> Definitions { get; set; }
-        public DbSet<DefinitionDetail> DefinitionDetails { get; set; }
+        public DbSet<DefinitionLog> Definitions { get; set; }
+        public DbSet<DefinitionDetailLog> DefinitionDetails { get; set; }
         public DbSet<BuyerGroup> BuyerGroups { get; set; }
         public DbSet<BuyerGroupMember> BuyerGroupMembers { get; set; }
         public DbSet<Properties> Properties { get; set; }
@@ -44,11 +45,14 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<OfferContingency> OfferContingencies { get; set; }
         public DbSet<OfferDetail> OfferDetails { get; set; }
         public DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
+        public DbSet<EmailHistory> EmailHistories { get; set; }
+        public DbSet<SmsValidation> SmsValidations { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             var providerName = this.Database.ProviderName;
 
 
+            modelBuilder.ApplyConfiguration(new AgentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new FavouriteConfiguration(providerName));
@@ -69,10 +73,12 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new OfferContingencyConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferDetailConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferPreparationStatusConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new EmailHistoryConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new SmsValidationConfiguration(providerName));
 
             #region SeedData
-            modelBuilder.Entity<Definition>().HasData(SeedData.DefinitionSeed.Data());
-            modelBuilder.Entity<DefinitionDetail>().HasData(SeedData.DefinitionDetailSeed.Data());
+            modelBuilder.Entity<DefinitionLog>().HasData(SeedData.DefinitionSeed.Data());
+            modelBuilder.Entity<DefinitionDetailLog>().HasData(SeedData.DefinitionDetailSeed.Data());
             #endregion
 
             base.OnModelCreating(modelBuilder);

@@ -16,7 +16,7 @@ namespace OpenRealtor.Domain.Configurations.Guides
     {
         public  override void Configure(EntityTypeBuilder<GuideDetailAttachment> builder)
         {
-            
+            base.Configure(builder);
             builder.ToTable("GuideDetailAttachments");
 
             builder.HasOne(gda => gda.GuideDetail)
