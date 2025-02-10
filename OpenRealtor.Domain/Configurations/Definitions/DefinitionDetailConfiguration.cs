@@ -12,9 +12,9 @@ using OpenRealtor.Domain.Interfaces;
 namespace OpenRealtor.Domain.Configurations.Definitions
 {
 
-    public class DefinitionDetailConfiguration(string providerName) : IEntityTypeConfiguration<DefinitionDetailLog>
+    public class DefinitionDetailConfiguration(string providerName) : IEntityTypeConfiguration<DefinitionDetail>
     {
-        public void Configure(EntityTypeBuilder<DefinitionDetailLog> builder)
+        public void Configure(EntityTypeBuilder<DefinitionDetail> builder)
         {
             
             builder.ToTable("DefinitionDetails");
