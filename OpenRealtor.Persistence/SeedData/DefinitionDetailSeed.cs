@@ -409,8 +409,8 @@ public static class DefinitionDetailSeed
                 DmlType = "I",
             },
             #endregion
-              #region OfferStatusKey
-              new DefinitionDetail()
+            #region OfferStatusKey
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("0fb6b4cb-6608-4f56-a6e4-bb3204c6930d"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
@@ -426,7 +426,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-               new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("669d5182-3a9a-45e4-8f1b-b1214e4fb0ec"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
@@ -442,7 +442,6 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-
                 new DefinitionDetail()
             {
                 Id = Guid.Parse("9003d91b-3d82-48a9-a8e8-60502a766e3d"),
@@ -459,7 +458,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-            new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("b818f3da-338f-4e1e-b651-d44b13d8c699"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
@@ -477,7 +476,7 @@ public static class DefinitionDetailSeed
             },
             #endregion  
             #region DownPaymentTypeKey
-              new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("4bda18f9-bcd4-48b8-a77b-2e4fb01bc81a"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
@@ -493,7 +492,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-               new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
@@ -509,7 +508,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-              new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("1d95bb0a-012c-4495-86be-cbc6d400cf2b"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
@@ -524,7 +523,8 @@ public static class DefinitionDetailSeed
                     DateTimeStyles.None
                     ),
                 DmlType = "I",
-            },  new DefinitionDetail()
+            },
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("687d537f-5f84-421e-bec8-cd1877483c06"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
@@ -540,6 +540,56 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
+            #endregion
+            #region MessageStatusKey
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("4060629c-8e71-4222-b693-19f5af5f67e7"),
+                DefinitionId = DefinitionKeyModel.MessageStatusKey,
+                Key = "S",
+                Value = "Send",
+                Description = "Send",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("6ab186f2-421e-4ddc-992a-ba6ebb020571"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "D",
+                Value = "Delivered",
+                Description = "Delivered",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("8e4ac985-659b-42d4-8cc3-474fe9ca3441"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "R",
+                Value = "Read",
+                Description = "Read",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            }
             #endregion
         ];
     }

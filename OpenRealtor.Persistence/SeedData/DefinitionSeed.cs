@@ -155,6 +155,20 @@ public static class DefinitionSeed
                     new CultureInfo("tr-TR"),
                     DateTimeStyles.None
                     )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.MessageStatusKey,
+                Value = "MessageStatusKey",
+                Description = "MessageStatusKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
             }
         ];
     }

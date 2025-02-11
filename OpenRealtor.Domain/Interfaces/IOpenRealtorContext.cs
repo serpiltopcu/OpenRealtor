@@ -17,12 +17,12 @@ using OpenRealtor.Domain.Entities.Logs.UserLogss;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Logs.GuideLogs;
 using OpenRealtor.Domain.Logs.UserLogs;
+using OpenRealtor.Domain.Entities.Messages;
 
 namespace OpenRealtor.Domain.Interfaces
 {
     public interface IOpenRealtorContext
     {
-        DbSet<Agent> Agents { get; set; }
         DbSet<User> Users { get; set; }
         DbSet<Offer> Offers { get; set; }
         DbSet<Favourite> Favourites { get; set; }
@@ -44,7 +44,9 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<OfferDetail> OfferDetails { get; set; }
         DbSet<EmailHistory> EmailHistories { get; set; }
         DbSet<SmsValidation> SmsValidations { get; set; }
-
+        DbSet<Message> Messages { get; set; }
+        DbSet<MessageDetail> MessageDetails { get; set; }
+        
         #region Logs
         DbSet<AgentLog> AgentLogs { get; set; }
         DbSet<UserLog> UserLogs { get; set; }
@@ -67,6 +69,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<OfferContingencyLog> OfferContingencuLogs { get; set; }
         DbSet<OfferDetailLog> OfferDetailLogs { get; set; }
         #endregion
+        
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
         DatabaseFacade Database { get; }
         int SaveChanges();

@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text;
 using FluentValidation.AspNetCore;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
@@ -54,6 +55,7 @@ services.AddAuthentication(options =>
         ValidIssuer = tokenOptions.Issuer,
         ValidAudience = tokenOptions.Audience[0],
         RequireSignedTokens = false,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenOptions.Issuer)),
         ClockSkew = TimeSpan.Zero
     };
 #if DEBUG

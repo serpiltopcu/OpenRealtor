@@ -7,6 +7,7 @@ using OpenRealtor.Domain.Configurations.Log.GuideLogs;
 using OpenRealtor.Domain.Configurations.Log.OfferLogs;
 using OpenRealtor.Domain.Configurations.Logs.PropertyLogs;
 using OpenRealtor.Domain.Configurations.Logs.UserLogs;
+using OpenRealtor.Domain.Configurations.Messages;
 using OpenRealtor.Domain.Configurations.Offers;
 using OpenRealtor.Domain.Configurations.Property;
 using OpenRealtor.Domain.Configurations.Users;
@@ -17,6 +18,7 @@ using OpenRealtor.Domain.Entities.Logs.GuideLogs;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
 using OpenRealtor.Domain.Entities.Logs.UserLogss;
+using OpenRealtor.Domain.Entities.Messages;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Entities.Users;
@@ -35,7 +37,6 @@ namespace OpenRealtor.Persistence.Services
 
         public OpenRealtorContext() { }
 
-        public DbSet<Agent> Agents { get; set; }
         public DbSet<User> Users { get; set; }
         public DbSet<Offer> Offers { get; set; }
         public DbSet<Favourite> Favourites { get; set; }
@@ -58,6 +59,8 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
         public DbSet<EmailHistory> EmailHistories { get; set; }
         public DbSet<SmsValidation> SmsValidations { get; set; }
+        public DbSet<Message> Messages { get; set; }
+        public DbSet<MessageDetail> MessageDetails { get; set; }
 
         #region Logs
         public DbSet<AgentLog> AgentLogs { get; set; }
@@ -85,8 +88,6 @@ namespace OpenRealtor.Persistence.Services
         {
             var providerName = this.Database.ProviderName;
 
-
-            modelBuilder.ApplyConfiguration(new AgentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new FavouriteConfiguration(providerName));
@@ -109,6 +110,8 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new OfferPreparationStatusConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EmailHistoryConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new SmsValidationConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new MessageConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new MessageDetailConfiguration(providerName));
 
             #region Logs 
 

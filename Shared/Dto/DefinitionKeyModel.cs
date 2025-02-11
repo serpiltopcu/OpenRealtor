@@ -11,6 +11,7 @@ namespace Shared.Dto
     {
         public static readonly Guid UserRoleKey = Guid.Parse("5ff7dba7-7a23-400c-ac28-4291dbdf4cbb");
         public static readonly Guid UserStatusKey = Guid.Parse("2e7597ab-7cfc-4492-b8b2-30256e239ac7");
+        public static readonly Guid MessageStatusKey = Guid.Parse("b35277ba-1448-4612-aba0-92a95b31f32a");
         public static readonly Guid PropertyStatusKey = Guid.Parse("ea8c3d59-2397-4866-b16b-20e3f2136b7a");
         public static readonly Guid PropertyListingStatusKey = Guid.Parse("fece1639-b07c-46df-a5ba-714322fc4905");
         public static readonly Guid PropertyListingTypeKey = Guid.Parse("2ce179b8-2602-46ea-9ea7-bb9c0dcaa821");
