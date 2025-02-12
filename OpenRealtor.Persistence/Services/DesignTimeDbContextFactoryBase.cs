@@ -1,10 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Design;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using OpenRealtor.Domain.Helpers;
-using System;
-using System.IO;
 
 namespace OpenRealtor.Persistence.Services;
 
@@ -16,8 +12,8 @@ public abstract class DesignTimeDbContextFactoryBase<TContext> : IDesignTimeDbCo
     public TContext CreateDbContext(string[] args)
     {
         var basePath = Directory.GetCurrentDirectory() + string.Format("{0}..{0}OpenRealtor.API", Path.DirectorySeparatorChar);
-       
-        return Create(basePath,  Environment.GetEnvironmentVariable(asp_environment));
+
+        return Create(basePath, Environment.GetEnvironmentVariable(asp_environment));
     }
 
     protected abstract TContext CreateNewInstance(DbContextOptions<TContext> options);

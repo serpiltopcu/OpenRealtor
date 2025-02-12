@@ -1,20 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Messages;
-using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Messages;
 
 public class MessageDetailConfiguration(string providerName) : IEntityTypeConfiguration<MessageDetail>
 {
-    public  void Configure(EntityTypeBuilder<MessageDetail> builder)
+    public void Configure(EntityTypeBuilder<MessageDetail> builder)
     {
 
         builder.ToTable("MessageDetails");
@@ -39,7 +32,7 @@ public class MessageDetailConfiguration(string providerName) : IEntityTypeConfig
         builder.Property(pa => pa.Text)
                .IsRequired()
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(500), providerName));
-    
+
         builder.Property(pa => pa.StatusKey)
               .IsRequired()
               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));

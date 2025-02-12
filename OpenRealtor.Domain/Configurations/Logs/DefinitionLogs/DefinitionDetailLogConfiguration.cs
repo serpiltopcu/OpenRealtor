@@ -1,14 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
-using OpenRealtor.Domain.Entities.Definitions;
-using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
 using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Log.DefinitionLogs
 {
@@ -17,14 +10,14 @@ namespace OpenRealtor.Domain.Configurations.Log.DefinitionLogs
     {
         public void Configure(EntityTypeBuilder<DefinitionDetailLog> builder)
         {
-            
+
             builder.ToTable("DefinitionDetails");
 
             builder.HasKey(dd => dd.Id);
 
             builder.Property(dd => dd.Id).ValueGeneratedNever();
 
-            builder.Property(dd => dd.DefinitionId).IsRequired()  ;
+            builder.Property(dd => dd.DefinitionId).IsRequired();
 
             builder.Property(dd => dd.Key)
             .IsRequired()

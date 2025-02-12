@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
+﻿namespace OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
 
 public class DefinitionLog
 {

@@ -1,11 +1,8 @@
-﻿using Microsoft.EntityFrameworkCore;
-using OpenRealtor.Domain.Interfaces;
-
-namespace OpenRealtor.Domain.Helpers
+﻿namespace OpenRealtor.Domain.Helpers
 {
-    public static   class HelperService
+    public static class HelperService
     {
-        public static  string GetCurrentTimestampFunction(string provider)
+        public static string GetCurrentTimestampFunction(string provider)
         {
             return provider switch
             {
@@ -18,7 +15,7 @@ namespace OpenRealtor.Domain.Helpers
         }
 
 
-        public static  string GetColumnType(string[] types, string provider)
+        public static string GetColumnType(string[] types, string provider)
         {
             return provider switch
             {
@@ -34,32 +31,32 @@ namespace OpenRealtor.Domain.Helpers
         /// oracle, mssql, mysql, postgre
         /// </summary>
         /// <returns></returns>
-        public static  string[] GetStringType(int length)
+        public static string[] GetStringType(int length)
         {
             return [$"VARCHAR2({length})", $"NVARCHAR({length})", $"VARCHAR({length})", $"VARCHAR({length})"];
         }
 
-        public static  string[] GetLongStringType()
+        public static string[] GetLongStringType()
         {
             return ["CLOB", "NVARCHAR(MAX)", "LONGTEXT", "TEXT"];
         }
 
-        public static  string[] GetDecimalType(int p, int s)
+        public static string[] GetDecimalType(int p, int s)
         {
             return [$"NUMBER({p},{s})", $"DECIMAL({p},{s})", $"DECIMAL({p},{s})", $"DECIMAL({p},{s})"];
         }
 
-        public static  string[] GetDatetimeType()
+        public static string[] GetDatetimeType()
         {
             return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "DATETIME"];
         }
 
-        public static  string[] GetTimestampType()
+        public static string[] GetTimestampType()
         {
             return ["TIMESTAMP(7)", "DATETIME2(7)", "DATETIME(6)", "TIMESTAMPTZ"];
         }
 
-        public static  string[] GetVarBinaryType()
+        public static string[] GetVarBinaryType()
         {
             return ["VARBINARY(MAX)", "BLOB", "LONGBLOB", "BYTEA"];
         }

@@ -3,7 +3,7 @@ using OpenRealtor.Domain.Entities.Base;
 
 namespace OpenRealtor.Domain.Entities.Users
 {
-    public class OfferPreparationStatus: BaseEntityOnlyDml
+    public class OfferPreparationStatus : BaseEntityOnlyDml
     {
         public long UserId { get; set; }
         [ForeignKey("UserId")]

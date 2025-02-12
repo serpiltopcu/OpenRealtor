@@ -1,4 +1,7 @@
-﻿using Microsoft.AspNetCore.Identity;
+﻿using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Domain.Entities.Users;
@@ -6,21 +9,14 @@ using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
-using Shared.Services;
-using System;
-using System.Collections.Generic;
-using System.IdentityModel.Tokens.Jwt;
-using System.Linq;
-using System.Security.Claims;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Services
 {
-    public class TokenService(IOpenRealtorContext context, ICurrentUserService currentUserService, CustomTokenOption tokenOption) : ITokenService
+    public class TokenService(IOpenRealtorContext context, ICurrentUserService currentUserService) : ITokenService
     {
         public TokenDto CreateToken(string userId, string name)
         {
+            CustomTokenOption tokenOption = new();
             var tokenExpiration = DateTime.Now.AddMinutes(tokenOption.TokenExpiration);
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8
                            .GetBytes(tokenOption.SecurityKey));

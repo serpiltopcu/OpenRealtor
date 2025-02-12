@@ -1,5 +1,4 @@
 ﻿using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using OpenRealtor.Domain.Configurations.Definitions;
 using OpenRealtor.Domain.Configurations.Guides;
 using OpenRealtor.Domain.Configurations.Log.DefinitionLogs;
@@ -22,7 +21,6 @@ using OpenRealtor.Domain.Entities.Messages;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Entities.Users;
-using OpenRealtor.Domain.Helpers;
 using OpenRealtor.Domain.Interfaces;
 using OpenRealtor.Domain.Logs.UserLogs;
 
@@ -53,6 +51,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<PropertyFeature> PropertyFeatures { get; set; }
         public DbSet<PropertyLocation> PropertyLocations { get; set; }
         public DbSet<PropertyAddress> PropertyAddresses { get; set; }
+        public DbSet<PropertyAttachment> PropertyAttachments { get; set; }
         public DbSet<TourRequest> TourRequests { get; set; }
         public DbSet<OfferContingency> OfferContingencies { get; set; }
         public DbSet<OfferDetail> OfferDetails { get; set; }
@@ -87,7 +86,7 @@ namespace OpenRealtor.Persistence.Services
         #endregion
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-            var providerName = this.Database.ProviderName;
+            var providerName = Database.ProviderName;
 
             modelBuilder.ApplyConfiguration(new UserConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferConfiguration(providerName));
@@ -114,6 +113,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new MessageConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new MessageDetailConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserTokenLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new PropertyAttachmentConfiguration(providerName));
 
             #region Logs 
 

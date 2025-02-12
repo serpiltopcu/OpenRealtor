@@ -1,13 +1,6 @@
-﻿using Microsoft.VisualBasic;
+﻿using System.Globalization;
 using OpenRealtor.Domain.Entities.Definitions;
 using Shared.Dto;
-using Shared.Helper;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Persistence.SeedData;
 public static class DefinitionSeed
@@ -127,7 +120,7 @@ public static class DefinitionSeed
                     new CultureInfo("tr-TR"),
                     DateTimeStyles.None
                     )
-            }, 
+            },
             new Definition()
             {
                 Id = DefinitionKeyModel.DownPaymentTypeKey,

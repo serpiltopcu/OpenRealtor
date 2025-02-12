@@ -1,14 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
@@ -19,11 +13,10 @@ public class PropertyAddressConfiguration(string providerName) : BaseEntityConfi
         base.Configure(builder);
         builder.ToTable("PropertyAddresses");
 
-
         builder.HasOne(bg => bg.Property)
-              .WithMany()
-              .HasForeignKey(bg => bg.PropertyId)
-              .IsRequired();
+                .WithMany()
+                .HasForeignKey(bg => bg.PropertyId)
+                .IsRequired();
 
         builder.Property(pa => pa.Address)
                 .IsRequired()

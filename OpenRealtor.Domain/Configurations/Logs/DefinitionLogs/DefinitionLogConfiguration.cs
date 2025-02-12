@@ -2,11 +2,6 @@
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
 using OpenRealtor.Domain.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Domain.Configurations.Log.DefinitionLogs
 {
@@ -14,7 +9,7 @@ namespace OpenRealtor.Domain.Configurations.Log.DefinitionLogs
     {
         public void Configure(EntityTypeBuilder<DefinitionLog> builder)
         {
-          
+
             builder.ToTable("Definitions");
 
             builder.HasKey(d => d.Id);

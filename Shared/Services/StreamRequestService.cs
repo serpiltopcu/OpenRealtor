@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net;
+﻿using System.Net;
 using System.Text;
 using System.Text.Json;
-using System.Threading.Tasks;
 using Microsoft.Extensions.Logging;
 using Shared.Dto;
 using Shared.Dto.General;
@@ -31,15 +27,15 @@ namespace Shared.Services
                 var response = await _httpClient.PostAsync(requestUri, new StringContent(JsonSerializer.Serialize(arg.Data),
     Encoding.UTF8, "application/json"), cancellationToken);
                 logger.LogInformation("Response:{response}", response.StatusCode);
-               
-                    await AddLog(new AddLogInfoRequestModel()
-                    {
-                        ErrorMessage = "Request Status:" + response.StatusCode + ", Message: " + response.Content.ReadAsStringAsync(cancellationToken).Result,
-                        RequestModel = JsonSerializer.Serialize(arg.Data),
-                        MethodName = requestUri,
-                        PatientId = arg.PatientId
-                    }, cancellationToken);
-               
+
+                await AddLog(new AddLogInfoRequestModel()
+                {
+                    ErrorMessage = "Request Status:" + response.StatusCode + ", Message: " + response.Content.ReadAsStringAsync(cancellationToken).Result,
+                    RequestModel = JsonSerializer.Serialize(arg.Data),
+                    MethodName = requestUri,
+                    PatientId = arg.PatientId
+                }, cancellationToken);
+
 
                 return new DefaultResponse()
                 {

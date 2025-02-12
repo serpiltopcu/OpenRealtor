@@ -1,10 +1,5 @@
 ﻿using Shared.Dto;
 using Shared.Dto.General;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Interfaces
 {

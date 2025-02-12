@@ -1,17 +1,12 @@
-﻿using OpenRealtor.Domain.Entities.Base;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using OpenRealtor.Domain.Entities.Base;
 
 namespace OpenRealtor.Domain.Entities.Users
 {
     public class EmailHistory : BaseEntityOnlyDml
     {
-       
-        public string SenderEmail { get; set; } 
+
+        public string SenderEmail { get; set; }
         public long UserId { get; set; }
         [ForeignKey("UserId")]
         public User User { get; set; }

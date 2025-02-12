@@ -1,18 +1,9 @@
-﻿using AutoMapper;
-using MediatR;
-using Microsoft.AspNetCore.Mvc.Razor;
+﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
-using Shared.Helper;
-using Shared.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Users.Register;
 
@@ -38,14 +29,14 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             Email = request.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(request.Password),
             PhoneNumber = request.PhoneNumber,
-             
+
         };
 
         await context.Users.AddAsync(newUser, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
 
-        var tokenDto = tokenService.CreateToken( newUser.Id.ToString(), newUser.Name);
+        var tokenDto = tokenService.CreateToken(newUser.Id.ToString(), newUser.Name);
 
         var registerDto = new RegisterDto
         {

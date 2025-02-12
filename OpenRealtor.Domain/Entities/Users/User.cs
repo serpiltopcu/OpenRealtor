@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using OpenRealtor.Domain.Entities.Base;
+﻿using OpenRealtor.Domain.Entities.Base;
 using OpenRealtor.Domain.Entities.Offers;
 
 namespace OpenRealtor.Domain.Entities.Users
@@ -18,8 +13,8 @@ namespace OpenRealtor.Domain.Entities.Users
         public string RoleTypeKey { get; set; }
         public string StatusKey { get; set; }
 
-        public virtual  OfferPreparationStatus OfferPreparationStatus { get; set; }
-        public virtual  ICollection<Favourite> Favourites { get; set; }
+        public virtual OfferPreparationStatus OfferPreparationStatus { get; set; }
+        public virtual ICollection<Favourite> Favourites { get; set; }
         public virtual ICollection<BuyerGroup> BuyerGroups { get; set; }
         public virtual ICollection<BuyerGroupMember> BuyerGroupMembers { get; set; }
         public virtual ICollection<Offer> Offers { get; set; }

@@ -14,9 +14,9 @@ using Shared.Dto;
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 IConfiguration configuration = new ConfigurationBuilder()
-                           // .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}.json", true, true)
-                            .AddJsonFile($"appsettings.dev.json", true, true)
-                            .AddJsonFile($"appsettings.json", true, true)
+                            // .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}.json", true, true)
+                            .AddJsonFile($"appsettings.dev.json", false, true)
+                            .AddJsonFile($"appsettings.json", false, true)
                             .Build();
 
 Console.WriteLine($"ASPNETCORE_ENVIRONMENT:${Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}");
@@ -31,7 +31,6 @@ services.AddControllers().AddJsonOptions(options =>
 services.AddFluentValidationAutoValidation();
 services.AddHttpContextAccessor();
 
-services.Configure<CustomTokenOption>(builder.Configuration.GetSection("TokenOption"));
 var tokenOptions = builder.Configuration.GetSection("TokenOption").Get<CustomTokenOption>();
 
 services.AddAuthentication(options =>
@@ -47,7 +46,7 @@ services.AddAuthentication(options =>
         ValidateIssuerSigningKey = false,
         SignatureValidator = delegate (string token, TokenValidationParameters parameters)
         {
-            var jwt = new JsonWebToken(token); 
+            var jwt = new JsonWebToken(token);
             if (parameters.ValidateIssuer && parameters.ValidIssuer != jwt.Issuer)
                 return null;
             return jwt;
@@ -66,7 +65,7 @@ services.AddAuthentication(options =>
 builder.Services.Configure<RequestLocalizationOptions>(
     options =>
     {
-        options.DefaultRequestCulture = new RequestCulture(culture:  "en");
+        options.DefaultRequestCulture = new RequestCulture(culture: "en");
         options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async context =>
         {
             var cookieValueFromContext = context.Request.Cookies["langCp"];
@@ -130,7 +129,6 @@ services.Configure<ApiBehaviorOptions>(apiBehavourOptions => apiBehavourOptions.
 
 services.AddOpenRealtorApplication(builder.Configuration);
 
-services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
 services.AddMvc().AddMvcOptions(options =>
 {

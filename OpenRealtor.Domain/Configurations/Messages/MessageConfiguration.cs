@@ -1,20 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Messages;
-using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Messages;
 
 public class MessageConfiguration(string providerName) : IEntityTypeConfiguration<Message>
 {
-    public  void Configure(EntityTypeBuilder<Message> builder)
+    public void Configure(EntityTypeBuilder<Message> builder)
     {
 
         builder.ToTable("Messages");

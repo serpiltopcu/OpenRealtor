@@ -1,23 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
 using OpenRealtor.Domain.Entities.Definitions;
 using OpenRealtor.Domain.Entities.Guides;
+using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
+using OpenRealtor.Domain.Entities.Logs.GuideLogs;
+using OpenRealtor.Domain.Entities.Logs.OfferLogs;
+using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
+using OpenRealtor.Domain.Entities.Logs.UserLogss;
+using OpenRealtor.Domain.Entities.Messages;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Entities.Users;
-using Microsoft.EntityFrameworkCore.Infrastructure;
-using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
-using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
-using OpenRealtor.Domain.Entities.Logs.UserLogss;
-using OpenRealtor.Domain.Entities.Logs.OfferLogs;
-using OpenRealtor.Domain.Entities.Logs.GuideLogs;
 using OpenRealtor.Domain.Logs.UserLogs;
-using OpenRealtor.Domain.Entities.Messages;
 
 namespace OpenRealtor.Domain.Interfaces
 {
@@ -37,6 +31,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<Properties> Properties { get; set; }
         DbSet<PropertyDetail> PropertyDetails { get; set; }
         DbSet<PropertyFeature> PropertyFeatures { get; set; }
+        DbSet<PropertyAttachment> PropertyAttachments { get; set; }
         DbSet<PropertyLocation> PropertyLocations { get; set; }
         DbSet<PropertyAddress> PropertyAddresses { get; set; }
         DbSet<TourRequest> TourRequests { get; set; }
@@ -47,7 +42,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<Message> Messages { get; set; }
         DbSet<MessageDetail> MessageDetails { get; set; }
         DbSet<UserTokenLog> UserTokenLogs { get; set; }
-        
+
         #region Logs
         DbSet<AgentLog> AgentLogs { get; set; }
         DbSet<UserLog> UserLogs { get; set; }
@@ -70,7 +65,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<OfferContingencyLog> OfferContingencuLogs { get; set; }
         DbSet<OfferDetailLog> OfferDetailLogs { get; set; }
         #endregion
-        
+
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
         DatabaseFacade Database { get; }
         int SaveChanges();

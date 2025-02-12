@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Definitions;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Configurations.Definitions
 {
@@ -16,7 +10,7 @@ namespace OpenRealtor.Domain.Configurations.Definitions
     {
         public void Configure(EntityTypeBuilder<DefinitionDetail> builder)
         {
-            
+
             builder.ToTable("DefinitionDetails");
 
             builder.HasKey(dd => dd.Id);
@@ -25,7 +19,7 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.HasOne(dd => dd.Definition)
                    .WithMany()
-                   .HasForeignKey(dd => dd.DefinitionId).IsRequired()  ;
+                   .HasForeignKey(dd => dd.DefinitionId).IsRequired();
 
             builder.Property(dd => dd.Key)
             .IsRequired()

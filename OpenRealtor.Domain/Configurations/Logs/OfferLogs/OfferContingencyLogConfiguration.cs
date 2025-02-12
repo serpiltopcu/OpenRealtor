@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
-using OpenRealtor.Domain.Entities.Offers;
-using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Configurations.Base;
-using OpenRealtor.Domain.Helpers;
 using OpenRealtor.Domain.Configurations.Log.BaseLog;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Log.OfferLogs
 {
@@ -20,7 +12,7 @@ namespace OpenRealtor.Domain.Configurations.Log.OfferLogs
         {
             base.Configure(builder);
             builder.ToTable("OfferContingencies");
-             
+
             builder.Property(bg => bg.OfferId)
              .IsRequired();
 

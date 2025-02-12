@@ -1,14 +1,8 @@
-﻿using OpenRealtor.Domain.Entities.Base;
-using OpenRealtor.Domain.Entities.Logs.BaseLog;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using OpenRealtor.Domain.Entities.Logs.BaseLog;
 
 namespace OpenRealtor.Domain.Entities.Logs.PropertyLogs
 {
-    public class AgentLog: BaseLogEntity
+    public class AgentLog : BaseLogEntity
     {
         public string Name { get; set; }
         public string Phone { get; set; }

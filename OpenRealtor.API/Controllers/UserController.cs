@@ -12,11 +12,11 @@ namespace OpenRealtor.API.Controllers
         public async Task<IActionResult> Login([FromBody] LoginCommand command) => Ok(await Mediator.Send(command));
 
         [HttpPost]
-        public async Task<IActionResult> Register([FromBody] RegisterCommand command)=> Ok(await Mediator.Send(command));
-        
+        public async Task<IActionResult> Register([FromBody] RegisterCommand command) => Ok(await Mediator.Send(command));
+
         [Authorize]
         [HttpPost]
-        public async Task<IActionResult> Logout([FromBody] LogoutCommand command)=>Ok(await Mediator.Send(command));
+        public async Task<IActionResult> Logout([FromBody] LogoutCommand command) => Ok(await Mediator.Send(command));
 
     }
 }

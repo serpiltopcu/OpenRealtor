@@ -2,14 +2,13 @@
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Primitives;
 using Newtonsoft.Json;
-using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
 namespace OpenRealtor.API.Helpers.ActionFilter;
 
-public class RequestFilterAttribute( ICurrentUserService currentUserService) : ActionFilterAttribute, IExceptionFilter
+public class RequestFilterAttribute(ICurrentUserService currentUserService) : ActionFilterAttribute, IExceptionFilter
 {
-    public  void OnException(ExceptionContext context)
+    public void OnException(ExceptionContext context)
     {
         try
         {
@@ -56,7 +55,6 @@ public class RequestFilterAttribute( ICurrentUserService currentUserService) : A
             CreateDate = DateTime.Now,
             Headers = headers,
             UserId = currentUserService.GetUserId().ToString(),
-            FacilityId = currentUserService.GetFacilityId().ToString(),
             ExceptionMessage = context?.Exception?.Message,
             StackTrace = context?.Exception?.StackTrace,
             ExceptionObject = JsonConvert.SerializeObject(context?.Exception)
@@ -92,7 +90,7 @@ public class RequestFilterAttribute( ICurrentUserService currentUserService) : A
             if (request != null)
             {
                 request.Body.Position = 0;
-                StreamReader stream = new StreamReader(request.Body);
+                StreamReader stream = new(request.Body);
                 requestBody = stream.ReadToEndAsync().Result;
                 request.Body.Position = 0;
             }

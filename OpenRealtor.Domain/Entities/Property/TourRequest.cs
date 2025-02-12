@@ -1,15 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.ComponentModel.DataAnnotations.Schema;
 using OpenRealtor.Domain.Entities.Base;
 using OpenRealtor.Domain.Entities.Users;
 
 namespace OpenRealtor.Domain.Entities.Property;
 
-public class TourRequest: BaseEntityOnlyDml
+public class TourRequest : BaseEntityOnlyDml
 {
     public long PropertyId { get; set; }
     [ForeignKey("PropertyId")]

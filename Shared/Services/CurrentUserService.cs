@@ -87,7 +87,7 @@ public class CurrentUserService : ICurrentUserService
     public string GetFullName()
     {
         string fullName = _httpContextAccessor.HttpContext?.Request.Cookies["NameSurname"];
-      
+
         return fullName;
     }
 

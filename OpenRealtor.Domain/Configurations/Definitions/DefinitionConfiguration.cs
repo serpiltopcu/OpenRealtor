@@ -1,22 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OpenRealtor.Domain.Configurations.Definitions
+﻿namespace OpenRealtor.Domain.Configurations.Definitions
 {
     using Microsoft.EntityFrameworkCore;
     using Microsoft.EntityFrameworkCore.Metadata.Builders;
     using OpenRealtor.Domain.Entities.Definitions;
     using OpenRealtor.Domain.Helpers;
-    using OpenRealtor.Domain.Interfaces;
 
     public class DefinitionConfiguration(string providerName) : IEntityTypeConfiguration<Definition>
     {
         public void Configure(EntityTypeBuilder<Definition> builder)
         {
-          
+
             builder.ToTable("Definitions");
 
             builder.HasKey(d => d.Id);

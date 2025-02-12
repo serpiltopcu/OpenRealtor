@@ -1,11 +1,8 @@
-﻿using Microsoft.Extensions.Caching.Distributed;
+﻿using System.Globalization;
+using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Localization;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System.Collections.Generic;
-using System.Globalization;
-using System.IO;
-using System.Threading;
 
 namespace Shared.Localizations;
 
@@ -79,7 +76,7 @@ public class JsonStringLocalizer : IStringLocalizer
     {
         FilePathInfo filePath = GetFullPath();
         if (File.Exists(filePath.FullFilePath))
-        {          
+        {
             string cacheKey = $"locale_{Thread.CurrentThread.CurrentCulture.Name}_{key}";
             string cacheValue = _cache.GetString(cacheKey);
             if (!string.IsNullOrEmpty(cacheValue)) return cacheValue;
@@ -114,9 +111,10 @@ public class JsonStringLocalizer : IStringLocalizer
             fullFilePath = Path.GetFullPath(relativeFilePath);
         }
 
-        return new FilePathInfo() { 
-         FullFilePath = fullFilePath, 
-         RelativeFilePath= relativeFilePath
+        return new FilePathInfo()
+        {
+            FullFilePath = fullFilePath,
+            RelativeFilePath = relativeFilePath
         };
     }
 
@@ -142,4 +140,3 @@ public class FilePathInfo
     public string RelativeFilePath { get; set; }
     public string FullFilePath { get; set; }
 }
- 

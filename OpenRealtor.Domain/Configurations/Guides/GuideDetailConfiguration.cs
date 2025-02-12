@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
-using OpenRealtor.Domain.Entities.Guides;
-using OpenRealtor.Domain.Interfaces;
 using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Entities.Guides;
 using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Guides
@@ -15,7 +9,7 @@ namespace OpenRealtor.Domain.Configurations.Guides
 
     public class GuideDetailConfiguration(string providerName) : BaseDmlEntityConfiguration<GuideDetail>(providerName)
     {
-        public  override void Configure(EntityTypeBuilder<GuideDetail> builder)
+        public override void Configure(EntityTypeBuilder<GuideDetail> builder)
         {
             base.Configure(builder);
             builder.ToTable("GuideDetails");

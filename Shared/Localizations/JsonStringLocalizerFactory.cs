@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Caching.Distributed;
 using Microsoft.Extensions.Localization;
 using Shared.Localizations;
-using System;
 
 namespace PM.Shared.Localizations;
 

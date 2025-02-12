@@ -1,16 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Configurations.Log.BaseLog;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
-using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
 
 namespace OpenRealtor.Domain.Configurations.Log.OfferLogs;
 
