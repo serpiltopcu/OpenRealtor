@@ -12,9 +12,9 @@ namespace Shared.Interfaces
         string GetJwtClaimItem(string claimKey);
         string GetIpAddress();
         long GetUserId();
-        int GetFacilityId();
-        int? GetLangId();
+        string GetLanguage();
         string GetFullName();
         string GetNameOrder();
+        string GetClientCode();
     }
 }

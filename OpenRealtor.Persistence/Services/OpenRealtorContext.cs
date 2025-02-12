@@ -61,6 +61,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<SmsValidation> SmsValidations { get; set; }
         public DbSet<Message> Messages { get; set; }
         public DbSet<MessageDetail> MessageDetails { get; set; }
+        public DbSet<UserTokenLog> UserTokenLogs { get; set; }
 
         #region Logs
         public DbSet<AgentLog> AgentLogs { get; set; }
@@ -112,6 +113,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new SmsValidationConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new MessageConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new MessageDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new UserTokenLogConfiguration(providerName));
 
             #region Logs 
 

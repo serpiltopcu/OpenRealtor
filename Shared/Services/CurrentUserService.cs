@@ -51,42 +51,38 @@ public class CurrentUserService : ICurrentUserService
         }
         catch
         {
-            id = 1;
+            id = 0;
         }
         return id;
     }
-    public int GetFacilityId()
+
+    public string GetLanguage()
     {
-        int id;
+        string id;
         try
         {
-            id = Convert.ToInt32(_httpContextAccessor.HttpContext?.User?.FindFirst("FacilityId"));
+            id = _httpContextAccessor.HttpContext.Request.Headers["Accept-Language"].ToString();
         }
         catch
         {
-            id = 1;
+            id = string.Empty;
         }
-
         return id;
     }
 
-    public int? GetLangId()
+    public string GetClientCode()
     {
-        int? id;
+        string clientId;
         try
         {
-            id = Convert.ToInt32(_httpContextAccessor.HttpContext?.Request.Cookies["langIdCp"]);
-            if (id == 0)
-                id = 1;
+            clientId = _httpContextAccessor.HttpContext.Request.Cookies["client_code"];
         }
         catch
         {
-            id = 1;
+            clientId = string.Empty;
         }
-
-        return id;
+        return clientId;
     }
-
 
     public string GetFullName()
     {

@@ -46,6 +46,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<SmsValidation> SmsValidations { get; set; }
         DbSet<Message> Messages { get; set; }
         DbSet<MessageDetail> MessageDetails { get; set; }
+        DbSet<UserTokenLog> UserTokenLogs { get; set; }
         
         #region Logs
         DbSet<AgentLog> AgentLogs { get; set; }
