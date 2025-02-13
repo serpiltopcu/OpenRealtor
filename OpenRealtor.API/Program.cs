@@ -31,7 +31,8 @@ services.AddControllers().AddJsonOptions(options =>
 services.AddFluentValidationAutoValidation();
 services.AddHttpContextAccessor();
 
-var tokenOptions = builder.Configuration.GetSection("TokenOption").Get<CustomTokenOption>();
+services.Configure<CustomTokenOption>(configuration.GetSection("TokenOption"));
+var tokenOptions = configuration.GetSection("TokenOption").Get<CustomTokenOption>();
 
 services.AddAuthentication(options =>
 {

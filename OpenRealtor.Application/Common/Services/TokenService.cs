@@ -12,11 +12,11 @@ using Shared.Interfaces;
 
 namespace OpenRealtor.Application.Common.Services
 {
-    public class TokenService(IOpenRealtorContext context, ICurrentUserService currentUserService) : ITokenService
+    public class TokenService(IOptions<CustomTokenOption> options, IOpenRealtorContext context, ICurrentUserService currentUserService) : ITokenService
     {
+        private readonly CustomTokenOption tokenOption = options.Value;
         public TokenDto CreateToken(string userId, string name)
         {
-            CustomTokenOption tokenOption = new();
             var tokenExpiration = DateTime.Now.AddMinutes(tokenOption.TokenExpiration);
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8
                            .GetBytes(tokenOption.SecurityKey));
