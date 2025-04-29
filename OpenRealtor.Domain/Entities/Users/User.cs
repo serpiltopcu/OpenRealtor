@@ -11,19 +11,16 @@ namespace OpenRealtor.Domain.Entities.Users
         public string Password { get; set; }
         public string PhoneNumber { get; set; }
         public string RoleTypeKey { get; set; }
+        public string Address { get; set; }
         public string StatusKey { get; set; }
 
         public virtual OfferPreparationStatus OfferPreparationStatus { get; set; }
         public virtual ICollection<Favourite> Favourites { get; set; }
-        public virtual ICollection<BuyerGroup> BuyerGroups { get; set; }
-        public virtual ICollection<BuyerGroupMember> BuyerGroupMembers { get; set; }
         public virtual ICollection<Offer> Offers { get; set; }
 
         public User()
         {
             Favourites = new HashSet<Favourite>();
-            BuyerGroups = new HashSet<BuyerGroup>();
-            BuyerGroupMembers = new HashSet<BuyerGroupMember>();
             Offers = new HashSet<Offer>();
         }
     }

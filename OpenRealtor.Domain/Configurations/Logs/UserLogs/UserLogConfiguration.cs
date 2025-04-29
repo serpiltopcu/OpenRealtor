@@ -39,5 +39,8 @@ public class UserLogConfiguration(string providerName) : BaseLogEntityConfigurat
 
         builder.Property(u => u.StatusKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName))
                .IsRequired();
+
+        builder.Property(u => u.Address).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName))
+           .IsRequired();
     }
 }

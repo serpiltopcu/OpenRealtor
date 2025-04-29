@@ -36,6 +36,22 @@
             return [$"VARCHAR2({length})", $"NVARCHAR({length})", $"VARCHAR({length})", $"VARCHAR({length})"];
         }
 
+        /// <summary>
+        /// int veri tipi için oracle, mssql, mysql, postgre uyumlu veri tiplerini döner
+        /// </summary>
+        /// <returns>Veritabanlarına uygun int veri tipleri</returns>
+        public static string[] GetIntType()
+        {
+            return new[]
+            {
+        "NUMBER(10)",     // Oracle
+        "INT",            // MSSQL
+        "INT",            // MySQL
+        "INTEGER"         // PostgreSQL
+    };
+        }
+
+
         public static string[] GetLongStringType()
         {
             return ["CLOB", "NVARCHAR(MAX)", "LONGTEXT", "TEXT"];

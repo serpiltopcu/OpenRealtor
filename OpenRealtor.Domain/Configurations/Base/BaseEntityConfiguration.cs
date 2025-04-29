@@ -10,7 +10,7 @@ namespace OpenRealtor.Domain.Configurations.Base
         public virtual void Configure(EntityTypeBuilder<T> builder)
         {
             builder.HasKey(e => e.Id);
-
+            builder.Property(a => a.IsActive);
             builder.Property(e => e.CreatedDate)
                     .IsRequired()
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))

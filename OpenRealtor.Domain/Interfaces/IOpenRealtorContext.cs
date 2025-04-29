@@ -11,14 +11,12 @@ using OpenRealtor.Domain.Entities.Messages;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Entities.Users;
-using OpenRealtor.Domain.Logs.UserLogs;
 
 namespace OpenRealtor.Domain.Interfaces
 {
     public interface IOpenRealtorContext
     {
         DbSet<User> Users { get; set; }
-        DbSet<Offer> Offers { get; set; }
         DbSet<Favourite> Favourites { get; set; }
         DbSet<FavouriteDetail> FavouriteDetails { get; set; }
         DbSet<Guide> Guides { get; set; }
@@ -26,8 +24,6 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<GuideDetailAttachment> GuideDetailAttachments { get; set; }
         DbSet<Definition> Definitions { get; set; }
         DbSet<DefinitionDetail> DefinitionDetails { get; set; }
-        DbSet<BuyerGroup> BuyerGroups { get; set; }
-        DbSet<BuyerGroupMember> BuyerGroupMembers { get; set; }
         DbSet<Properties> Properties { get; set; }
         DbSet<PropertyDetail> PropertyDetails { get; set; }
         DbSet<PropertyFeature> PropertyFeatures { get; set; }
@@ -35,8 +31,14 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<PropertyLocation> PropertyLocations { get; set; }
         DbSet<PropertyAddress> PropertyAddresses { get; set; }
         DbSet<TourRequest> TourRequests { get; set; }
+        #region Offer
+        DbSet<Offer> Offers { get; set; }
         DbSet<OfferContingency> OfferContingencies { get; set; }
-        DbSet<OfferDetail> OfferDetails { get; set; }
+        DbSet<OfferDocument> OfferDocuments { get; set; }
+        DbSet<CoBuyer> CoBuyers { get; set; }
+        DbSet<EscalationClause> EscalationClauses { get; set; }
+        #endregion 
+
         DbSet<EmailHistory> EmailHistories { get; set; }
         DbSet<SmsValidation> SmsValidations { get; set; }
         DbSet<Message> Messages { get; set; }
@@ -54,8 +56,6 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<GuideDetailAttachmentLog> GuideDetailAttachmentLogs { get; set; }
         DbSet<DefinitionLog> DefinitionLogs { get; set; }
         DbSet<DefinitionDetailLog> DefinitionDetailLogs { get; set; }
-        DbSet<BuyerGroupLog> BuyerGroupLogs { get; set; }
-        DbSet<BuyerGroupMemberLog> BuyerGroupMemberLogs { get; set; }
         DbSet<PropertiesLog> PropertyLogs { get; set; }
         DbSet<PropertyDetailLog> PropertyDetailLogs { get; set; }
         DbSet<PropertyFeatureLog> PropertyFeatureLogs { get; set; }

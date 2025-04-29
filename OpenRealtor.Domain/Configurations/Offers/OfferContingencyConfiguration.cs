@@ -6,21 +6,43 @@ using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Offers
 {
-    public class OfferContingencyConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferContingency>(providerName)
+    public class OfferContingencyConfiguration(string providerName) : IEntityTypeConfiguration<OfferContingency>
     {
-        public override void Configure(EntityTypeBuilder<OfferContingency> builder)
+        public void Configure(EntityTypeBuilder<OfferContingency> builder)
         {
-            base.Configure(builder);
             builder.ToTable("OfferContingencies");
+
+            builder.HasKey(e => e.Id);
 
             builder.HasOne(bg => bg.Offer)
              .WithMany()
              .HasForeignKey(bg => bg.OfferId)
              .IsRequired();
 
-            builder.Property(oc => oc.ContingencyTypeKey)
-                   .IsRequired()
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+            builder.Property(oc => oc.TypeKey)
+                       .IsRequired()
+                       .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+
+            builder.Property(oc => oc.IsSelect).IsRequired();
+
+            builder.Property(oc => oc.Address)
+           .IsRequired()
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
+
+            builder.Property(oc => oc.FromDate)
+           .IsRequired()
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+
+            builder.Property(oc => oc.ToDate)
+        .IsRequired()
+        .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+
+            builder.Property(oc => oc.DefectAllowance)
+          .IsRequired()
+          .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18,2), providerName));
+
+            builder.Property(oc => oc.IsDefectAllowance).IsRequired();
+
         }
     }
 }

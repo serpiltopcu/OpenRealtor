@@ -3,7 +3,7 @@ using OpenRealtor.Domain.Configurations.Definitions;
 using OpenRealtor.Domain.Configurations.Guides;
 using OpenRealtor.Domain.Configurations.Log.DefinitionLogs;
 using OpenRealtor.Domain.Configurations.Log.GuideLogs;
-using OpenRealtor.Domain.Configurations.Log.OfferLogs;
+using OpenRealtor.Domain.Configurations.Logs.OfferLogs;
 using OpenRealtor.Domain.Configurations.Logs.PropertyLogs;
 using OpenRealtor.Domain.Configurations.Logs.UserLogs;
 using OpenRealtor.Domain.Configurations.Messages;
@@ -22,7 +22,6 @@ using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Logs.UserLogs;
 
 namespace OpenRealtor.Persistence.Services
 {
@@ -36,7 +35,7 @@ namespace OpenRealtor.Persistence.Services
         public OpenRealtorContext() { }
 
         public DbSet<User> Users { get; set; }
-        public DbSet<Offer> Offers { get; set; }
+     
         public DbSet<Favourite> Favourites { get; set; }
         public DbSet<FavouriteDetail> FavouriteDetails { get; set; }
         public DbSet<Guide> Guides { get; set; }
@@ -44,8 +43,6 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<GuideDetailAttachment> GuideDetailAttachments { get; set; }
         public DbSet<Definition> Definitions { get; set; }
         public DbSet<DefinitionDetail> DefinitionDetails { get; set; }
-        public DbSet<BuyerGroup> BuyerGroups { get; set; }
-        public DbSet<BuyerGroupMember> BuyerGroupMembers { get; set; }
         public DbSet<Properties> Properties { get; set; }
         public DbSet<PropertyDetail> PropertyDetails { get; set; }
         public DbSet<PropertyFeature> PropertyFeatures { get; set; }
@@ -53,8 +50,15 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<PropertyAddress> PropertyAddresses { get; set; }
         public DbSet<PropertyAttachment> PropertyAttachments { get; set; }
         public DbSet<TourRequest> TourRequests { get; set; }
+
+        #region Offer
+        public DbSet<Offer> Offers { get; set; }
         public DbSet<OfferContingency> OfferContingencies { get; set; }
-        public DbSet<OfferDetail> OfferDetails { get; set; }
+        public DbSet<OfferDocument> OfferDocuments { get; set; }
+        public DbSet<CoBuyer> CoBuyers { get; set; }
+        public DbSet<EscalationClause> EscalationClauses { get; set; }
+        #endregion
+      
         public DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
         public DbSet<EmailHistory> EmailHistories { get; set; }
         public DbSet<SmsValidation> SmsValidations { get; set; }
@@ -73,8 +77,6 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<GuideDetailAttachmentLog> GuideDetailAttachmentLogs { get; set; }
         public DbSet<DefinitionLog> DefinitionLogs { get; set; }
         public DbSet<DefinitionDetailLog> DefinitionDetailLogs { get; set; }
-        public DbSet<BuyerGroupLog> BuyerGroupLogs { get; set; }
-        public DbSet<BuyerGroupMemberLog> BuyerGroupMemberLogs { get; set; }
         public DbSet<PropertiesLog> PropertyLogs { get; set; }
         public DbSet<PropertyDetailLog> PropertyDetailLogs { get; set; }
         public DbSet<PropertyFeatureLog> PropertyFeatureLogs { get; set; }
@@ -86,6 +88,10 @@ namespace OpenRealtor.Persistence.Services
         #endregion
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<Domain.Entities.Offers.Offer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.OfferDocument>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.CoBuyer>().HasQueryFilter(a => a.IsActive);
+
             var providerName = Database.ProviderName;
 
             modelBuilder.ApplyConfiguration(new UserConfiguration(providerName));
@@ -97,16 +103,16 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new GuideDetailAttachmentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new DefinitionConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new DefinitionDetailConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new BuyerGroupConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new BuyerGroupMemberConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertiesConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertyDetailConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertyFeatureConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertyLocationConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertyAddressConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new TourRequestConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new CoBuyerConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferContingencyConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new OfferDetailConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferDocumentConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new EscalationClauseConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferPreparationStatusConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EmailHistoryConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new SmsValidationConfiguration(providerName));
@@ -127,8 +133,6 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new GuideDetailAttachmentLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new DefinitionLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new DefinitionDetailLogConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new BuyerGroupLogConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new BuyerGroupMemberLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertiesLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertyDetailLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new PropertyFeatureLogConfiguration(providerName));
@@ -136,7 +140,8 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new PropertyAddressLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new TourRequestLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferContingencyLogConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new OfferDetailLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferDocumentLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new EscalationClauseLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferPreparationStatusLogConfiguration(providerName));
             #endregion
 

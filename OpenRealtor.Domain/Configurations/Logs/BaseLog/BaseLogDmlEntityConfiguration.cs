@@ -10,7 +10,7 @@ namespace OpenRealtor.Domain.Configurations.Log.BaseLog
         public virtual void Configure(EntityTypeBuilder<T> builder)
         {
             builder.HasKey(e => e.Id);
-
+            builder.Property(a => a.IsActive);
             builder.Property(e => e.DmlDate)
                     .IsRequired()
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))

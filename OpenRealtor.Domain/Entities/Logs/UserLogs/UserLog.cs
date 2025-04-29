@@ -10,6 +10,7 @@ namespace OpenRealtor.Domain.Entities.Logs.UserLogss
         public string Password { get; set; }
         public string PhoneNumber { get; set; }
         public string RoleTypeKey { get; set; }
+        public string Address { get; set; }
         public string StatusKey { get; set; }
 
     }
