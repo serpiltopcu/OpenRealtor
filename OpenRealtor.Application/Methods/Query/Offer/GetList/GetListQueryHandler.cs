@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
+using Shared.Helper;
 using Shared.Interfaces;
 
 namespace OpenRealtor.Application.Methods.Query.Offer.GetList
@@ -28,17 +29,17 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 
             var model = groupList.Select(a => new GetListDto()
             {
-                CreatedDate = a.Offers.FirstOrDefault().CreatedDate,
+                CreatedDate = a.Offers.FirstOrDefault().CreatedDate.ConvertToSpecialFormat(),
                 Id = a.Offers.FirstOrDefault().Id,
-                OfferValidityDate = a.Offers.FirstOrDefault().OfferValidityDate,
+                OfferValidityDate = a.Offers.FirstOrDefault().OfferValidityDate.ConvertToSpecialFormat(),
                 PurchasePrice = a.Offers.FirstOrDefault().PurchasePrice,
                 PropertyAddress = a.PropertyAddress,
                 Status = a.Offers.FirstOrDefault().StatusKey.ToString(),
                 List = a.Offers.Select(b => new GetListInfoDto()
                 {
-                    CreatedDate = b.CreatedDate,
+                    CreatedDate = b.CreatedDate.ConvertToSpecialFormat(),
                     Id = b.Id,
-                    OfferValidityDate = b.OfferValidityDate,
+                    OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
                     Status = b.StatusKey.ToString(),
                 }).ToList()

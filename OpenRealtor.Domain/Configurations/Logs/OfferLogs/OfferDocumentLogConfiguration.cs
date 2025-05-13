@@ -1,20 +1,23 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Configurations.Log.BaseLog;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
+using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-    public class OfferDocumentLogConfiguration(string providerName) : IEntityTypeConfiguration<OfferDocumentLog>
+    public class OfferDocumentLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<OfferDocumentLog>(providerName)
     {
-        public void Configure(EntityTypeBuilder<OfferDocumentLog> builder)
+        public override void Configure(EntityTypeBuilder<OfferDocumentLog> builder)
         {
-            builder.ToTable("OfferDetails");
+            base.Configure(builder);
 
-            builder.HasKey(e => e.Id);
-            builder.HasKey(e => e.OfferId);
+            builder.ToTable("OfferDocumentLog");
+
+            builder.Property(e => e.OfferId).IsRequired();
 
             builder.Property(od => od.File)
                        .IsRequired()

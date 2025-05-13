@@ -29,7 +29,6 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             Email = request.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(request.Password),
             PhoneNumber = request.PhoneNumber,
-
         };
 
         await context.Users.AddAsync(newUser, cancellationToken);
@@ -40,7 +39,11 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
 
         var registerDto = new RegisterDto
         {
-            UserId = newUser.Id,
+            User = new RegisterUserInfo(){
+                Email = request.Email,
+                Name    = request.Name,
+                 Id = newUser.Id
+            },
             Token = tokenDto.Token
         };
 

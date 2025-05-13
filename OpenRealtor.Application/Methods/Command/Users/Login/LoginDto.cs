@@ -2,8 +2,14 @@
 {
     public class LoginDto
     {
-        public long UserId { get; set; }
-        public string Name { get; set; }
+        public LoginUserInfo User { get; set; }
         public string Token { get; set; }
     }
+    public class LoginUserInfo
+    {
+        public long Id { get; set; }
+        public string Name { get; set; }
+        public string Email { get; set; }
+    }
+
 }

@@ -12,7 +12,7 @@ public class PropertyLocationLogConfiguration(string providerName) : BaseLogDmlE
     {
         base.Configure(builder);
 
-        builder.ToTable("PropertyLocations");
+        builder.ToTable("PropertyLocationLogs");
 
 
         builder.Property(bg => bg.PropertyId)

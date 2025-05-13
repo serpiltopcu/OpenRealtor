@@ -22,11 +22,10 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
         services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
-        services.AddSingleton<ITokenService, TokenService>();
+        services.AddScoped<ITokenService, TokenService>();
 
         services.AddSharedLibrary(configuration);
         services.AddOpenRealtorPersistence(configuration);
-
         return services;
     }
 }

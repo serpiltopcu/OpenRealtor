@@ -1,8 +1,11 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using OpenRealtor.Domain.Entities.Definitions;
+using OpenRealtor.Domain.Entities.Form;
+using OpenRealtor.Domain.Entities.General;
 using OpenRealtor.Domain.Entities.Guides;
 using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
+using OpenRealtor.Domain.Entities.Logs.FormLogs;
 using OpenRealtor.Domain.Entities.Logs.GuideLogs;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
@@ -30,7 +33,9 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<PropertyAttachment> PropertyAttachments { get; set; }
         DbSet<PropertyLocation> PropertyLocations { get; set; }
         DbSet<PropertyAddress> PropertyAddresses { get; set; }
+        DbSet<HomeSearchPreference> HomeSearchPreferences { get; set; }
         DbSet<TourRequest> TourRequests { get; set; }
+        DbSet<ContactRequest> ContactRequests { get; set; }
         #region Offer
         DbSet<Offer> Offers { get; set; }
         DbSet<OfferContingency> OfferContingencies { get; set; }
@@ -64,6 +69,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<TourRequestLog> TourRequestLogs { get; set; }
         DbSet<OfferContingencyLog> OfferContingencuLogs { get; set; }
         DbSet<OfferDetailLog> OfferDetailLogs { get; set; }
+        DbSet<HomeSearchPreferenceLog> HomeSearchPreferenceLogs { get; set; }
         #endregion
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);

@@ -22,7 +22,6 @@ public class UserTokenLogConfiguration(string providerName) : BaseEntityConfigur
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.DeviceId)
-               .IsRequired()
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(150), providerName));
 
         builder.Property(u => u.Language)

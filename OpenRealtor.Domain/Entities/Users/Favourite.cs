@@ -9,6 +9,5 @@ namespace OpenRealtor.Domain.Entities.Users
         [ForeignKey("UserId")]
         public User User { get; set; }
         public string Title { get; set; }
-        public bool IsActive { get; set; }
     }
 }

@@ -10,47 +10,39 @@ namespace OpenRealtor.Persistence
     {
         public static IServiceCollection AddOpenRealtorPersistence(this IServiceCollection services, IConfiguration configuration)
         {
-            var CurrentDatabase = configuration.GetConnectionString("CurrentDatabase");
+            var currentDatabase = configuration.GetConnectionString("CurrentDatabase");
+            var connectionString = configuration.GetConnectionString(currentDatabase);
 
-            var connectionString = configuration.GetConnectionString(CurrentDatabase);
-
-            if (CurrentDatabase == "PostgreSQLDatabase")
+            if (currentDatabase == "PostgreSQLDatabase")
             {
                 services.AddDbContext<OpenRealtorContext>(options =>
-
-             options.UseNpgsql(connectionString,
-                             x =>
-                             {
-                                 x.MigrationsHistoryTable("__MigrationsHistory");
-                             }));
-                services.AddTransient<IOpenRealtorContext>(provider => provider.GetService<OpenRealtorContext>());
+                    options.UseNpgsql(connectionString, x =>
+                    {
+                        x.MigrationsHistoryTable("__MigrationsHistory");
+                    }));
             }
-            else if (CurrentDatabase == "OracleDatabase")
+            else if (currentDatabase == "OracleDatabase")
             {
                 services.AddDbContext<OpenRealtorContext>(options =>
-
-                options.UseOracle(connectionString,
-                               x =>
-                               {
-                                   x.MigrationsHistoryTable("__MigrationsHistory");
-                               }));
-
-                services.AddTransient<IOpenRealtorContext>(provider => provider.GetService<OpenRealtorContext>());
+                    options.UseOracle(connectionString, x =>
+                    {
+                        x.MigrationsHistoryTable("__MigrationsHistory");
+                    }));
             }
-            else if (CurrentDatabase == "MSSQLDatabase")
+            else if (currentDatabase == "MSSQLDatabase")
             {
                 services.AddDbContext<OpenRealtorContext>(options =>
-
-                options.UseSqlServer(connectionString,
-                       x =>
-                       {
-                           x.MigrationsHistoryTable("__MigrationsHistory");
-                       }));
-
-                services.AddTransient<IOpenRealtorContext>(provider => provider.GetService<OpenRealtorContext>());
+                    options.UseSqlServer(connectionString, x =>
+                    {
+                        x.MigrationsHistoryTable("__MigrationsHistory");
+                    }));
             }
+
+            // Tüm veritabanı türleri için geçerli bağlama
+            services.AddScoped<IOpenRealtorContext, OpenRealtorContext>();
 
             return services;
         }
     }
+
 }

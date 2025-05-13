@@ -10,5 +10,7 @@
         string GetFullName();
         string GetNameOrder();
         string GetClientCode();
+        string GetToken();
+        bool IsAuthentication();
     }
 }

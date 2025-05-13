@@ -12,7 +12,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.UserLogs
         {
             base.Configure(builder);
 
-            builder.ToTable("Favourites");
+            builder.ToTable("FavouriteLogs");
 
 
             builder.Property(f => f.UserId).IsRequired();

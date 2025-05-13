@@ -131,7 +131,7 @@ public class JsonStringLocalizer : IStringLocalizer
         JObject jsonObject = JObject.Parse(reader.ReadToEnd());
         JToken token = jsonObject.SelectToken(propertyName);
 
-        return token?.ToString();
+        return token?.ToString() ?? propertyName;
     }
 }
 

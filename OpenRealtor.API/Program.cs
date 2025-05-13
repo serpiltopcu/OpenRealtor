@@ -28,8 +28,11 @@ services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.PropertyNamingPolicy = null;
 });
+
+services.AddOpenRealtorApplication(builder.Configuration);
 services.AddFluentValidationAutoValidation();
 services.AddHttpContextAccessor();
+
 
 services.Configure<CustomTokenOption>(configuration.GetSection("TokenOption"));
 var tokenOptions = configuration.GetSection("TokenOption").Get<CustomTokenOption>();
@@ -127,9 +130,6 @@ services.Configure<ApiBehaviorOptions>(apiBehavourOptions => apiBehavourOptions.
         ResultText = string.Join(",", actionContext.ModelState.Values.SelectMany(a => a.Errors).Select(x => x.ErrorMessage).ToList())
     });
 });
-
-services.AddOpenRealtorApplication(builder.Configuration);
-
 
 services.AddMvc().AddMvcOptions(options =>
 {

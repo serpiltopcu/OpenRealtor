@@ -74,7 +74,11 @@
 
         public static string[] GetVarBinaryType()
         {
-            return ["VARBINARY(MAX)", "BLOB", "LONGBLOB", "BYTEA"];
+            return ["BLOB",           // Oracle
+                    "VARBINARY(MAX)", // MSSQL
+                    "LONGBLOB",       // MySQL
+                    "BYTEA"           // PostgreSQL
+                          ];
         }
     }
 }

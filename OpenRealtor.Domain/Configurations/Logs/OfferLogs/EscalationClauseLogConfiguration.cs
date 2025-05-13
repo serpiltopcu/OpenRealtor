@@ -8,18 +8,17 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
+using OpenRealtor.Domain.Configurations.Log.BaseLog;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-  public  class EscalationClauseLogConfiguration(string providerName) : IEntityTypeConfiguration<EscalationClauseLog>
+  public  class EscalationClauseLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<EscalationClauseLog>(providerName)
     {
-        public void Configure(EntityTypeBuilder<EscalationClauseLog> builder)
+        public override void Configure(EntityTypeBuilder<EscalationClauseLog> builder)
         {
-            builder.ToTable("EscalationClauselogs");
-
-            builder.HasKey(e => e.Id);
-            builder.HasKey(e => e.OfferId);
-
+            base.Configure(builder);
+            builder.ToTable("EscalationClauseLogs");
+            builder.Property(e => e.OfferId).IsRequired();
             builder.Property(oc => oc.MaximumOfferPrice)
                        .IsRequired()
                        .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));

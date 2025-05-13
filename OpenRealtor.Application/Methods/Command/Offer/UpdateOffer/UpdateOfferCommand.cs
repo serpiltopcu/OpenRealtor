@@ -21,23 +21,23 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
         public decimal AdditionalDeposit { get; set; }
         public DateTime PSSignDate { get; set; }
         public DateTime ClosingDate { get; set; }
-        public List<DocumentModel> PreApprovals { get; set; }
-        public List<DocumentModel> PictureOfChecks { get; set; }
-        public ContingencyModel Contingency { get; set; }
-        public EscalationClauseModel EscalationClause { get; set; }
+        public List<UpdateOfferDocumentModel> PreApprovals { get; set; }
+        public List<UpdateOfferDocumentModel> PictureOfChecks { get; set; }
+        public UpdateOfferContingencyModel Contingency { get; set; }
+        public UpdateOfferEscalationClauseModel EscalationClause { get; set; }
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
         public string Address { get; set; }
         public bool WillBuyWithSomeoneElse { get; set; }
-        public CoBuyerModel CoBuyer { get; set; }
+        public UpdateOfferCoBuyerModel CoBuyer { get; set; }
 
 
 
     }
 
-    public class CoBuyerModel
+    public class UpdateOfferCoBuyerModel
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
@@ -48,13 +48,13 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
     }
 
 
-    public class EscalationClauseModel
+    public class UpdateOfferEscalationClauseModel
     {
         public decimal MaximumOfferPrice { get; set; }
         public decimal IncrementAmount { get; set; }
     }
 
-    public class DocumentModel
+    public class UpdateOfferDocumentModel
     {
         public long? Id { get; set; }
         public byte[] File { get; set; }
@@ -62,36 +62,36 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
         public string FileName { get; set; }
     }
 
-    public class ContingencyModel
+    public class UpdateOfferContingencyModel
     {
-        public InspectionContingency Inspection { get; set; } = new InspectionContingency();
-        public ContingencyInfoModel Mortgage { get; set; } = new ContingencyInfoModel();
-        public ContingencyInfoModel Pest { get; set; } = new ContingencyInfoModel();
-        public ContingencyInfoModel Radon { get; set; } = new ContingencyInfoModel();
-        public LeadPaintContingency LeadPaint { get; set; } = new LeadPaintContingency();
-        public OtherContingency OtherContingency { get; set; } = new OtherContingency();
+        public UpdateOfferInspectionContingency Inspection { get; set; } = new UpdateOfferInspectionContingency();
+        public UpdateOfferContingencyInfoModel Mortgage { get; set; } = new UpdateOfferContingencyInfoModel();
+        public UpdateOfferContingencyInfoModel Pest { get; set; } = new UpdateOfferContingencyInfoModel();
+        public UpdateOfferContingencyInfoModel Radon { get; set; } = new UpdateOfferContingencyInfoModel();
+        public UpdateOfferLeadPaintContingency LeadPaint { get; set; } = new UpdateOfferLeadPaintContingency();
+        public UpdateOfferOtherContingency OtherContingency { get; set; } = new UpdateOfferOtherContingency();
     }
 
 
-    public class InspectionContingency : ContingencyInfoModel
+    public class UpdateOfferInspectionContingency : UpdateOfferContingencyInfoModel
     {
         public decimal DefectAllowance { get; set; }
         public bool IsDefectAllowance { get; set; }
     }
 
-    public class ContingencyInfoModel
+    public class UpdateOfferContingencyInfoModel
     {
         public bool IsSelect { get; set; }
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
     }
 
-    public class LeadPaintContingency
+    public class UpdateOfferLeadPaintContingency
     {
         public bool IsSelect { get; set; }
     }
 
-    public class OtherContingency
+    public class UpdateOfferOtherContingency
     {
         public bool IsSelect { get; set; }
         public string Address { get; set; }

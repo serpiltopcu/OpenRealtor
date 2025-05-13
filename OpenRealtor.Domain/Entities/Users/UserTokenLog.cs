@@ -14,6 +14,5 @@ namespace OpenRealtor.Domain.Entities.Users
         public string TokenCode { get; set; }
         public string Language { get; set; }
         public string ClientIp { get; set; }
-        public bool IsActive { get; set; }
     }
 }

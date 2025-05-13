@@ -1,21 +1,20 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Configurations.Log.BaseLog;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-    public class OfferContingencyLogConfiguration(string providerName) : IEntityTypeConfiguration<OfferContingencyLog>
+    public class OfferContingencyLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<OfferContingencyLog>(providerName)
     {
-        public void Configure(EntityTypeBuilder<OfferContingencyLog> builder)
+        public override void Configure(EntityTypeBuilder<OfferContingencyLog> builder)
         {
-            builder.ToTable("OfferContingencies");
-
-            builder.HasKey(e => e.Id);
-            builder.HasKey(e => e.OfferId);
-
+            base.Configure(builder);
+            builder.ToTable("OfferContingencyLogs");
+            builder.Property(e => e.OfferId).IsRequired();
             builder.Property(oc => oc.TypeKey)
                        .IsRequired()
                        .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));

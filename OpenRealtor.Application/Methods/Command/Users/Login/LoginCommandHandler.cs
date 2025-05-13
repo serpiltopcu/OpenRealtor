@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Application.Methods.Command.Users.Register;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 
@@ -24,7 +25,7 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
 
         bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.Password);
 
-        if (!isPasswordValid)
+        if (!isPasswordValid )
         {
             return DefaultResponse<LoginDto>.Failure("PasswordIsWrong!");
         }
@@ -35,9 +36,13 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
 
         var loginDto = new LoginDto
         {
-            UserId = user.Id,
             Token = tokenDto.Token,
-            Name = user.Name
+            User = new LoginUserInfo()
+            {
+                Email = user.Email,
+                Name = user.Name,
+                Id = user.Id
+            },
         };
 
         return DefaultResponse<LoginDto>.Successful(loginDto);

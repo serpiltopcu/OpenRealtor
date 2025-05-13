@@ -19,7 +19,6 @@ public class UserConfiguration(string providerName) : BaseEntityConfiguration<Us
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.LastName)
-               .IsRequired()
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.Email)
@@ -27,20 +26,16 @@ public class UserConfiguration(string providerName) : BaseEntityConfiguration<Us
                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(u => u.PhoneNumber)
-               .IsRequired()
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(15), providerName));
 
         builder.Property(u => u.Password)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName))
                .IsRequired();
 
-        builder.Property(u => u.RoleTypeKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName))
-               .IsRequired();
+        builder.Property(u => u.RoleTypeKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
-        builder.Property(u => u.StatusKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName))
-               .IsRequired();
+        builder.Property(u => u.StatusKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
-        builder.Property(u => u.Address).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName))
-             .IsRequired();
+        builder.Property(u => u.Address).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
     }
 }

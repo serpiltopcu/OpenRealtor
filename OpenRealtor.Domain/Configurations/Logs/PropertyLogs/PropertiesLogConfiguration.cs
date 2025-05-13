@@ -11,7 +11,7 @@ public class PropertiesLogConfiguration(string providerName) : BaseLogEntityConf
     public override void Configure(EntityTypeBuilder<PropertiesLog> builder)
     {
         base.Configure(builder);
-        builder.ToTable("Properties");
+        builder.ToTable("PropertiesLogs");
 
         builder.Property(p => p.Title)
                .IsRequired()

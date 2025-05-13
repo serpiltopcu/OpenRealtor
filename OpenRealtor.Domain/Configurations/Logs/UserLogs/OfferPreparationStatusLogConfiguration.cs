@@ -10,7 +10,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.UserLogs
         public void Configure(EntityTypeBuilder<OfferPreparationStatusLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("OfferPreparationStatuses");
+            builder.ToTable("OfferPreparationStatusLogs");
 
             builder.Property(ops => ops.UserId).IsRequired();
 

@@ -6,6 +6,5 @@ namespace OpenRealtor.Domain.Entities.Logs.UserLogss
     {
         public long UserId { get; set; }
         public string Title { get; set; }
-        public bool IsActive { get; set; }
     }
 }

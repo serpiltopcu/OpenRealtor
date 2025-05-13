@@ -10,22 +10,21 @@ namespace OpenRealtor.Domain.Configurations.Base
         public virtual void Configure(EntityTypeBuilder<T> builder)
         {
             builder.HasKey(e => e.Id);
+
             builder.Property(a => a.IsActive);
+
             builder.Property(e => e.CreatedDate)
                     .IsRequired()
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
-            builder.Property(e => e.CreatedByUserId)
-                   .IsRequired();
+            builder.Property(bg => bg.CreatedByUserId).IsRequired();
+            builder.Property(bg => bg.DmlUserId);
 
             builder.Property(e => e.DmlDate)
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                     .IsRequired()
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
-
-            builder.Property(e => e.DmlUserId)
-                    .IsRequired();
 
             builder.Property(e => e.DmlType)
                     .IsRequired()

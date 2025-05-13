@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc.Filters;
 using Microsoft.Extensions.Primitives;
 using Newtonsoft.Json;
+using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
 namespace OpenRealtor.API.Helpers.ActionFilter;
@@ -16,12 +17,12 @@ public class RequestFilterAttribute(ICurrentUserService currentUserService) : Ac
             {
                 var exceptionLog = PrepareExceptionLog(context);
 
-#if DEBUG
-                context.Result = new JsonResult(exceptionLog);
-#else
+//#if DEBUG
+//                context.Result = new JsonResult(exceptionLog);
+//#else
 
                 context.Result = new JsonResult(DefaultResponse.Failure("FailureRequest"));
-#endif
+//#endif
             }
         }
         catch (Exception e)
