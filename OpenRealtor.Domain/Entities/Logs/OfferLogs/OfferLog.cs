@@ -7,6 +7,7 @@ namespace OpenRealtor.Domain.Entities.Logs.OfferLogs;
 
 public class OfferLog : BaseLogEntity
 {
+    public long? OfferId { get; set; }
     public long? PropertyId { get; set; }
     public long UserId { get; set; }
     public string PropertyAddress { get; set; }

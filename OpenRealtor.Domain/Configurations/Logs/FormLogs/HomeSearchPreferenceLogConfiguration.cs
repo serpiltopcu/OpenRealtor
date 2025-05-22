@@ -20,13 +20,17 @@ namespace OpenRealtor.Domain.Configurations.Form
             base.Configure(builder);
             builder.ToTable("HomeSearchPreferenceLogs");
 
+            builder.Property(o => o.HomeSearchPreferenceId)
+            .IsRequired()
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+
             builder.Property(oc => oc.PriceMin)
-                       .IsRequired()
-                       .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+                      .IsRequired()
+                      .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
             builder.Property(oc => oc.PriceMax)
                      .IsRequired()
-                     .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
             builder.Property(oc => oc.HomeTypeSingle).IsRequired();
             builder.Property(oc => oc.HomeTypeMulti).IsRequired();
@@ -38,9 +42,9 @@ namespace OpenRealtor.Domain.Configurations.Form
 
             builder.Property(oc => oc.PreferredCities)
                      .IsRequired()
-                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
 
-            builder.Property(oc => oc.BedroomCount).IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+            builder.Property(oc => oc.BedroomCount).IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
 
             builder.Property(oc => oc.MustHaves)
                      .IsRequired()

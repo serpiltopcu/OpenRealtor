@@ -10,5 +10,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList;
 
 public class GetListQuery : IRequest<DefaultResponse<List<GetListDto>>>
 {
-    public long OfferId { get; set; }
+    public int Skip { get; set; }
+    public int Take { get; set; } = 10;
+    public string Search { get; set; }
 }

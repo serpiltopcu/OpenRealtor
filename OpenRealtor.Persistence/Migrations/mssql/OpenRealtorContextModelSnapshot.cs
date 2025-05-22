@@ -1065,8 +1065,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<int>("BedroomCount")
-                        .HasColumnType("INT");
+                    b.Property<string>("BedroomCount")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(10)");
 
                     b.Property<string>("BuyingTimelineKey")
                         .IsRequired()
@@ -1098,6 +1099,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<string>("Email")
                         .IsRequired()
                         .HasColumnType("NVARCHAR(100)");
+
+                    b.Property<int>("HomeSearchPreferenceId")
+                        .HasColumnType("INT");
 
                     b.Property<bool>("HomeTypeCombo")
                         .HasColumnType("bit");
@@ -1138,13 +1142,13 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.Property<string>("PreferredCities")
                         .IsRequired()
-                        .HasColumnType("NVARCHAR(50)");
+                        .HasColumnType("NVARCHAR(2000)");
 
-                    b.Property<int>("PriceMax")
-                        .HasColumnType("INT");
+                    b.Property<decimal>("PriceMax")
+                        .HasColumnType("DECIMAL(18,2)");
 
-                    b.Property<int>("PriceMin")
-                        .HasColumnType("INT");
+                    b.Property<decimal>("PriceMin")
+                        .HasColumnType("DECIMAL(18,2)");
 
                     b.Property<string>("ReferralSourceKey")
                         .IsRequired()
@@ -1548,6 +1552,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .ValueGeneratedOnAdd()
                         .HasColumnType("NVARCHAR(10)")
                         .HasDefaultValue("I");
+
+                    b.Property<int>("OfferId")
+                        .HasColumnType("INT");
 
                     b.Property<DateTime>("OfferValidityDate")
                         .HasColumnType("DATETIME2(0)");
