@@ -8,7 +8,7 @@ using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-    public class OfferContingencyLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<OfferContingencyLog>(providerName)
+    public class OfferContingencyLogConfiguration(string providerName) : BaseLogEntityConfiguration<OfferContingencyLog>(providerName)
     {
         public override void Configure(EntityTypeBuilder<OfferContingencyLog> builder)
         {

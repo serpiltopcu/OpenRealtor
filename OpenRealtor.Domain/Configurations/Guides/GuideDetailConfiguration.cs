@@ -14,14 +14,11 @@ namespace OpenRealtor.Domain.Configurations.Guides
             base.Configure(builder);
             builder.ToTable("GuideDetails");
 
-            builder.HasOne(gd => gd.Guide)
-                   .WithMany()
-                   .HasForeignKey(gd => gd.GuideId).IsRequired();
+            builder.Property(gd => gd.GuideId).IsRequired();
 
             builder.Property(gd => gd.Title)
                    .IsRequired()
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
-
 
             builder.Property(gd => gd.Description)
                 .HasColumnType(HelperService.GetColumnType(HelperService.GetLongStringType(), providerName));

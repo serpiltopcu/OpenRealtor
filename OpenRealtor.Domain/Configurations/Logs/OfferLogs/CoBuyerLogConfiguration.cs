@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Configurations.Log.BaseLog;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-    public class CoBuyerLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<CoBuyerLog>(providerName)
+    public class CoBuyerLogConfiguration(string providerName) : BaseLogEntityConfiguration<CoBuyerLog>(providerName)
     {
         public override void Configure(EntityTypeBuilder<CoBuyerLog> builder)
         {
@@ -41,11 +41,6 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
             builder.Property(oc => oc.Address)
                      .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
-
-            builder.Property(oc => oc.IsActive)
-                     .IsRequired()
-                     .HasDefaultValue(true);
-
         }
     }
 }

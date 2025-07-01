@@ -12,51 +12,56 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
     {
         public long OfferId { get; set; }
         public string PropertyAddress { get; set; }
-        public string PropertyUsingType { get; set; }
+        public string PropertyUsingTypeKey { get; set; }
         public decimal PurchasePrice { get; set; }
-        public DateTime OfferValidityDate { get; set; }
-        public bool UseLoan { get; set; }
-        public int DownPayment { get; set; }
+        public string OfferValidityDate { get; set; }
+        public string OfferValidityTime { get; set; }
+        public string PayOptionTypeKey { get; set; }
+        public int? DownPayment { get; set; }
         public decimal InitialDeposit { get; set; }
         public decimal AdditionalDeposit { get; set; }
-        public DateTime PSSignDate { get; set; }
-        public DateTime ClosingDate { get; set; }
-        public List<UpdateOfferDocumentModel> PreApprovals { get; set; }
-        public List<UpdateOfferDocumentModel> PictureOfChecks { get; set; }
-        public UpdateOfferContingencyModel Contingency { get; set; }
+        public string PSSignDate { get; set; }
+        public string ClosingDate { get; set; }
+        public string ClosingTime { get; set; }
+        public List<UpdateOfferDocumentModel> PreApprovalDocumentss { get; set; }
+        public List<UpdateOfferDocumentModel> InitialDepositDocuments { get; set; }
+        public UpdateOfferContingencyModel ContingencyData { get; set; }
         public UpdateOfferEscalationClauseModel EscalationClause { get; set; }
-        public string FirstName { get; set; }
-        public string LastName { get; set; }
-        public string Email { get; set; }
-        public string PhoneNumber { get; set; }
-        public string Address { get; set; }
-        public bool WillBuyWithSomeoneElse { get; set; }
         public UpdateOfferCoBuyerModel CoBuyer { get; set; }
-
-
-
+        public UpdateOfferBuyerModel Buyer { get; set; }
     }
 
-    public class UpdateOfferCoBuyerModel
+    public class UpdateOfferBuyerModel : UpdateOfferBuyerInfo
+    {
+        public bool WillBuyWithSomeoneElse { get; set; }
+        public string SignatureImage { get; set; }
+        public string SignatureAt { get; set; }
+    }
+
+    public class UpdateOfferBuyerInfo
     {
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public string Email { get; set; }
         public string PhoneNumber { get; set; }
-        public bool IsSameAddressWithBuyer { get; set; }
         public string Address { get; set; }
+    }
+
+    public class UpdateOfferCoBuyerModel : UpdateOfferBuyerInfo
+    {
+        public bool IsSameAddressWithBuyer { get; set; }
     }
 
 
     public class UpdateOfferEscalationClauseModel
     {
+        public bool IsSelect { get; set; }
         public decimal MaximumOfferPrice { get; set; }
         public decimal IncrementAmount { get; set; }
     }
 
     public class UpdateOfferDocumentModel
     {
-        public long? Id { get; set; }
         public byte[] File { get; set; }
         public string ContentType { get; set; }
         public string FileName { get; set; }
@@ -82,8 +87,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
     public class UpdateOfferContingencyInfoModel
     {
         public bool IsSelect { get; set; }
-        public DateTime? FromDate { get; set; }
-        public DateTime? ToDate { get; set; }
+        public string FromDate { get; set; }
+        public string ToDate { get; set; }
     }
 
     public class UpdateOfferLeadPaintContingency

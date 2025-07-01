@@ -8,7 +8,6 @@ namespace OpenRealtor.Domain.Entities.Logs.BaseLog
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
         public long Id { get; set; }
-        public DateTime LogDate { get; set; } = DateTime.Now;
-        public string LogType { get; set; }
+        public DateTime LogDate { get; set; }
     }
 }

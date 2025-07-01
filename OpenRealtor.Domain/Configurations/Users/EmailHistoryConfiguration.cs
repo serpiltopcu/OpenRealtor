@@ -13,14 +13,11 @@ public class EmailHistoryConfiguration(string providerName) : BaseDmlEntityConfi
         base.Configure(builder);
         builder.ToTable("EmailHistories");
 
-        builder.HasOne(bgm => bgm.User)
-               .WithMany()
-               .HasForeignKey(bgm => bgm.UserId).IsRequired();
+        builder.Property(bgm => bgm.UserId).IsRequired();
 
         builder.Property(u => u.SenderEmail)
              .IsRequired()
              .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
-
 
         builder.Property(e => e.RecipientEmail)
             .IsRequired()

@@ -12,13 +12,9 @@ namespace OpenRealtor.Domain.Configurations.Users
             base.Configure(builder);
             builder.ToTable("FavouriteDetails");
 
-            builder.HasOne(fd => fd.Favourite)
-                   .WithMany()
-                   .HasForeignKey(fd => fd.FavouriteId).IsRequired();
+            builder.Property(fd => fd.FavouriteId).IsRequired();
 
-            builder.HasOne(fd => fd.Property)
-                   .WithMany()
-                   .HasForeignKey(fd => fd.PropertyId).IsRequired();
+            builder.Property(fd => fd.PropertyId).IsRequired();
 
             builder.Property(fd => fd.IsActive)
                    .IsRequired();

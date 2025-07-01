@@ -13,9 +13,7 @@ namespace OpenRealtor.Domain.Configurations.Guides
             base.Configure(builder);
             builder.ToTable("GuideDetailAttachments");
 
-            builder.HasOne(gda => gda.GuideDetail)
-                   .WithMany()
-                   .HasForeignKey(gda => gda.GuideDetailId).IsRequired();
+            builder.Property(gda => gda.GuideDetailId).IsRequired();
 
             builder.Property(gda => gda.FileName)
             .IsRequired()

@@ -9,7 +9,7 @@ using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-    public class OfferDocumentLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<OfferDocumentLog>(providerName)
+    public class OfferDocumentLogConfiguration(string providerName) : BaseLogEntityConfiguration<OfferDocumentLog>(providerName)
     {
         public override void Configure(EntityTypeBuilder<OfferDocumentLog> builder)
         {
@@ -18,23 +18,10 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
             builder.ToTable("OfferDocumentLog");
 
             builder.Property(e => e.OfferId).IsRequired();
-
-            builder.Property(od => od.File)
-                       .IsRequired()
-                         .HasColumnType(HelperService.GetColumnType(HelperService.GetVarBinaryType(), providerName));
-
-            builder.Property(od => od.ContentType)
-                   .IsRequired()
-                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
-
-            builder.Property(od => od.FileName)
-                   .IsRequired()
-                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(200), providerName));
-
-            builder.Property(od => od.DocumentTypeKey)
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
-
-            builder.Property(oc => oc.IsActive).HasDefaultValue(true);
+            builder.Property(e => e.DocumentId).IsRequired();
+            builder.Property(od => od.TypeKey)
+                               .IsRequired()
+                                  .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
         }
     }
 

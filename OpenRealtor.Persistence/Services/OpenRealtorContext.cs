@@ -1,9 +1,10 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Configurations.Definitions;
-using OpenRealtor.Domain.Configurations.Form;
 using OpenRealtor.Domain.Configurations.General;
 using OpenRealtor.Domain.Configurations.Guides;
+using OpenRealtor.Domain.Configurations.HomeSearchPreferences;
 using OpenRealtor.Domain.Configurations.Log.DefinitionLogs;
+using OpenRealtor.Domain.Configurations.Logs.HomeSearchPreferenceLogs;
 using OpenRealtor.Domain.Configurations.Logs.OfferLogs;
 using OpenRealtor.Domain.Configurations.Logs.PropertyLogs;
 using OpenRealtor.Domain.Configurations.Logs.UserLogs;
@@ -12,12 +13,12 @@ using OpenRealtor.Domain.Configurations.Offers;
 using OpenRealtor.Domain.Configurations.Property;
 using OpenRealtor.Domain.Configurations.Users;
 using OpenRealtor.Domain.Entities.Definitions;
-using OpenRealtor.Domain.Entities.Form;
 using OpenRealtor.Domain.Entities.General;
 using OpenRealtor.Domain.Entities.Guides;
+using OpenRealtor.Domain.Entities.HomeSearchPreferences;
 using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
-using OpenRealtor.Domain.Entities.Logs.FormLogs;
 using OpenRealtor.Domain.Entities.Logs.GuideLogs;
+using OpenRealtor.Domain.Entities.Logs.HomeSearchPreferenceLogs;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
 using OpenRealtor.Domain.Entities.Logs.UserLogss;
@@ -54,6 +55,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<PropertyAddress> PropertyAddresses { get; set; }
         public DbSet<PropertyAttachment> PropertyAttachments { get; set; }
         public DbSet<TourRequest> TourRequests { get; set; }
+        public DbSet<ReferralSource> ReferralSources { get; set; }
         public DbSet<HomeSearchPreference> HomeSearchPreferences { get; set; }
 
         #region Offer
@@ -61,6 +63,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<OfferContingency> OfferContingencies { get; set; }
         public DbSet<OfferDocument> OfferDocuments { get; set; }
         public DbSet<CoBuyer> CoBuyers { get; set; }
+        public DbSet<Buyer> Buyers { get; set; }
         public DbSet<EscalationClause> EscalationClauses { get; set; }
         public DbSet<ContactRequest> ContactRequests { get; set; }
         #endregion
@@ -71,6 +74,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<Message> Messages { get; set; }
         public DbSet<MessageDetail> MessageDetails { get; set; }
         public DbSet<UserTokenLog> UserTokenLogs { get; set; }
+        public DbSet<UserDocument> UserDocuments { get; set; }
 
         #region Logs
         public DbSet<AgentLog> AgentLogs { get; set; }
@@ -90,8 +94,9 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<PropertyAddressLog> PropertyAddressLogs { get; set; }
         public DbSet<TourRequestLog> TourRequestLogs { get; set; }
         public DbSet<OfferContingencyLog> OfferContingencuLogs { get; set; }
-        public DbSet<OfferDetailLog> OfferDetailLogs { get; set; }
+        public DbSet<BuyerLog> BuyerLogs { get; set; }
         public DbSet<HomeSearchPreferenceLog> HomeSearchPreferenceLogs { get; set; }
+        public DbSet<UserDocumentLog> UserDocumentLogs { get; set; }
         #endregion
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -117,6 +122,13 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.Entity<Domain.Entities.Offers.Offer>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.OfferDocument>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.CoBuyer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.OfferContingency>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.Buyer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.CoBuyer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.EscalationClause>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.General.ReferralSource>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.HomeSearchPreferences.HomeSearchPreference>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Users.UserDocument>().HasQueryFilter(a => a.IsActive);
 
             var providerName = Database.ProviderName;
 
@@ -148,6 +160,10 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new PropertyAttachmentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new HomeSearchPreferenceConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new ContactRequestConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new BuyerConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new ReferralSourceConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferDocumentConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new UserDocumentConfiguration(providerName));
 
             #region Logs 
 
@@ -169,11 +185,14 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new OfferDocumentLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EscalationClauseLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferPreparationStatusLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new BuyerLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new UserDocumentLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferDocumentLogConfiguration(providerName));
             #endregion
 
             #region SeedData
-            modelBuilder.Entity<DefinitionLog>().HasData(SeedData.DefinitionSeed.Data());
-            modelBuilder.Entity<DefinitionDetailLog>().HasData(SeedData.DefinitionDetailSeed.Data());
+            modelBuilder.Entity<Definition>().HasData(SeedData.DefinitionSeed.Data());
+            modelBuilder.Entity<DefinitionDetail>().HasData(SeedData.DefinitionDetailSeed.Data());
             #endregion
 
             base.OnModelCreating(modelBuilder);

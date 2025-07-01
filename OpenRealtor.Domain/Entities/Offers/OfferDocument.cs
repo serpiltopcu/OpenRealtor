@@ -1,24 +1,23 @@
-﻿using System;
+﻿using OpenRealtor.Domain.Entities.Base;
+using OpenRealtor.Domain.Entities.Users;
+using System;
 using System.Collections.Generic;
-using System.ComponentModel.DataAnnotations.Schema;
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
 namespace OpenRealtor.Domain.Entities.Offers
 {
-  public  class OfferDocument
+  public  class OfferDocument : BaseEntity
     {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public long Id { get; set; }
         public long OfferId { get; set; }
+        [ForeignKey("OfferId")]
         public Offer Offer { get; set; }
-        public byte[] File { get; set; }
-        public string ContentType { get; set; }
-        public string FileName { get; set; }
-        public string DocumentTypeKey { get; set; }
-        public bool IsActive { get; set; }
+        public long DocumentId { get; set; }
+        [ForeignKey("DocumentId")]
+        public UserDocument Document { get; set; }
+        public string TypeKey { get; set; }
     }
 }

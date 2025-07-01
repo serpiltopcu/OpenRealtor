@@ -14,10 +14,7 @@ namespace OpenRealtor.Domain.Configurations.Users
 
             builder.ToTable("Favourites");
 
-
-            builder.HasOne(f => f.User)
-                   .WithMany()
-                   .HasForeignKey(f => f.UserId).IsRequired();
+            builder.Property(f => f.UserId).IsRequired();
 
             builder.Property(f => f.Title)
                    .IsRequired()

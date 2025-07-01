@@ -16,16 +16,19 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
 
     private async Task<DefaultResponse<RegisterDto>> Register(RegisterCommand request, CancellationToken cancellationToken)
     {
-        var user = await context.Users.FirstOrDefaultAsync(x => x.Email == request.Email, cancellationToken);
+        var user = await context.Users.AnyAsync(x => x.Email == request.Email, cancellationToken);
 
-        if (user != null)
+        if (user)
         {
             return DefaultResponse<RegisterDto>.Failure("EmailHasBeenSaved");
         }
 
+        var userFullName = request.Name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
         var newUser = new User
         {
-            Name = request.Name,
+            Name = userFullName.Length == 1 ? userFullName[0] : string.Join(" ", userFullName.Take(userFullName.Length - 1)),
+            LastName = userFullName.Length == 1 ? null : userFullName.Last(),
             Email = request.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(request.Password),
             PhoneNumber = request.PhoneNumber,
@@ -34,15 +37,15 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
         await context.Users.AddAsync(newUser, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
 
-
         var tokenDto = tokenService.CreateToken(newUser.Id.ToString(), newUser.Name);
 
         var registerDto = new RegisterDto
         {
-            User = new RegisterUserInfo(){
+            User = new RegisterUserInfo()
+            {
                 Email = request.Email,
-                Name    = request.Name,
-                 Id = newUser.Id
+                Name = request.Name,
+                Id = newUser.Id
             },
             Token = tokenDto.Token
         };

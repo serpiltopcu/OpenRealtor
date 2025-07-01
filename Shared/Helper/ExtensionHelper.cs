@@ -9,9 +9,24 @@ namespace Shared.Helper
 {
     public static class DateTimeExtensions
     {
+        /// <summary>
+        /// "dd MMM, yyyy"
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
         public static string ConvertToSpecialFormat(this DateTime date)
         {
             return date.ToString("dd MMM, yyyy", CultureInfo.InvariantCulture);
         }
+          
+       static string[] formats = { "M/d/yyyy", "MM/dd/yyyy" };
+
+        /// <summary>
+        ///  "M/d/yyyy", "MM/dd/yyyy" 
+        /// </summary>
+        /// <param name="input"></param>
+        /// <returns></returns>
+        public static DateTime? ConvertStringToDatetime(this string input) =>
+            DateTime.TryParseExact(input, formats, CultureInfo.InvariantCulture, DateTimeStyles.None,out DateTime dt) ? dt : null;
     }
 }

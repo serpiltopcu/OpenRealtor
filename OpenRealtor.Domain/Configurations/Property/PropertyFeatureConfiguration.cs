@@ -13,9 +13,7 @@ public class PropertyFeatureConfiguration(string providerName) : BaseEntityConfi
         base.Configure(builder);
         builder.ToTable("PropertyFeatures");
 
-        builder.HasOne(bg => bg.Property)
-                .WithMany()
-                .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
                 .IsRequired();
 
         builder.Property(pf => pf.ParameterKey)

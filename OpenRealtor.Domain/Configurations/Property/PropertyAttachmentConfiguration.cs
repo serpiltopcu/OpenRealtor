@@ -13,9 +13,7 @@ namespace OpenRealtor.Domain.Configurations.Property
             base.Configure(builder);
             builder.ToTable("PropertyAttachments");
 
-            builder.HasOne(bg => bg.Property)
-                  .WithMany()
-                  .HasForeignKey(bg => bg.PropertyId)
+            builder.Property(bg => bg.PropertyId)
                   .IsRequired();
 
             builder.Property(tr => tr.Url)

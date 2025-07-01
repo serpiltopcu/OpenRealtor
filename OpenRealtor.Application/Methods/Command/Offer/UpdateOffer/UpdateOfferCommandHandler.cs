@@ -1,16 +1,10 @@
-﻿using Humanizer;
-using MediatR;
-using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
+﻿using MediatR;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Dto.OfferModel;
+using Shared.Helper;
 using Shared.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
 {
@@ -34,6 +28,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             _ = UpdateOffer(offer, request);
             _ = UpdateContingency(offer, request);
             _ = UpdateEscalationClause(offer, request);
+            _ = UpdateBuyer(offer, request);
             _ = UpdateCoBuyer(offer, request);
             _ = UpdateDocument(offer, request);
 
@@ -45,15 +40,15 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
         private DefaultResponse UpdateOffer(Domain.Entities.Offers.Offer offer, UpdateOfferCommand request)
         {
             offer.PropertyAddress = request.PropertyAddress;
-            offer.PropertyUsingType = request.PropertyUsingType;
+            offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
             offer.PurchasePrice = request.PurchasePrice;
-            offer.OfferValidityDate = request.OfferValidityDate;
-            offer.UseLoan = request.UseLoan;
+            offer.OfferValidityDate = request.OfferValidityDate.ConvertStringToDatetime().Value;
+            offer.PayOptionTypeKey = request.PayOptionTypeKey;
             offer.DownPayment = request.DownPayment;
             offer.InitialDeposit = request.InitialDeposit;
             offer.AdditionalDeposit = request.AdditionalDeposit;
-            offer.PSSignDate = request.PSSignDate;
-            offer.ClosingDate = request.ClosingDate;
+            offer.PSSignDate = request.PSSignDate.ConvertStringToDatetime().Value;
+            offer.ClosingDate = request.ClosingDate.ConvertStringToDatetime().Value;
             offer.DmlUserId = _userId;
             offer.DmlDate = DateTime.UtcNow;
             offer.DmlType = DmlTypeModel.Update;
@@ -64,55 +59,55 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
 
         private DefaultResponse UpdateContingency(Domain.Entities.Offers.Offer offer, UpdateOfferCommand request)
         {
-            if (request.Contingency != null)
+            if (request.ContingencyData != null)
             {
                 foreach (var item in offer.Contingencies)
                 {
                     if (item.TypeKey == ContingencyTypeKeyModel.Other)
                     {
-                        item.Address = request.Contingency.OtherContingency.Address;
-                        item.IsSelect = request.Contingency.OtherContingency.IsSelect;
+                        item.Address = request.ContingencyData.OtherContingency.Address;
+                        item.IsSelect = request.ContingencyData.OtherContingency.IsSelect;
                     }
 
                     if (item.TypeKey == ContingencyTypeKeyModel.LeadPaint)
                     {
-                        item.IsSelect = request.Contingency.LeadPaint.IsSelect;
+                        item.IsSelect = request.ContingencyData.LeadPaint.IsSelect;
                     }
 
                     if (item.TypeKey == ContingencyTypeKeyModel.PEST)
                     {
-                        item.FromDate = request.Contingency.Pest.FromDate;
-                        item.ToDate = request.Contingency.Pest.ToDate;
-                        item.IsSelect = request.Contingency.Pest.IsSelect;
+                        item.FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime();
+                        item.ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime();
+                        item.IsSelect = request.ContingencyData.Pest.IsSelect;
                     }
 
                     if (item.TypeKey == ContingencyTypeKeyModel.Radon)
                     {
-                        item.FromDate = request.Contingency.Radon.FromDate;
-                        item.ToDate = request.Contingency.Radon.ToDate;
-                        item.IsSelect = request.Contingency.Pest.IsSelect;
+                        item.FromDate = request.ContingencyData.Radon.FromDate.ConvertStringToDatetime();
+                        item.ToDate = request.ContingencyData.Radon.ToDate.ConvertStringToDatetime();
+                        item.IsSelect = request.ContingencyData.Pest.IsSelect;
                     }
                     if (item.TypeKey == ContingencyTypeKeyModel.Inspection)
                     {
-                        item.FromDate = request.Contingency.Inspection.FromDate;
-                        item.ToDate = request.Contingency.Inspection.ToDate;
-                        item.IsSelect = request.Contingency.Inspection.IsSelect;
-                        item.DefectAllowance = request.Contingency.Inspection.DefectAllowance;
-                        item.IsDefectAllowance = request.Contingency.Inspection.IsDefectAllowance;
+                        item.FromDate = request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime();
+                        item.ToDate = request.ContingencyData.Inspection.ToDate.ConvertStringToDatetime();
+                        item.IsSelect = request.ContingencyData.Inspection.IsSelect;
+                        item.DefectAllowance = request.ContingencyData.Inspection.DefectAllowance;
+                        item.IsDefectAllowance = request.ContingencyData.Inspection.IsDefectAllowance;
                     }
 
                     if (item.TypeKey == ContingencyTypeKeyModel.Mortgage)
                     {
-                        item.FromDate = request.Contingency.Mortgage.FromDate;
-                        item.ToDate = request.Contingency.Mortgage.ToDate;
-                        item.IsSelect = request.Contingency.Mortgage.IsSelect;
+                        item.FromDate = request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime();
+                        item.ToDate = request.ContingencyData.Mortgage.ToDate.ConvertStringToDatetime();
+                        item.IsSelect = request.ContingencyData.Mortgage.IsSelect;
                     }
 
                     if (item.TypeKey == ContingencyTypeKeyModel.PEST)
                     {
-                        item.FromDate = request.Contingency.Pest.FromDate;
-                        item.ToDate = request.Contingency.Pest.ToDate;
-                        item.IsSelect = request.Contingency.Pest.IsSelect;
+                        item.FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime();
+                        item.ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime();
+                        item.IsSelect = request.ContingencyData.Pest.IsSelect;
                     }
                 }
             }
@@ -149,9 +144,24 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             return DefaultResponse.Successful();
         }
 
+        private DefaultResponse UpdateBuyer(Domain.Entities.Offers.Offer offer, UpdateOfferCommand request)
+        {
+           
+            offer.Buyer.FirstName = request.Buyer.FirstName;
+            offer.Buyer.LastName = request.Buyer.LastName;
+            offer.Buyer.Address = request.Buyer.Address;
+            offer.Buyer.Email = request.Buyer.Email;
+            offer.Buyer.PhoneNumber = request.Buyer.PhoneNumber;
+            offer.Buyer.DmlType = DmlTypeModel.Update;
+            offer.Buyer.DmlDate = DateTime.UtcNow;
+            offer.Buyer.DmlUserId = _userId;
+
+            return DefaultResponse.Successful();
+        }
+
         private DefaultResponse UpdateCoBuyer(Domain.Entities.Offers.Offer offer, UpdateOfferCommand request)
         {
-            if (request.WillBuyWithSomeoneElse)
+            if (request.Buyer.WillBuyWithSomeoneElse)
             {
                 offer.CoBuyer = new Domain.Entities.Offers.CoBuyer()
                 {
@@ -174,6 +184,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
 
             return DefaultResponse.Successful();
         }
+
 
         private DefaultResponse UpdateDocument(Domain.Entities.Offers.Offer offer, UpdateOfferCommand request)
         {

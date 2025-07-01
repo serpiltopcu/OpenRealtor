@@ -12,6 +12,7 @@ public static class DependencyInjection
         services.AddTransient<IConfigSettingService, ConfigSettingService>();
         services.AddTransient<IStreamRequestService, StreamRequestService>();
         services.AddTransient<ICurrentUserService, CurrentUserService>();
+        services.AddTransient<IDefinitionService, DefinitionService>();
         return services;
     }
 }

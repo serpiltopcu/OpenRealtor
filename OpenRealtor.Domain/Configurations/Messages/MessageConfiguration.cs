@@ -13,19 +13,14 @@ public class MessageConfiguration(string providerName) : IEntityTypeConfiguratio
         builder.ToTable("Messages");
 
         builder.HasKey(d => d.Id);
-        builder.HasOne(bg => bg.Property)
-            .WithMany()
-            .HasForeignKey(bg => bg.PropertyId)
+
+        builder.Property(bg => bg.PropertyId)
             .IsRequired();
 
-        builder.HasOne(bg => bg.Sender)
-               .WithMany()
-               .HasForeignKey(bg => bg.SenderId)
+        builder.Property(bg => bg.SenderId)
                .IsRequired();
 
-        builder.HasOne(bg => bg.Receiver)
-              .WithMany()
-              .HasForeignKey(bg => bg.ReceiverId)
+        builder.Property(bg => bg.ReceiverId)
               .IsRequired();
 
         builder.Property(e => e.CreatedDate)

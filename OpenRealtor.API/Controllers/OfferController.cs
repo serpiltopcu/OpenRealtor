@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
+using OpenRealtor.Application.Methods.Command.Offer.DeleteOffer;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
 using OpenRealtor.Application.Methods.Command.Users.UpdateProfile;
+using OpenRealtor.Application.Methods.Query.Offer.GetDetail;
 using OpenRealtor.Application.Methods.Query.Offer.GetList;
 using OpenRealtor.Application.Methods.Query.User.GetProfile;
 
@@ -24,6 +26,14 @@ namespace OpenRealtor.API.Controllers
         public async Task<IActionResult> GetList([FromQuery] GetListQuery query) => Ok(await Mediator.Send(query));
 
         /// <summary>
+        /// get detail by id
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetDetail([FromQuery] GetDetailQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
         /// add offer
         /// </summary>
         /// <param name="command"></param>
@@ -39,5 +49,13 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> UpdateOffer([FromBody] UpdateOfferCommand command) => Ok(await Mediator.Send(command));
+
+        /// <summary>
+        /// Delete by id
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<IActionResult> Delete([FromBody] DeleteOfferCommand command) => Ok(await Mediator.Send(command));
     }
 }

@@ -1,5 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
 using System;
@@ -10,22 +11,19 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Domain.Configurations.Offers
 {
-    public class CoBuyerConfiguration(string providerName) : IEntityTypeConfiguration<CoBuyer>
+    public class CoBuyerConfiguration(string providerName) : BaseEntityConfiguration<CoBuyer>(providerName)
     {
-        public void Configure(EntityTypeBuilder<CoBuyer> builder)
+        public override void Configure(EntityTypeBuilder<CoBuyer> builder)
         {
+            base.Configure(builder);
             builder.ToTable("CoBuyers");
 
-            builder.HasKey(e => e.Id);
-
-            builder.HasOne(bg => bg.Offer)
-             .WithMany()
-             .HasForeignKey(bg => bg.OfferId)
+            builder.Property(bg => bg.OfferId)
              .IsRequired();
 
             builder.Property(oc => oc.FirstName)
-                       .IsRequired()
-                       .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+                     .IsRequired()
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.LastName)
                      .IsRequired()
@@ -42,14 +40,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
             builder.Property(oc => oc.IsSameAddressWithBuyer).IsRequired();
 
             builder.Property(oc => oc.Address)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
-
-            builder.Property(oc => oc.IsActive)
-                    .IsRequired()
-                    .HasDefaultValue(true);
-
-
         }
     }
 }

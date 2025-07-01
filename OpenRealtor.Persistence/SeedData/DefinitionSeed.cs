@@ -162,6 +162,62 @@ public static class DefinitionSeed
                     new CultureInfo("tr-TR"),
                     DateTimeStyles.None
                     )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+                Value = "HomePreferenceHomeTypeKey",
+                Description = "HomePreferenceHomeTypeKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceOptionKey,
+                Value = "HomePreferenceOptionKey",
+                Description = "HomePreferenceOptionKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceStatusKey,
+                Value = "HomePreferenceStatusKey",
+                Description = "HomePreferenceStatusKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Value = "HomePreferenceBuyingTimeFrameKey",
+                Description = "HomePreferenceBuyingTimeFrameKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
             }
         ];
     }

@@ -13,9 +13,7 @@ public class SmsValidationConfiguration(string providerName) : BaseDmlEntityConf
         base.Configure(builder);
         builder.ToTable("SmsValidation");
 
-        builder.HasOne(bgm => bgm.User)
-               .WithMany()
-               .HasForeignKey(bgm => bgm.UserId).IsRequired();
+        builder.Property(bgm => bgm.UserId).IsRequired();
 
         builder.Property(u => u.Code)
              .IsRequired()

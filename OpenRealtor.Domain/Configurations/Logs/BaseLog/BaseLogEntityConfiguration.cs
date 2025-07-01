@@ -35,11 +35,6 @@ namespace OpenRealtor.Domain.Configurations.Log.BaseLog
                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                   .IsRequired()
                   .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
-
-            builder.Property(e => e.LogType)
-                  .IsRequired()
-                  .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName))
-                  .HasDefaultValue("I");
         }
     }
 }

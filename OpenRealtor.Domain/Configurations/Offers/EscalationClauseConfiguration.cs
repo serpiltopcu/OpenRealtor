@@ -1,5 +1,6 @@
-﻿using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Helpers;
 using System;
@@ -10,17 +11,14 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Domain.Configurations.Offers
 {
- public   class EscalationClauseConfiguration(string providerName) : IEntityTypeConfiguration<EscalationClause>
+ public   class EscalationClauseConfiguration(string providerName) : BaseEntityConfiguration<EscalationClause>(providerName)
     {
-        public void Configure(EntityTypeBuilder<EscalationClause> builder)
+        public override void Configure(EntityTypeBuilder<EscalationClause> builder)
         {
+            base.Configure(builder);
             builder.ToTable("EscalationClauses");
 
-            builder.HasKey(e => e.Id);
-
-            builder.HasOne(bg => bg.Offer)
-             .WithMany()
-             .HasForeignKey(bg => bg.OfferId)
+            builder.Property(bg => bg.OfferId)
              .IsRequired();
 
             builder.Property(oc => oc.MaximumOfferPrice)
@@ -30,8 +28,6 @@ namespace OpenRealtor.Domain.Configurations.Offers
             builder.Property(oc => oc.IncrementAmount)
                    .IsRequired()
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
-
-            builder.Property(oc => oc.IsActive).HasDefaultValue(true);
         }
     }
 }

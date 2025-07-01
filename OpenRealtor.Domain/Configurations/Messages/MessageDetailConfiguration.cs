@@ -14,19 +14,13 @@ public class MessageDetailConfiguration(string providerName) : IEntityTypeConfig
 
         builder.HasKey(d => d.Id);
 
-        builder.HasOne(bg => bg.Message)
-               .WithMany()
-               .HasForeignKey(bg => bg.MessageId)
+        builder.Property(bg => bg.MessageId)
                .IsRequired();
 
-        builder.HasOne(bg => bg.FromUser)
-               .WithMany()
-               .HasForeignKey(bg => bg.FromUserId)
+        builder.Property(bg => bg.FromUserId)
                .IsRequired();
 
-        builder.HasOne(bg => bg.ToUser)
-              .WithMany()
-              .HasForeignKey(bg => bg.ToUserId)
+        builder.Property(bg => bg.ToUserId)
               .IsRequired();
 
         builder.Property(pa => pa.Text)

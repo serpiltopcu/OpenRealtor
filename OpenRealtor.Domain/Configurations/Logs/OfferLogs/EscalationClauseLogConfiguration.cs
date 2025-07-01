@@ -12,7 +12,7 @@ using OpenRealtor.Domain.Configurations.Log.BaseLog;
 
 namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
 {
-  public  class EscalationClauseLogConfiguration(string providerName) : BaseLogEntityOnlyLogDmlConfiguration<EscalationClauseLog>(providerName)
+  public  class EscalationClauseLogConfiguration(string providerName) : BaseLogEntityConfiguration<EscalationClauseLog>(providerName)
     {
         public override void Configure(EntityTypeBuilder<EscalationClauseLog> builder)
         {
@@ -26,8 +26,6 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
             builder.Property(oc => oc.IncrementAmount)
                    .IsRequired()
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
-
-            builder.Property(oc => oc.IsActive).HasDefaultValue(true);
 
         }
     }

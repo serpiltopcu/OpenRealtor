@@ -14,14 +14,10 @@ public class TourRequestConfiguration(string providerName) : BaseDmlEntityConfig
         builder.ToTable("TourRequests");
 
 
-        builder.HasOne(bg => bg.Property)
-              .WithMany()
-              .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
               .IsRequired();
 
-        builder.HasOne(bg => bg.User)
-               .WithMany()
-               .HasForeignKey(bg => bg.UserId)
+        builder.Property(bg => bg.UserId)
                .IsRequired();
 
         builder.Property(tr => tr.RequestDate)

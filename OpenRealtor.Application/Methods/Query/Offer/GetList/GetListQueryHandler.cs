@@ -15,7 +15,6 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-
             var dto = context.Offers.Where(a => a.CreatedByUserId == currentUserService.GetUserId());
 
             var groupList = dto.GroupBy(
@@ -30,7 +29,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
             var model = groupList.Select(a => new GetListDto()
             {
                 CreatedDate = a.Offers.FirstOrDefault().CreatedDate.ConvertToSpecialFormat(),
-                Id = a.Offers.FirstOrDefault().Id,
+                Id = EncryptDecryptHelper.Encrypt(a.Offers.FirstOrDefault().Id),
                 OfferValidityDate = a.Offers.FirstOrDefault().OfferValidityDate.ConvertToSpecialFormat(),
                 PurchasePrice = a.Offers.FirstOrDefault().PurchasePrice,
                 PropertyAddress = a.PropertyAddress,
@@ -38,7 +37,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                 List = a.Offers.Select(b => new GetListInfoDto()
                 {
                     CreatedDate = b.CreatedDate.ConvertToSpecialFormat(),
-                    Id = b.Id,
+                    Id = EncryptDecryptHelper.Encrypt(a.Offers.FirstOrDefault().Id),
                     OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
                     Status = b.StatusKey.ToString(),
@@ -46,6 +45,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
             }).ToList();
 
             return DefaultResponse<List<GetListDto>>.Successful(model);
+
 
         }
     }

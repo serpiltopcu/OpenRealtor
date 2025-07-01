@@ -6,34 +6,22 @@ using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Offers
 {
-    public class OfferDocumentConfiguration(string providerName) : IEntityTypeConfiguration<OfferDocument>
+    public class OfferDocumentConfiguration(string providerName) : BaseEntityConfiguration<OfferDocument>(providerName)
     {
-        public void Configure(EntityTypeBuilder<OfferDocument> builder)
+        public override void Configure(EntityTypeBuilder<OfferDocument> builder)
         {
+            base.Configure(builder);
             builder.ToTable("OfferDocuments");
 
-            builder.HasOne(bg => bg.Offer)
-                  .WithMany()
-                  .HasForeignKey(bg => bg.OfferId)
+            builder.Property(bg => bg.OfferId)
                   .IsRequired();
 
+            builder.Property(bg => bg.DocumentId)
+                .IsRequired();
 
-            builder.Property(od => od.File)
-                       .IsRequired()
-                         .HasColumnType(HelperService.GetColumnType(HelperService.GetVarBinaryType(), providerName));
-
-            builder.Property(od => od.ContentType)
+            builder.Property(od => od.TypeKey)
                    .IsRequired()
                       .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
-
-            builder.Property(od => od.FileName)
-                   .IsRequired()
-                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(200), providerName));
-
-            builder.Property(od => od.DocumentTypeKey)
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
-
-            builder.Property(oc => oc.IsActive).HasDefaultValue(true);
         }
     }
 

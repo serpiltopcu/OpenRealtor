@@ -4,11 +4,8 @@ using OpenRealtor.Domain.Entities.Base;
 
 namespace OpenRealtor.Domain.Entities.Offers
 {
-    public class OfferContingency 
+    public class OfferContingency : BaseEntity
     {
-        [Key]
-        [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
-        public long Id { get; set; }
         public long OfferId { get; set; }
         [ForeignKey("OfferId")]
         public Offer Offer { get; set; }
@@ -17,8 +14,8 @@ namespace OpenRealtor.Domain.Entities.Offers
         public string Address { get; set; }
         public DateTime? FromDate { get; set; }
         public DateTime? ToDate { get; set; }
-        public decimal DefectAllowance { get; set; }
-        public bool IsDefectAllowance { get; set; }
+        public decimal? DefectAllowance { get; set; }
+        public bool? IsDefectAllowance { get; set; }
 
     }
 }

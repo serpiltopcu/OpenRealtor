@@ -15,13 +15,13 @@ namespace OpenRealtor.Domain.Entities.Users
         public string StatusKey { get; set; }
 
         public virtual OfferPreparationStatus OfferPreparationStatus { get; set; }
-        public virtual ICollection<Favourite> Favourites { get; set; }
-        public virtual ICollection<Offer> Offers { get; set; }
+        public ICollection<Favourite> Favourites { get; set; }
+        public ICollection<UserDocument> Documents { get; set; }
 
         public User()
         {
             Favourites = new HashSet<Favourite>();
-            Offers = new HashSet<Offer>();
+            Documents = new HashSet<UserDocument>();
         }
     }
 }

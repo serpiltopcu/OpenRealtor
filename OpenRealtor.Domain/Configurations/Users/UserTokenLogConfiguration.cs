@@ -14,9 +14,7 @@ public class UserTokenLogConfiguration(string providerName) : BaseEntityConfigur
 
         builder.ToTable("UserTokenLogs");
 
-        builder.HasOne(fd => fd.User)
-                .WithMany()
-                .HasForeignKey(fd => fd.UserId).IsRequired();
+        builder.Property(fd => fd.UserId).IsRequired();
 
         builder.Property(u => u.ClientIp)
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));

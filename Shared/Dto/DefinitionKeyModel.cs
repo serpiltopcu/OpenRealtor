@@ -14,5 +14,11 @@
         public static readonly Guid DownPaymentTypeKey = Guid.Parse("9d17f8be-e750-4f82-9697-817797ab92bd");
         public static readonly Guid ContingencyTypeKey = Guid.Parse("0025fc87-231c-4a59-9396-512147e44cb8");
         public static readonly Guid DocumentTypeKey = Guid.Parse("1bc28fa1-cd5a-4308-ad99-804220ccd247");
+
+        public static readonly Guid HomePreferenceOptionKey = Guid.Parse("146dafe9-3ba3-4c2a-a973-5916ced7c5e1");
+        public static readonly Guid HomePreferenceBuyingTimeFrameKey = Guid.Parse("0507800f-fd7a-4948-9089-9957527f158e");
+        public static readonly Guid HomePreferenceHomeTypeKey = Guid.Parse("03b8aa94-bd14-4633-90b4-eced36cfeee8");
+        public static readonly Guid HomePreferenceStatusKey = Guid.Parse("ecd8ad9b-5d47-4d37-84f5-f19f5d403808");
+
     }
 }

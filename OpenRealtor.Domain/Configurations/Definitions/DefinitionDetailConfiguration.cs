@@ -17,9 +17,7 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(dd => dd.Id).ValueGeneratedNever();
 
-            builder.HasOne(dd => dd.Definition)
-                   .WithMany()
-                   .HasForeignKey(dd => dd.DefinitionId).IsRequired();
+            builder.Property(dd => dd.DefinitionId).IsRequired();
 
             builder.Property(dd => dd.Key)
             .IsRequired()

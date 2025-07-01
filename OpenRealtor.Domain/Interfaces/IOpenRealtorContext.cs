@@ -1,12 +1,13 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using OpenRealtor.Domain.Entities.Definitions;
-using OpenRealtor.Domain.Entities.Form;
 using OpenRealtor.Domain.Entities.General;
 using OpenRealtor.Domain.Entities.Guides;
+using OpenRealtor.Domain.Entities.HomeSearchPreferences;
 using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
-using OpenRealtor.Domain.Entities.Logs.FormLogs;
 using OpenRealtor.Domain.Entities.Logs.GuideLogs;
+using OpenRealtor.Domain.Entities.Logs.HomeSearchPreferenceLogs;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
 using OpenRealtor.Domain.Entities.Logs.UserLogss;
@@ -36,11 +37,14 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<HomeSearchPreference> HomeSearchPreferences { get; set; }
         DbSet<TourRequest> TourRequests { get; set; }
         DbSet<ContactRequest> ContactRequests { get; set; }
+        DbSet<UserDocument> UserDocuments { get; set; }
+        DbSet<ReferralSource> ReferralSources { get; set; }
         #region Offer
         DbSet<Offer> Offers { get; set; }
         DbSet<OfferContingency> OfferContingencies { get; set; }
         DbSet<OfferDocument> OfferDocuments { get; set; }
         DbSet<CoBuyer> CoBuyers { get; set; }
+        DbSet<Buyer> Buyers { get; set; }
         DbSet<EscalationClause> EscalationClauses { get; set; }
         #endregion 
 
@@ -68,12 +72,14 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<PropertyAddressLog> PropertyAddressLogs { get; set; }
         DbSet<TourRequestLog> TourRequestLogs { get; set; }
         DbSet<OfferContingencyLog> OfferContingencuLogs { get; set; }
-        DbSet<OfferDetailLog> OfferDetailLogs { get; set; }
+        DbSet<BuyerLog> BuyerLogs { get; set; }
         DbSet<HomeSearchPreferenceLog> HomeSearchPreferenceLogs { get; set; }
+        DbSet<UserDocumentLog> UserDocumentLogs { get; set; }
         #endregion
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
         DatabaseFacade Database { get; }
         int SaveChanges();
+        ChangeTracker ChangeTracker { get; }
     }
 }

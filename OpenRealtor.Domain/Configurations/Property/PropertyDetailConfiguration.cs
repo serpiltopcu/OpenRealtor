@@ -13,9 +13,7 @@ public class PropertyDetailConfiguration(string providerName) : BaseEntityConfig
         base.Configure(builder);
         builder.ToTable("PropertyDetails");
 
-        builder.HasOne(bg => bg.Property)
-               .WithMany()
-               .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
                .IsRequired();
 
         builder.Property(pd => pd.TotalBedrooms)

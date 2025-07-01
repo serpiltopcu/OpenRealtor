@@ -15,9 +15,7 @@ public class PropertyLocationConfiguration(string providerName) : BaseDmlEntityC
         builder.ToTable("PropertyLocations");
 
 
-        builder.HasOne(bg => bg.Property)
-              .WithMany()
-              .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
               .IsRequired();
 
         builder.Property(pl => pl.Lat)

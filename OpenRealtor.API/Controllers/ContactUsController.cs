@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using OpenRealtor.Application.Methods.Command.Contact.AddContactRequest;
-using OpenRealtor.Application.Methods.Command.Form.AddHomePreference;
 
 namespace OpenRealtor.API.Controllers
 {

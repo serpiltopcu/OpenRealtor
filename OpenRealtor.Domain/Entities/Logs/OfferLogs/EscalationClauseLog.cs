@@ -9,11 +9,10 @@ using OpenRealtor.Domain.Entities.Logs.BaseLog;
 
 namespace OpenRealtor.Domain.Entities.Logs.OfferLogs
 {
- public   class EscalationClauseLog: BaseLogEntityOnlyLogDml
+ public   class EscalationClauseLog: BaseLogEntity
     {
         public long OfferId { get; set; }
         public decimal MaximumOfferPrice { get; set; }
         public decimal IncrementAmount { get; set; }
-        public bool IsActive { get; set; }
     }
 }

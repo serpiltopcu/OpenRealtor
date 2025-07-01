@@ -29,7 +29,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.UpdateProfile
                 return DefaultResponse.Failure("User not found");
             }
 
-            user.Name = request.Name;
+            user.Name = request.FirstName;
             user.LastName = request.LastName;
             user.Email = request.Email;
             user.PhoneNumber = request.PhoneNumber;

@@ -13,9 +13,7 @@ public class PropertyAddressConfiguration(string providerName) : BaseEntityConfi
         base.Configure(builder);
         builder.ToTable("PropertyAddresses");
 
-        builder.HasOne(bg => bg.Property)
-                .WithMany()
-                .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
                 .IsRequired();
 
         builder.Property(pa => pa.Address)
