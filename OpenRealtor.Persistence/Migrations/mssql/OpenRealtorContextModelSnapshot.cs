@@ -2655,53 +2655,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.ToTable("FavouriteLogs", (string)null);
                 });
 
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.UserLogss.OfferPreparationStatusLog", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DmlDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME2(0)")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<string>("DmlType")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("NVARCHAR(10)")
-                        .HasDefaultValue("I");
-
-                    b.Property<long>("DmlUserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<bool>("HasInitialDeposit")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HasPreApproval")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HideOfferPage")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<DateTime>("LogDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME2(0)")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.ToTable("OfferPreparationStatusLog");
-                });
-
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.UserLogss.UserDocumentLog", b =>
                 {
                     b.Property<long>("Id")
@@ -3052,6 +3005,48 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.ToTable("CoBuyers", (string)null);
                 });
 
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.Offers.Draft", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("CurrentStep")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("DmlDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("DmlType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
+
+                    b.Property<long>("DmlUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("JsonData")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(MAX)");
+
+                    b.Property<long?>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("Drafts", (string)null);
+                });
+
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Offers.EscalationClause", b =>
                 {
                     b.Property<long>("Id")
@@ -3313,6 +3308,49 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.HasIndex("OfferId");
 
                     b.ToTable("OfferDocuments", (string)null);
+                });
+
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.Offers.OfferPreparationStatus", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DmlDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("DmlType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
+
+                    b.Property<long>("DmlUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<bool>("HasInitialDeposit")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("HasPreApproval")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<long?>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
+
+                    b.ToTable("OfferPreparationStatuses");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Property.Properties", b =>
@@ -3862,51 +3900,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.ToTable("FavouriteDetails");
                 });
 
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.OfferPreparationStatus", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<DateTime>("DmlDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME2(0)")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<string>("DmlType")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("NVARCHAR(10)")
-                        .HasDefaultValue("I");
-
-                    b.Property<long>("DmlUserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<bool>("HasInitialDeposit")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HasPreApproval")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("HideOfferPage")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId")
-                        .IsUnique();
-
-                    b.ToTable("OfferPreparationStatuses");
-                });
-
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.SmsValidation", b =>
                 {
                     b.Property<long>("Id")
@@ -4272,6 +4265,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Navigation("Offer");
                 });
 
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.Offers.Draft", b =>
+                {
+                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Offers.EscalationClause", b =>
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.Offers.Offer", "Offer")
@@ -4320,6 +4322,15 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Navigation("Document");
 
                     b.Navigation("Offer");
+                });
+
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.Offers.OfferPreparationStatus", b =>
+                {
+                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
+                        .WithOne("OfferPreparationStatus")
+                        .HasForeignKey("OpenRealtor.Domain.Entities.Offers.OfferPreparationStatus", "UserId");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Property.Properties", b =>
@@ -4444,17 +4455,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Navigation("Favourite");
 
                     b.Navigation("Property");
-                });
-
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.OfferPreparationStatus", b =>
-                {
-                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
-                        .WithOne("OfferPreparationStatus")
-                        .HasForeignKey("OpenRealtor.Domain.Entities.Users.OfferPreparationStatus", "UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.SmsValidation", b =>

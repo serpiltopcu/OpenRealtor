@@ -1,9 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
-using OpenRealtor.Domain.Entities.Users;
+using OpenRealtor.Domain.Entities.Offers;
 
-namespace OpenRealtor.Domain.Configurations.Users
+namespace OpenRealtor.Domain.Configurations.Offers
 {
     public class OfferPreparationStatusConfiguration(string providerName) : BaseDmlEntityConfiguration<OfferPreparationStatus>(providerName)
     {
@@ -18,9 +18,6 @@ namespace OpenRealtor.Domain.Configurations.Users
                    .IsRequired();
 
             builder.Property(ops => ops.HasInitialDeposit)
-                   .IsRequired();
-
-            builder.Property(ops => ops.HideOfferPage)
                    .IsRequired();
         }
     }

@@ -66,6 +66,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<Buyer> Buyers { get; set; }
         public DbSet<EscalationClause> EscalationClauses { get; set; }
         public DbSet<ContactRequest> ContactRequests { get; set; }
+        public DbSet<Draft> Drafts { get; set; }
         #endregion
 
         public DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
@@ -129,6 +130,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.Entity<Domain.Entities.General.ReferralSource>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.HomeSearchPreferences.HomeSearchPreference>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Users.UserDocument>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Draft>().HasQueryFilter(a => a.IsActive);
 
             var providerName = Database.ProviderName;
 
@@ -164,6 +166,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new ReferralSourceConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferDocumentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserDocumentConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new DraftConfiguration(providerName));
 
             #region Logs 
 
@@ -184,7 +187,6 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new OfferContingencyLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferDocumentLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EscalationClauseLogConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new OfferPreparationStatusLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new BuyerLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserDocumentLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferDocumentLogConfiguration(providerName));

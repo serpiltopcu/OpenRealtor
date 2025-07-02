@@ -6,9 +6,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OpenRealtor.Application.Methods.Query.Documents.GetList
+namespace OpenRealtor.Application.Methods.Query.Documents.GetList;
+
+public class GetListQuery:IRequest<DefaultResponse<List<GetListDto>>>
 {
-    public class GetListQuery:IRequest<DefaultResponse<List<GetListDto>>>
-    {
-    }
 }

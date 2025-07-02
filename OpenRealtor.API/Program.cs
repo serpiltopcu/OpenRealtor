@@ -86,6 +86,7 @@ if ((bool)builder.Configuration.GetSection("Swagger").GetValue(typeof(bool), "Us
 {
     services.AddSwaggerGen(c =>
     {
+        c.CustomSchemaIds(type => type.FullName);
         c.SwaggerDoc("general", new OpenApiInfo { Title = "General API", Version = "module 1" });
 
         c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme

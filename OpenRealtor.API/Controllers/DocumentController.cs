@@ -1,5 +1,4 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using OpenRealtor.Application.Methods.Command.Contact.AddContactRequest;
 using OpenRealtor.Application.Methods.Command.Document.DeleteDocument;
 using OpenRealtor.Application.Methods.Query.Documents.GetList;
 

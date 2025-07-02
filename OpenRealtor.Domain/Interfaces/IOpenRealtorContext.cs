@@ -46,6 +46,8 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<CoBuyer> CoBuyers { get; set; }
         DbSet<Buyer> Buyers { get; set; }
         DbSet<EscalationClause> EscalationClauses { get; set; }
+        DbSet<Draft> Drafts { get; set; }
+        DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
         #endregion 
 
         DbSet<EmailHistory> EmailHistories { get; set; }
