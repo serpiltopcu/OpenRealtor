@@ -20,5 +20,6 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetList
         public string NiceToHaves { get; set; }
         public string StatusKey { get; set; }
         public string Status { get; set; }
+        public string CreatedDate { get; set; }
     }
 }

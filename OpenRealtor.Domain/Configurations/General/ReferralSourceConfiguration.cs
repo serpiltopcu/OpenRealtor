@@ -20,7 +20,6 @@ namespace OpenRealtor.Domain.Configurations.General
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(f => f.OtherText)
-                    .IsRequired()
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
         }
     }

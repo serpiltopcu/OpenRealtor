@@ -11,8 +11,9 @@ namespace OpenRealtor.Domain.Entities.Logs.OfferLogs
 {
  public   class EscalationClauseLog: BaseLogEntity
     {
+        public long EscalationClauseId { get; set; }
         public long OfferId { get; set; }
-        public decimal MaximumOfferPrice { get; set; }
-        public decimal IncrementAmount { get; set; }
+        public decimal? MaximumOfferPrice { get; set; }
+        public decimal? IncrementAmount { get; set; }
     }
 }

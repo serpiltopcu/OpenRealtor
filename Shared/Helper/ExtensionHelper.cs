@@ -14,12 +14,23 @@ namespace Shared.Helper
         /// </summary>
         /// <param name="date"></param>
         /// <returns></returns>
+        public static string ConvertToSpecialFormat(this DateTime? date)
+        {
+            if(date == null) return null;
+            return date.Value.ToString("dd MMM, yyyy", CultureInfo.InvariantCulture);
+        }
+
+        /// <summary>
+        /// "dd MMM, yyyy"
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
         public static string ConvertToSpecialFormat(this DateTime date)
         {
             return date.ToString("dd MMM, yyyy", CultureInfo.InvariantCulture);
         }
-          
-       static string[] formats = { "M/d/yyyy", "MM/dd/yyyy" };
+
+        static string[] formats = { "M/d/yyyy", "MM/dd/yyyy" };
 
         /// <summary>
         ///  "M/d/yyyy", "MM/dd/yyyy" 

@@ -14,18 +14,20 @@ public class Offer : BaseEntity
     public Properties Property { get; set; }
     public string PropertyAddress { get; set; }
     public string PropertyUsingTypeKey { get; set; }
-    public decimal PurchasePrice { get; set; }
-    public DateTime OfferValidityDate { get; set; }
+    public decimal? PurchasePrice { get; set; }
+    public DateTime? OfferValidityDate { get; set; }
     public string OfferValidityTime { get; set; }
     public string PayOptionTypeKey { get; set; }
     public string DownPaymentTypeKey { get; set; }
     public int? DownPayment { get; set; }
-    public decimal InitialDeposit { get; set; }
-    public decimal AdditionalDeposit { get; set; }
-    public DateTime PSSignDate { get; set; }
-    public DateTime ClosingDate { get; set; }
+    public decimal? InitialDeposit { get; set; }
+    public decimal? AdditionalDeposit { get; set; }
+    public DateTime? PSSignDate { get; set; }
+    public DateTime? ClosingDate { get; set; }
     public string ClosingTime { get; set; }
     public string StatusKey { get; set; }
+    public bool IsDraft { get; set; }
+    public int CurrentStep { get; set; }
 
     public Offer()
     {
@@ -40,7 +42,7 @@ public class Offer : BaseEntity
     public ICollection<OfferContingency> Contingencies { get; set; }
     public ReferralSource ReferralSource { get; set; }
 
-    public static OfferLog AddOfferLog(Offer arg) => new ()
+    public static OfferLog AddLog(Offer arg) => new ()
     {
         AdditionalDeposit = arg.AdditionalDeposit,
         ClosingDate = arg.ClosingDate,

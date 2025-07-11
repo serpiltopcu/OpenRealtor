@@ -13,6 +13,6 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetList
         public string Type { get; set; }
         public string ContentType { get; set; }
         public string FileName { get; set; }
-        public DateTime Date { get; set; }
+        public string Date { get; set; }
     }
 }

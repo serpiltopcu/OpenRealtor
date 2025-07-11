@@ -21,21 +21,21 @@ namespace OpenRealtor.Domain.Interfaces
     public interface IOpenRealtorContext
     {
         DbSet<User> Users { get; set; }
-        DbSet<Favourite> Favourites { get; set; }
-        DbSet<FavouriteDetail> FavouriteDetails { get; set; }
-        DbSet<Guide> Guides { get; set; }
-        DbSet<GuideDetail> GuideDetails { get; set; }
-        DbSet<GuideDetailAttachment> GuideDetailAttachments { get; set; }
+        //DbSet<Favourite> Favourites { get; set; }
+        //DbSet<FavouriteDetail> FavouriteDetails { get; set; }
+        //DbSet<Guide> Guides { get; set; }
+        //DbSet<GuideDetail> GuideDetails { get; set; }
+        //DbSet<GuideDetailAttachment> GuideDetailAttachments { get; set; }
         DbSet<Definition> Definitions { get; set; }
         DbSet<DefinitionDetail> DefinitionDetails { get; set; }
-        DbSet<Properties> Properties { get; set; }
-        DbSet<PropertyDetail> PropertyDetails { get; set; }
-        DbSet<PropertyFeature> PropertyFeatures { get; set; }
-        DbSet<PropertyAttachment> PropertyAttachments { get; set; }
-        DbSet<PropertyLocation> PropertyLocations { get; set; }
-        DbSet<PropertyAddress> PropertyAddresses { get; set; }
+      //  DbSet<Properties> Properties { get; set; }
+        //DbSet<PropertyDetail> PropertyDetails { get; set; }
+        //DbSet<PropertyFeature> PropertyFeatures { get; set; }
+        //DbSet<PropertyAttachment> PropertyAttachments { get; set; }
+        //DbSet<PropertyLocation> PropertyLocations { get; set; }
+        //DbSet<PropertyAddress> PropertyAddresses { get; set; }
         DbSet<HomeSearchPreference> HomeSearchPreferences { get; set; }
-        DbSet<TourRequest> TourRequests { get; set; }
+        //DbSet<TourRequest> TourRequests { get; set; }
         DbSet<ContactRequest> ContactRequests { get; set; }
         DbSet<UserDocument> UserDocuments { get; set; }
         DbSet<ReferralSource> ReferralSources { get; set; }
@@ -46,7 +46,6 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<CoBuyer> CoBuyers { get; set; }
         DbSet<Buyer> Buyers { get; set; }
         DbSet<EscalationClause> EscalationClauses { get; set; }
-        DbSet<Draft> Drafts { get; set; }
         DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
         #endregion 
 
@@ -57,26 +56,29 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<UserTokenLog> UserTokenLogs { get; set; }
 
         #region Logs
-        DbSet<AgentLog> AgentLogs { get; set; }
+        //DbSet<AgentLog> AgentLogs { get; set; }
         DbSet<UserLog> UserLogs { get; set; }
+        DbSet<CoBuyerLog> CoBuyerLogs { get; set; }
         DbSet<OfferLog> OfferLogs { get; set; }
-        DbSet<FavouriteLog> FavouriteLogs { get; set; }
-        DbSet<FavouriteDetailLog> FavouriteDetailLogs { get; set; }
-        DbSet<GuideLog> GuideLogs { get; set; }
-        DbSet<GuideDetailLog> GuideDetailLogs { get; set; }
-        DbSet<GuideDetailAttachmentLog> GuideDetailAttachmentLogs { get; set; }
+        //DbSet<FavouriteLog> FavouriteLogs { get; set; }
+        //DbSet<FavouriteDetailLog> FavouriteDetailLogs { get; set; }
+        //DbSet<GuideLog> GuideLogs { get; set; }
+        //DbSet<GuideDetailLog> GuideDetailLogs { get; set; }
+        //DbSet<GuideDetailAttachmentLog> GuideDetailAttachmentLogs { get; set; }
         DbSet<DefinitionLog> DefinitionLogs { get; set; }
         DbSet<DefinitionDetailLog> DefinitionDetailLogs { get; set; }
-        DbSet<PropertiesLog> PropertyLogs { get; set; }
-        DbSet<PropertyDetailLog> PropertyDetailLogs { get; set; }
-        DbSet<PropertyFeatureLog> PropertyFeatureLogs { get; set; }
-        DbSet<PropertyLocationLog> PropertyLocationLogs { get; set; }
-        DbSet<PropertyAddressLog> PropertyAddressLogs { get; set; }
-        DbSet<TourRequestLog> TourRequestLogs { get; set; }
-        DbSet<OfferContingencyLog> OfferContingencuLogs { get; set; }
+        //DbSet<PropertiesLog> PropertyLogs { get; set; }
+        //DbSet<PropertyDetailLog> PropertyDetailLogs { get; set; }
+        //DbSet<PropertyFeatureLog> PropertyFeatureLogs { get; set; }
+        //DbSet<PropertyLocationLog> PropertyLocationLogs { get; set; }
+        //DbSet<PropertyAddressLog> PropertyAddressLogs { get; set; }
+        //DbSet<TourRequestLog> TourRequestLogs { get; set; }
+        DbSet<OfferContingencyLog> OfferContingencyLogs { get; set; }
+        DbSet<OfferDocumentLog> OfferDocumentLogs { get; set; }
         DbSet<BuyerLog> BuyerLogs { get; set; }
         DbSet<HomeSearchPreferenceLog> HomeSearchPreferenceLogs { get; set; }
         DbSet<UserDocumentLog> UserDocumentLogs { get; set; }
+        DbSet<EscalationClauseLog> EscalationClauseLogs { get; set; }
         #endregion
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);

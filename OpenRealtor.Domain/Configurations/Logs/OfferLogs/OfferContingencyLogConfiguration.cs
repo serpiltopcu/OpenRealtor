@@ -13,31 +13,32 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<OfferContingencyLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("OfferContingencyLogs");
+            builder.ToTable("LogOfferContingencys");
+
+            builder.Property(e => e.OfferContingencyId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();
+
             builder.Property(oc => oc.TypeKey)
-                       .IsRequired()
                        .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
-            builder.Property(oc => oc.IsSelect).IsRequired();
+            builder.Property(oc => oc.IsSelect);
 
             builder.Property(oc => oc.Address)
-           .IsRequired()
            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
 
             builder.Property(oc => oc.FromDate)
-           .IsRequired()
            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(oc => oc.ToDate)
-        .IsRequired()
-        .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
             builder.Property(oc => oc.DefectAllowance)
-          .IsRequired()
-          .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
             builder.Property(oc => oc.IsDefectAllowance).IsRequired();
+
+            builder.Property(oc => oc.StatusKey)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
 
         }
     }

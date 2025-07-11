@@ -16,7 +16,7 @@ namespace OpenRealtor.Domain.Configurations.Offers
             builder.Property(bg => bg.OfferId)
                   .IsRequired();
 
-            builder.Property(bg => bg.DocumentId)
+            builder.Property(bg => bg.UserDocumentId)
                 .IsRequired();
 
             builder.Property(od => od.TypeKey)

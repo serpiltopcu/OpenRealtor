@@ -17,30 +17,33 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<CoBuyerLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("CoBuyerLogs");
+            builder.ToTable("LogCoBuyers");
 
+            builder.Property(e => e.CoBuyerLId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();
+
             builder.Property(oc => oc.FirstName)
-                       .IsRequired()
-                       .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.LastName)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.Email)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.PhoneNumber)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
-            builder.Property(oc => oc.IsSameAddressWithBuyer).IsRequired();
+            builder.Property(oc => oc.IsSameAddressWithBuyer);
 
             builder.Property(oc => oc.Address)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
+
+            builder.Property(oc => oc.SignatureBase64)
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetLongStringType(), providerName));
+
+            builder.Property(oc => oc.SignatureDate)
+                  .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
         }
     }
 }

@@ -17,14 +17,15 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<EscalationClauseLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("EscalationClauseLogs");
+            builder.ToTable("LogEscalationClauses");
+
+            builder.Property(e => e.EscalationClauseId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();
+
             builder.Property(oc => oc.MaximumOfferPrice)
-                       .IsRequired()
-                       .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
+              .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
             builder.Property(oc => oc.IncrementAmount)
-                   .IsRequired()
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
         }

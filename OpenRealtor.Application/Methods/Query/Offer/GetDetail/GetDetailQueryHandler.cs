@@ -83,6 +83,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                 PSSignDate = offerDetail.PSSignDate,
                 ReferralSourceTypeKey = offerDetail.ReferralSource?.SourceKey,
                 ReferralOtherText = offerDetail.ReferralSource?.OtherText,
+                CurrentStep = offerDetail.CurrentStep
             };
 
             dto = GetContingencies(offerDetail, dto);
@@ -100,18 +101,18 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                     ContentType = a.Document.ContentType,
                     File = a.Document.File,
                     FileName = a.Document.FileName,
-                    Id = a.DocumentId,
+                    Id = a.UserDocumentId,
                 }).ToList();
             }
 
-            if (offerDetail.Documents.Any(a => a.TypeKey == DocumentTypeKeyModel.PictureOfCheck))
+            if (offerDetail.Documents.Any(a => a.TypeKey == DocumentTypeKeyModel.InitialDepositDocument))
             {
-                model.PreApprovalDocuments = offerDetail.Documents.Where(a => a.TypeKey == DocumentTypeKeyModel.PictureOfCheck).Select(a => new OfferDocumentModel()
+                model.PreApprovalDocuments = offerDetail.Documents.Where(a => a.TypeKey == DocumentTypeKeyModel.InitialDepositDocument).Select(a => new OfferDocumentModel()
                 {
                     ContentType = a.Document.ContentType,
                     File = a.Document.File,
                     FileName = a.Document.FileName,
-                    Id = a.DocumentId,
+                    Id = a.UserDocumentId,
                 }).ToList();
             }
 

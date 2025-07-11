@@ -15,12 +15,12 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         {
             base.Configure(builder);
 
-            builder.ToTable("OfferDocumentLog");
+            builder.ToTable("LogOfferDocuments");
 
+            builder.Property(e => e.OfferDocumentId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();
-            builder.Property(e => e.DocumentId).IsRequired();
+            builder.Property(e => e.UserDocumentId).IsRequired();
             builder.Property(od => od.TypeKey)
-                               .IsRequired()
                                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
         }
     }

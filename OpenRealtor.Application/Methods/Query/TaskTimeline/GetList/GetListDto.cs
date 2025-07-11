@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OpenRealtor.Application.Methods.Query.Task.GetList
+namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
 {
     public class GetListDto
     {
@@ -14,6 +14,7 @@ namespace OpenRealtor.Application.Methods.Query.Task.GetList
     }
     public class GetListInfoDto 
     {
+        public string Id { get; set; }
         public string Type { get; set; }
         public string TypeKey { get; set; }
         public string Status { get; set; }

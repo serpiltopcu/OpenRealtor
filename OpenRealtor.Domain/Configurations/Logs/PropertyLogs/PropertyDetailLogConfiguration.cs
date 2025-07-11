@@ -11,7 +11,7 @@ public class PropertyDetailLogConfiguration(string providerName) : BaseLogEntity
     public override void Configure(EntityTypeBuilder<PropertyDetailLog> builder)
     {
         base.Configure(builder);
-        builder.ToTable("PropertyDetailLogs");
+        builder.ToTable("LogPropertyDetails");
 
 
         builder.Property(bg => bg.PropertyId)

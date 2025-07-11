@@ -4,6 +4,7 @@ namespace OpenRealtor.Domain.Entities.Logs.OfferLogs;
 
 public class OfferContingencyLog : BaseLogEntity
 {
+    public long OfferContingencyId { get; set; }
     public long OfferId { get; set; }
     public string TypeKey { get; set; }
     public bool IsSelect { get; set; }
@@ -12,4 +13,6 @@ public class OfferContingencyLog : BaseLogEntity
     public DateTime? ToDate { get; set; }
     public decimal? DefectAllowance { get; set; }
     public bool? IsDefectAllowance { get; set; }
+    public string StatusKey { get; set; }
+
 }

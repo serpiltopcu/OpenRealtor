@@ -17,40 +17,33 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
         builder.Property(bg => bg.PropertyId);
 
         builder.Property(o => o.PropertyAddress)
-            .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
 
         builder.Property(o => o.PropertyUsingTypeKey)
-            .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
 
         builder.Property(o => o.PurchasePrice)
-           .IsRequired()
            .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
         builder.Property(o => o.OfferValidityDate)
-            .IsRequired()
            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
-        builder.Property(o => o.OfferValidityTime).IsRequired()
+        builder.Property(o => o.OfferValidityTime)
          .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
 
-        builder.Property(o => o.PayOptionTypeKey).IsRequired()
+        builder.Property(o => o.PayOptionTypeKey)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
 
         builder.Property(o => o.DownPaymentTypeKey)
-            .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
 
         builder.Property(o => o.DownPayment)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
 
         builder.Property(o => o.InitialDeposit)
-            .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
         builder.Property(o => o.AdditionalDeposit)
-            .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
         builder.Property(o => o.PSSignDate)
@@ -60,13 +53,16 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
             .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
         builder.Property(o => o.ClosingTime)
-            .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(o => o.StatusKey)
             .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
+        builder.Property(o => o.IsDraft)
+           .IsRequired();
+
+        builder.Property(o => o.CurrentStep);
     }
 }
 

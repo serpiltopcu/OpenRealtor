@@ -35,5 +35,7 @@ namespace OpenRealtor.Domain.Entities.Users
             LogDate = DateTime.UtcNow,
             UserDocumentId = arg.Id
         };
+
+        public static IEnumerable<UserDocumentLog> AddLog(IEnumerable<UserDocument> args) => args.Select(arg => AddLog(arg));
     }
 }

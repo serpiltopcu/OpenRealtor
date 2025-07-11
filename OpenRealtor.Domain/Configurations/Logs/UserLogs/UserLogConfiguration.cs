@@ -12,7 +12,7 @@ public class UserLogConfiguration(string providerName) : BaseLogEntityConfigurat
     {
         base.Configure(builder);
 
-        builder.ToTable("UserLogs");
+        builder.ToTable("LogUsers");
 
         builder.Property(u => u.Name)
                .IsRequired()

@@ -1,4 +1,5 @@
 ﻿using OpenRealtor.Domain.Entities.Base;
+using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations.Schema;
@@ -20,5 +21,25 @@ namespace OpenRealtor.Domain.Entities.Offers
         public string Address { get; set; }
         public string SignatureBase64 { get; set; }
         public DateTime? SignatureDate { get; set; }
+
+        public static BuyerLog AddLog(Buyer arg) => new()
+        {
+            IsActive = arg.IsActive,
+            Address = arg.Address,
+            CreatedByUserId = arg.CreatedByUserId,
+            CreatedDate = arg.CreatedDate,
+            DmlDate = arg.DmlDate,
+            DmlType = arg.DmlType,
+            DmlUserId = arg.DmlUserId,
+            Email = arg.Email,
+            PhoneNumber = arg.PhoneNumber,
+            FirstName = arg.FirstName,
+            LastName = arg.LastName,
+            LogDate = DateTime.UtcNow,
+            OfferId = arg.OfferId,
+            BuyerId = arg.Id,
+            SignatureBase64 = arg.SignatureBase64,
+            SignatureDate = arg.SignatureDate
+        };
     }
 }

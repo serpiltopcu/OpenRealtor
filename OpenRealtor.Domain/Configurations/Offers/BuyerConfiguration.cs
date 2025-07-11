@@ -34,7 +34,6 @@ namespace OpenRealtor.Domain.Configurations.Offers
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.PhoneNumber)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.Address)

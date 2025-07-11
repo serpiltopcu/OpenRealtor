@@ -22,25 +22,27 @@ namespace OpenRealtor.Domain.Configurations.Offers
              .IsRequired();
 
             builder.Property(oc => oc.FirstName)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.LastName)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.Email)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.PhoneNumber)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.IsSameAddressWithBuyer).IsRequired();
 
             builder.Property(oc => oc.Address)
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
+
+            builder.Property(oc => oc.SignatureBase64)
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetLongStringType(), providerName));
+
+            builder.Property(oc => oc.SignatureDate)
+                  .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
         }
     }
 }

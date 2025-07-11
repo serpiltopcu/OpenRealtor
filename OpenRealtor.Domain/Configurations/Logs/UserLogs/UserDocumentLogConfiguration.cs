@@ -13,7 +13,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.UserLogs
         public override void Configure(EntityTypeBuilder<UserDocumentLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("UserDocumentLogs");
+            builder.ToTable("LogUserDocuments");
 
             builder.Property(bg => bg.UserId)
                   .IsRequired();

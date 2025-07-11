@@ -59,7 +59,6 @@ namespace OpenRealtor.API.Controllers
         /// </summary>
         /// <param name="command"></param>
         /// <returns></returns>
-        [AllowAnonymous]
         [HttpPost]
         public async Task<IActionResult> AddOffer([FromBody] AddOfferCommand command) => Ok(await Mediator.Send(command));
 
@@ -69,7 +68,7 @@ namespace OpenRealtor.API.Controllers
         /// <param name="command"></param>
         /// <returns></returns>
         [HttpPost]
-        public async Task<IActionResult> UpdateOffer([FromBody] UpdateOfferCommand command) => Ok(await Mediator.Send(command));
+        public async Task<IActionResult> UpdateOffer([FromBody] UpsertOfferCommand command) => Ok(await Mediator.Send(command));
 
         /// <summary>
         /// Delete by id

@@ -36,6 +36,9 @@ namespace OpenRealtor.Domain.Configurations.Offers
 
             builder.Property(oc => oc.IsDefectAllowance);
 
+            builder.Property(oc => oc.StatusKey)
+          .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
+
         }
     }
 }

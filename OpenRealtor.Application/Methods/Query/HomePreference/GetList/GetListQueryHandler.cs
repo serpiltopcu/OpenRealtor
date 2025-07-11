@@ -25,7 +25,9 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-            var list = await context.HomeSearchPreferences.AsNoTracking().Where(a => a.CreatedByUserId == currentUserService.GetUserId()).ToListAsync(cancellationToken);
+            var list = await context.HomeSearchPreferences.AsNoTracking().Where(a => a.CreatedByUserId == currentUserService.GetUserId())
+                .OrderByDescending(a=>a.CreatedDate)
+                .ToListAsync(cancellationToken);
 
             _definitionKeys = await definitionService.GetDefinitionDetails([DefinitionKeyModel.HomePreferenceStatusKey, DefinitionKeyModel.HomePreferenceHomeTypeKey, DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey, DefinitionKeyModel.HomePreferenceOptionKey], cancellationToken);
 
@@ -42,7 +44,8 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetList
                 NiceToHaves = AddOptinal(a.NewNiceOptions, a.NiceToHaveKeys),
                 WantToLiveIns = a.WantToLiveInKeys,
                 StatusKey = a.StatusKey,
-                Status = definitionService.GetDefinitionValue(_definitionKeys, DefinitionKeyModel.HomePreferenceStatusKey, a.StatusKey )
+                Status = definitionService.GetDefinitionValue(_definitionKeys, DefinitionKeyModel.HomePreferenceStatusKey, a.StatusKey ),
+                CreatedDate = a.CreatedDate.ConvertToSpecialFormat(),
             }).ToList();
 
             return DefaultResponse<List<GetListDto>>.Successful(model);

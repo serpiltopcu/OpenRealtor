@@ -17,23 +17,20 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<BuyerLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("CoBuyerLogs");
+            builder.ToTable("LogBuyers");
 
+            builder.Property(e => e.BuyerId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();
             builder.Property(oc => oc.FirstName)
-                    .IsRequired()
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.LastName)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.Email)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.PhoneNumber)
-                     .IsRequired()
                      .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(oc => oc.Address)

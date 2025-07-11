@@ -11,7 +11,7 @@ public class TourRequestLogConfiguration(string providerName) : BaseLogDmlEntity
     public override void Configure(EntityTypeBuilder<TourRequestLog> builder)
     {
         base.Configure(builder);
-        builder.ToTable("TourRequestLogs");
+        builder.ToTable("LogTourRequests");
 
 
         builder.Property(bg => bg.PropertyId)

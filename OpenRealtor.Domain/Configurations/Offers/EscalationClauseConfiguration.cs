@@ -22,11 +22,9 @@ namespace OpenRealtor.Domain.Configurations.Offers
              .IsRequired();
 
             builder.Property(oc => oc.MaximumOfferPrice)
-                       .IsRequired()
                        .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
             builder.Property(oc => oc.IncrementAmount)
-                   .IsRequired()
                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
         }
     }

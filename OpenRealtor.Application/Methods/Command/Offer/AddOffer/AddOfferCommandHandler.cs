@@ -1,6 +1,10 @@
 ﻿using Azure.Core;
+using Humanizer;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
+using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
@@ -9,67 +13,74 @@ using Shared.Dto.OfferModel;
 using Shared.Dto.UsertModels;
 using Shared.Helper;
 using Shared.Interfaces;
+using System.Security.AccessControl;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 {
-    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<AddOfferCommand, DefaultResponse>
+    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<AddOfferCommand, DefaultResponse<string>>
     {
-        private long _userId = currentUserService.GetUserId();
+        private readonly long _userId = currentUserService.GetUserId();
         private readonly DateTime _sysdate = DateTime.UtcNow;
-        public async Task<DefaultResponse> Handle(AddOfferCommand request, CancellationToken cancellationToken)
+        public async Task<DefaultResponse<string>> Handle(AddOfferCommand request, CancellationToken cancellationToken)
         {
             return await AddOfferHandle(request, cancellationToken);
         }
 
-        private async Task<DefaultResponse> AddOfferHandle(AddOfferCommand request, CancellationToken cancellationToken)
+        private async Task<DefaultResponse<string>> AddOfferHandle(AddOfferCommand request, CancellationToken cancellationToken)
         {
-            var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
-            if (_userId == 0)
-            {
-                _ = await CreateUser(request, cancellationToken);
-            }
-            
-            Domain.Entities.Offers.Offer dto = await AddOffer(request, cancellationToken);
+            await using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
 
+            long? draftId = null;
+
+            var draftOffer = await CheckHasAndGetDraftOffer(request.PropertyAddress, EncryptDecryptHelper.Decrypt(request.DraftOfferId), cancellationToken);
+
+            if (draftOffer != null)
+            {
+                draftId = draftOffer.Id;
+                await offerService.UpdateOffer(draftOffer, request, cancellationToken);
+
+                if (request.ContingencyData != null)
+                    _ = await offerService.UpdateContingency(draftOffer, request, cancellationToken);
+
+                if (request.EscalationClause != null)
+                    _ = await offerService.UpdateEscalationClause(draftOffer, request, cancellationToken);
+
+                if (request.Buyer != null)
+                    _ = await offerService.UpdateBuyer(draftOffer, request, cancellationToken);
+
+                if (request.CoBuyer != null)
+                    _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
+
+                if (request.InitialDepositDocuments != null)
+                    _ = await offerService.AddDocuments([.. request.InitialDepositDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.InitialDepositDocument, draftOffer.Id, cancellationToken);
+
+                if (request.PreApprovalDocuments != null)
+                    _ = await offerService.AddDocuments([.. request.PreApprovalDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.PreApproval, draftOffer.Id, cancellationToken);
+            }
+
+
+            Domain.Entities.Offers.Offer dto = await AddOffer(request, cancellationToken);
+            draftId = dto.Id;
             _ = AddContingency(request, dto);
-            _ = await AddDocuments(request, dto, cancellationToken);
+            _ = await offerService.AddDocuments(request.InitialDepositDocuments, DocumentTypeKeyModel.InitialDepositDocument, dto.Id, cancellationToken);
+            _ = await offerService.AddDocuments(request.PreApprovalDocuments, DocumentTypeKeyModel.PreApproval, dto.Id, cancellationToken);
             _ = await AddReferrerSource(dto.Id, request.ReferralSourceTypeKey, request.ReferralOtherText, cancellationToken);
+
 
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
-            return DefaultResponse.Successful();
-
+            return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(draftId.Value));
         }
 
-        private async Task<DefaultResponse> CreateUser(AddOfferCommand request, CancellationToken cancellationToken)
+        private async Task<Domain.Entities.Offers.Offer> CheckHasAndGetDraftOffer(string address, long? id, CancellationToken cancellationToken)
         {
-            var checkUser = await context.Users
-                .Include(a => a.Documents)
-                .AsNoTracking().FirstOrDefaultAsync(x => x.Email == request.Buyer.Email.Trim(), cancellationToken);
+            var draft = await context.Offers.FirstOrDefaultAsync(a => a.CreatedByUserId == _userId && a.IsDraft && ((id != null && a.Id == id) || a.PropertyAddress == address), cancellationToken);
 
-            if (checkUser == null)
-            {
-                checkUser = new User()
-                {
-                    Name = request.Buyer.FirstName,
-                    LastName = request.Buyer.LastName,
-                    Email = request.Buyer.Email.Trim(),
-                    PhoneNumber = request.Buyer.PhoneNumber,
-                    Address = request.Buyer.Address,
-                    CreatedDate = _sysdate,
-                    DmlType = DmlTypeModel.Insert,
-                    Password = request.Buyer.Email,
-                    IsActive = true
-                };
+            return draft;
 
-                await context.Users.AddAsync(checkUser, cancellationToken);
-                await context.SaveChangesAsync(cancellationToken);
-            }
-
-            _userId = checkUser.Id;
-            return DefaultResponse.Successful();
         }
 
         private async Task<Domain.Entities.Offers.Offer> AddOffer(AddOfferCommand request, CancellationToken cancellationToken)
@@ -77,7 +88,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             var dto = new Domain.Entities.Offers.Offer()
             {
                 AdditionalDeposit = request.AdditionalDeposit,
-                ClosingDate = request.ClosingDate.ConvertStringToDatetime().Value,
+                ClosingDate = request.ClosingDate.ConvertStringToDatetime(),
                 CreatedByUserId = _userId,
                 CreatedDate = _sysdate,
                 DmlDate = _sysdate,
@@ -86,57 +97,65 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 DownPaymentTypeKey = DownPaymentTypeKeyModel.Percent,
                 IsActive = true,
                 InitialDeposit = request.InitialDeposit,
-                OfferValidityDate = request.OfferValidityDate.ConvertStringToDatetime().Value,
+                OfferValidityDate = request.OfferValidityDate.ConvertStringToDatetime(),
                 PropertyAddress = request.PropertyAddress,
                 PropertyUsingTypeKey = request.PropertyUsingTypeKey,
-                PSSignDate = request.PSSignDate.ConvertStringToDatetime().Value,
+                PSSignDate = request.PSSignDate.ConvertStringToDatetime(),
                 ClosingTime = request.ClosingTime,
                 OfferValidityTime = request.OfferValidityTime,
                 PayOptionTypeKey = request.PayOptionTypeKey,
                 PurchasePrice = request.PurchasePrice,
-                StatusKey = OfferStatusKeyModel.New
+                StatusKey = OfferStatusKeyModel.New,
+                IsDraft = request.IsDraft,
+                CurrentStep = request.CurrentStep
             };
             await context.Offers.AddAsync(dto, cancellationToken);
             await context.SaveChangesAsync(cancellationToken);
 
-            dto.Buyer = new Domain.Entities.Offers.Buyer()
+            if (request.Buyer != null)
             {
-                FirstName = request.Buyer.FirstName,
-                LastName = request.Buyer.LastName,
-                Address = request.Buyer.Address,
-                Email = request.Buyer.Email,
-                PhoneNumber = request.Buyer.PhoneNumber,
-                SignatureBase64 = request.Buyer.SignatureImage,
-                SignatureDate = request.Buyer.SignatureAt.ConvertStringToDatetime(),
-                CreatedByUserId = _userId,
-                CreatedDate = _sysdate,
-                IsActive = true,
-                OfferId = dto.Id
-            };
-
-            if (request.Buyer.WillBuyWithSomeoneElse && request.CoBuyer != null)
-            {
-                dto.CoBuyer = new Domain.Entities.Offers.CoBuyer()
+                dto.Buyer = new Domain.Entities.Offers.Buyer()
                 {
-                    Address = request.CoBuyer.Address,
-                    Email = request.CoBuyer.Email,
-                    FirstName = request.CoBuyer.FirstName,
-                    LastName = request.CoBuyer.LastName,
-                    PhoneNumber = request.CoBuyer.PhoneNumber,
-                    IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer,
-                    IsActive = true,
+                    FirstName = request.Buyer.FirstName,
+                    LastName = request.Buyer.LastName,
+                    Address = request.Buyer.Address,
+                    Email = request.Buyer.Email,
+                    PhoneNumber = request.Buyer.PhoneNumber,
+                    SignatureBase64 = request.Buyer.SignatureImage,
+                    SignatureDate = request.Buyer.SignatureAt.ConvertStringToDatetime(),
                     CreatedByUserId = _userId,
                     CreatedDate = _sysdate,
+                    IsActive = true,
                     OfferId = dto.Id
                 };
+            }
+
+            if (request.CoBuyer != null)
+            {
+                if (request.Buyer.WillBuyWithSomeoneElse && request.CoBuyer != null)
+                {
+                    dto.CoBuyer = new Domain.Entities.Offers.CoBuyer()
+                    {
+                        Address = request.CoBuyer.Address,
+                        Email = request.CoBuyer.Email,
+                        FirstName = request.CoBuyer.FirstName,
+                        LastName = request.CoBuyer.LastName,
+                        PhoneNumber = request.CoBuyer.PhoneNumber,
+                        IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer,
+                        IsActive = true,
+                        CreatedByUserId = _userId,
+                        CreatedDate = _sysdate,
+                        OfferId = dto.Id
+                    };
+                }
             }
 
             if (request.EscalationClause != null && request.EscalationClause.IsSelect)
             {
                 dto.EscalationClause = new Domain.Entities.Offers.EscalationClause()
                 {
-                    IncrementAmount = request.EscalationClause.IncrementAmount.Value,
-                    MaximumOfferPrice = request.EscalationClause.MaximumOfferPrice.Value,
+                    IncrementAmount = request.EscalationClause.IncrementAmount,
+                    MaximumOfferPrice = request.EscalationClause.MaximumOfferPrice,
                     CreatedByUserId = _userId,
                     CreatedDate = _sysdate,
                     OfferId = dto.Id
@@ -145,8 +164,10 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             return dto;
         }
 
-        private async Task<DefaultResponse> AddReferrerSource(long offerId, string referrerSource, string otherText, CancellationToken cancellationToken)
+        private async Task<DefaultResponse<string>> AddReferrerSource(long offerId, string referrerSource, string otherText, CancellationToken cancellationToken)
         {
+            if (referrerSource.IsNullOrEmpty()) return DefaultResponse<string>.Successful();
+
             await context.ReferralSources.AddAsync(new Domain.Entities.General.ReferralSource()
             {
                 OfferId = offerId,
@@ -156,18 +177,18 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 CreatedDate = _sysdate,
                 CreatedByUserId = _userId
             }, cancellationToken);
-            return DefaultResponse.Successful();
+            return DefaultResponse<string>.Successful();
         }
 
         private Domain.Entities.Offers.Offer AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto)
         {
             if (request.ContingencyData != null)
             {
-                if (request.ContingencyData.CustomContingency.IsSelect)
+                if (request.ContingencyData.OtherContingency.IsSelect)
                     dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency()
                     {
-                        Address = request.ContingencyData.CustomContingency.Address,
-                        IsSelect = request.ContingencyData.CustomContingency.IsSelect,
+                        Address = request.ContingencyData.OtherContingency.Address,
+                        IsSelect = request.ContingencyData.OtherContingency.IsSelect,
                         TypeKey = ContingencyTypeKeyModel.Other,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
@@ -242,69 +263,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             return dto;
         }
 
-        private async Task<long> AddDocument(AddOfferDocumentModel item, string type, CancellationToken cancellationToken)
-        {
-            var model = new Domain.Entities.Users.UserDocument()
-            {
-                DocumentTypeKey = type,
-                FileName = item.FileName,
-                ContentType = item.ContentType,
-                File = item.File,
-                CreatedByUserId = _userId,
-                CreatedDate = _sysdate,
-                IsActive = true,
-                UserId = _userId
-            };
 
-            await context.UserDocuments.AddAsync(model, cancellationToken);
-            await context.SaveChangesAsync(cancellationToken);
-
-            return model.Id;
-        }
-
-        private async Task<Domain.Entities.Offers.Offer> AddDocuments(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken)
-        {
-
-            if (request.PreApprovalDocuments != null && request.PreApprovalDocuments.Count > 0)
-            {
-                foreach (var item in request.PreApprovalDocuments.Where(a => a.Id == null))
-                {
-                    item.Id = await AddDocument(item, UserDocumentTypeKeyModel.PreApproval, cancellationToken);
-                }
-            }
-
-
-            if (request.InitialDepositDocuments != null && request.InitialDepositDocuments.Count > 0)
-            {
-                foreach (var item in request.InitialDepositDocuments.Where(a => a.Id == null))
-                {
-                    item.Id = await AddDocument(item, UserDocumentTypeKeyModel.InitialDeposit, cancellationToken);
-                }
-            }
-
-            await context.OfferDocuments.AddRangeAsync(request.PreApprovalDocuments.Select(a => new Domain.Entities.Offers.OfferDocument()
-            {
-                OfferId = dto.Id,
-                DocumentId = a.Id.Value,
-                TypeKey = DocumentTypeKeyModel.PreApproval,
-                CreatedByUserId = _userId,
-                CreatedDate = _sysdate,
-                IsActive = true,
-            }), cancellationToken);
-
-
-            await context.OfferDocuments.AddRangeAsync(request.InitialDepositDocuments.Select(a => new Domain.Entities.Offers.OfferDocument()
-            {
-                OfferId = dto.Id,
-                DocumentId = a.Id.Value,
-                TypeKey = DocumentTypeKeyModel.PictureOfCheck,
-                CreatedByUserId = _userId,
-                CreatedDate = _sysdate,
-                IsActive = true,
-            }), cancellationToken);
-
-            return dto;
-        }
 
     }
 }

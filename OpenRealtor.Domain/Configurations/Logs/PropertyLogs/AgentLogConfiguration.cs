@@ -11,7 +11,7 @@ public class AgentLogConfiguration(string providerName) : BaseLogEntityConfigura
     public override void Configure(EntityTypeBuilder<AgentLog> builder)
     {
         base.Configure(builder);
-        builder.ToTable("AgentLogs");
+        builder.ToTable("LogAgents");
 
         builder.Property(p => p.Name)
                .IsRequired()

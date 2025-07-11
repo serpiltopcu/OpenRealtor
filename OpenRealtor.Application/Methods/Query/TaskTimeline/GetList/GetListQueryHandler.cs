@@ -5,7 +5,7 @@ using Shared.Dto;
 using Shared.Helper;
 using Shared.Interfaces;
 
-namespace OpenRealtor.Application.Methods.Query.Task.GetList
+namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
 {
     public class GetListQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<GetListQuery, DefaultResponse<List<GetListDto>>>
     {
@@ -16,12 +16,12 @@ namespace OpenRealtor.Application.Methods.Query.Task.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-            var dto = await  context.OfferContingencies
+            var dto = await context.OfferContingencies
                 .Include(a => a.Offer)
                 .AsNoTracking()
                 .Where(a => a.Offer.CreatedByUserId == currentUserService.GetUserId()).ToListAsync(cancellationToken);
 
-            var groupList =  dto.GroupBy(
+            var groupList = dto.GroupBy(
                  a => a.OfferId,
                  a => a,
                  (key, list) => new
@@ -35,7 +35,8 @@ namespace OpenRealtor.Application.Methods.Query.Task.GetList
                     c.TypeKey,
                     c.OfferId,
                     c.ToDate,
-                     c.Offer 
+                    c.Offer,
+                    c.StatusKey
                 })
                 .ToList()
                  }).ToList();
@@ -46,11 +47,12 @@ namespace OpenRealtor.Application.Methods.Query.Task.GetList
                 OfferId = EncryptDecryptHelper.Encrypt(a.OfferId),
                 List = a.Contingencies.Where(x => x.ToDate != null).Select(x => new GetListInfoDto()
                 {
+                    Id = EncryptDecryptHelper.Encrypt(x.Id),
                     DueDate = x.ToDate.Value,
                     TypeKey = x.TypeKey,
                     Type = x.TypeKey,
                     OfDays = GetOfDays(x.ToDate.Value),
-                    Status = "Open"
+                    Status = x.StatusKey
                 }).ToList()
 
             }).ToList();
@@ -66,8 +68,8 @@ namespace OpenRealtor.Application.Methods.Query.Task.GetList
                 return "Last day";
             else
             {
-                var days = (dueDate.Date - DateTime.Now.Date).Days ;
-                if(days == 1) return $"{days} day left";
+                var days = (dueDate.Date - DateTime.Now.Date).Days;
+                if (days == 1) return $"{days} day left";
                 else return $"{days} days left";
             }
         }

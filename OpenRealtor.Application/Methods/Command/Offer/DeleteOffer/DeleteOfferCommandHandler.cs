@@ -29,7 +29,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.DeleteOffer
             offer.DmlType = DmlTypeModel.Delete;
             offer.DmlUserId = currentUserService.GetUserId();
 
-            await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddOfferLog(offer), cancellationToken);
+            await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(offer), cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
             return DefaultResponse.Successful();

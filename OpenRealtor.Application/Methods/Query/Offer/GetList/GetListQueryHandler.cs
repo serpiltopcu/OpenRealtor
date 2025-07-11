@@ -28,19 +28,15 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 
             var model = groupList.Select(a => new GetListDto()
             {
-                CreatedDate = a.Offers.FirstOrDefault().CreatedDate.ConvertToSpecialFormat(),
-                Id = EncryptDecryptHelper.Encrypt(a.Offers.FirstOrDefault().Id),
-                OfferValidityDate = a.Offers.FirstOrDefault().OfferValidityDate.ConvertToSpecialFormat(),
-                PurchasePrice = a.Offers.FirstOrDefault().PurchasePrice,
                 PropertyAddress = a.PropertyAddress,
-                Status = a.Offers.FirstOrDefault().StatusKey.ToString(),
                 List = a.Offers.Select(b => new GetListInfoDto()
                 {
                     CreatedDate = b.CreatedDate.ConvertToSpecialFormat(),
                     Id = EncryptDecryptHelper.Encrypt(a.Offers.FirstOrDefault().Id),
                     OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
-                    Status = b.StatusKey.ToString(),
+                    Status = b.IsDraft ? "Draft" : b.StatusKey.ToString(),
+                    IsDraft = b.IsDraft,
                 }).ToList()
             }).ToList();
 

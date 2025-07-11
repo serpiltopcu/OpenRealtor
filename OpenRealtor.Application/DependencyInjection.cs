@@ -23,6 +23,7 @@ public static class DependencyInjection
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehaviour<,>));
         services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
         services.AddScoped<ITokenService, TokenService>();
+        services.AddScoped<IOfferService, OfferService>();
 
         services.AddSharedLibrary(configuration);
         services.AddOpenRealtorPersistence(configuration);
