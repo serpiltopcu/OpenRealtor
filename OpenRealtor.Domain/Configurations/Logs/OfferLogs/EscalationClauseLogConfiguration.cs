@@ -17,7 +17,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<EscalationClauseLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("LogEscalationClauses");
+            builder.ToTable("_LogEscalationClauses");
 
             builder.Property(e => e.EscalationClauseId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();

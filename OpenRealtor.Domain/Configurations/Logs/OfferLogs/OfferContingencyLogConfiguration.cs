@@ -13,7 +13,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<OfferContingencyLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("LogOfferContingencys");
+            builder.ToTable("_LogOfferContingencys");
 
             builder.Property(e => e.OfferContingencyId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();

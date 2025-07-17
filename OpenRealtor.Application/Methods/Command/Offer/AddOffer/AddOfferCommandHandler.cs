@@ -1,6 +1,7 @@
 ﻿using Azure.Core;
 using Humanizer;
 using MediatR;
+using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Interfaces;
@@ -19,7 +20,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 {
-    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<AddOfferCommand, DefaultResponse<string>>
+    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService, IMailService mailService) : IRequestHandler<AddOfferCommand, DefaultResponse<string>>
     {
         private readonly long _userId = currentUserService.GetUserId();
         private readonly DateTime _sysdate = DateTime.UtcNow;
@@ -72,8 +73,33 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
+            if(!request.IsDraft)
+            {
+                await AddPdfSenderMail(request,  cancellationToken);
+                await AddPdfReceiveMail(request, cancellationToken); 
+            }
+
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(draftId.Value));
         }
+
+        private async Task AddPdfSenderMail(AddOfferCommand request,  CancellationToken cancellationToken)
+        {
+            var template = await mailService.GetPdfSenderEmailBody($"{request.Buyer.FirstName} {request.Buyer.LastName}", cancellationToken);
+
+            string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender);
+
+            await mailService.SendMail(request.Buyer.Email, subject, template, null, request.Attachment);
+        }
+
+        private async Task AddPdfReceiveMail(AddOfferCommand request,  CancellationToken cancellationToken)
+        {
+            var template = await mailService.GetPdfReceiveEmailBody($"{request.Buyer.FirstName} {request.Buyer.LastName}", cancellationToken);
+
+            string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive);
+
+            await mailService.SendMail(null, subject, template, null, request.Attachment);
+        }
+
 
         private async Task<Domain.Entities.Offers.Offer> CheckHasAndGetDraftOffer(string address, long? id, CancellationToken cancellationToken)
         {
@@ -105,7 +131,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 OfferValidityTime = request.OfferValidityTime,
                 PayOptionTypeKey = request.PayOptionTypeKey,
                 PurchasePrice = request.PurchasePrice,
-                StatusKey = OfferStatusKeyModel.New,
+                StatusKey = OfferStatusKeyModel.Submitted,
                 IsDraft = request.IsDraft,
                 CurrentStep = request.CurrentStep
             };

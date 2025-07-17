@@ -15,7 +15,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         {
             base.Configure(builder);
 
-            builder.ToTable("LogOfferDocuments");
+            builder.ToTable("_LogOfferDocuments");
 
             builder.Property(e => e.OfferDocumentId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();

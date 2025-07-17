@@ -14,7 +14,7 @@ public class OfferLogConfiguration(string providerName) : BaseLogEntityConfigura
     {
         base.Configure(builder);
 
-        builder.ToTable("LogOffers");
+        builder.ToTable("_LogOffers");
 
         builder.Property(o => o.OfferId)
        .IsRequired()
@@ -62,6 +62,9 @@ public class OfferLogConfiguration(string providerName) : BaseLogEntityConfigura
 
         builder.Property(o => o.StatusKey)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+
+        builder.Property(o => o.StatusReason)
+       .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
 
         builder.Property(o => o.IsDraft)
            .IsRequired();

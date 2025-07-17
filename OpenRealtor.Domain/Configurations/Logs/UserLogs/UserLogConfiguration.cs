@@ -12,7 +12,10 @@ public class UserLogConfiguration(string providerName) : BaseLogEntityConfigurat
     {
         base.Configure(builder);
 
-        builder.ToTable("LogUsers");
+        builder.ToTable("_LogUsers");
+
+        builder.Property(u => u.UserId)
+             .IsRequired();
 
         builder.Property(u => u.Name)
                .IsRequired()
@@ -28,6 +31,9 @@ public class UserLogConfiguration(string providerName) : BaseLogEntityConfigurat
         builder.Property(u => u.PhoneNumber)
                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(15), providerName));
 
+        builder.Property(u => u.Provider)
+              .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(15), providerName));
+
         builder.Property(u => u.Password)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName))
                .IsRequired();
@@ -37,5 +43,8 @@ public class UserLogConfiguration(string providerName) : BaseLogEntityConfigurat
         builder.Property(u => u.StatusKey).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(u => u.Address).HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
+        
+        builder.Property(u => u.IsEmailVerified).IsRequired().HasDefaultValue(false);
+        builder.Property(u => u.IsPhoneVerified).IsRequired().HasDefaultValue(false);
     }
 }

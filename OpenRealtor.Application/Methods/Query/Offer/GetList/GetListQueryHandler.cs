@@ -1,6 +1,8 @@
-﻿using MediatR;
+﻿using Azure;
+using MediatR;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
+using Shared.Dto.OfferModel;
 using Shared.Helper;
 using Shared.Interfaces;
 
@@ -35,14 +37,31 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                     Id = EncryptDecryptHelper.Encrypt(a.Offers.FirstOrDefault().Id),
                     OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
-                    Status = b.IsDraft ? "Draft" : b.StatusKey.ToString(),
+                    Status = b.IsDraft ? GetStatus(OfferStatusKeyModel.Draft) : GetStatus(b.StatusKey),
+                    StatusKey = b.IsDraft ? OfferStatusKeyModel.Draft : b.StatusKey,
                     IsDraft = b.IsDraft,
+                    StatusReason = b.StatusReason
                 }).ToList()
             }).ToList();
 
             return DefaultResponse<List<GetListDto>>.Successful(model);
+        }
 
-
+        private string GetStatus(string key)
+        {
+            switch (key)
+            {
+                case OfferStatusKeyModel.Accepted:
+                    return "Accepted";
+                case OfferStatusKeyModel.Submitted:
+                    return "Submitted";
+                case OfferStatusKeyModel.Rejected:
+                    return "Rejected";
+                case OfferStatusKeyModel.CounterOffer:
+                    return "Counter Offer";
+                default:
+                    return "Draft";
+            }
         }
     }
 }

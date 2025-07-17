@@ -17,7 +17,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
         public override void Configure(EntityTypeBuilder<CoBuyerLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("LogCoBuyers");
+            builder.ToTable("_LogCoBuyers");
 
             builder.Property(e => e.CoBuyerLId).IsRequired();
             builder.Property(e => e.OfferId).IsRequired();

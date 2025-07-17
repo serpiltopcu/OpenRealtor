@@ -59,6 +59,9 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
             .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
+        builder.Property(o => o.StatusReason)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
+
         builder.Property(o => o.IsDraft)
            .IsRequired();
 

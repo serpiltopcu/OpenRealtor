@@ -1351,7 +1351,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogDefinitionDetails", (string)null);
+                    b.ToTable("_LogDefinitionDetails", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.DefinitionLogs.DefinitionLog", b =>
@@ -1396,7 +1396,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogDefinitions", (string)null);
+                    b.ToTable("_LogDefinitions", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.HomeSearchPreferenceLogs.HomeSearchPreferenceLog", b =>
@@ -1504,7 +1504,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogHomeSearchPreferences", (string)null);
+                    b.ToTable("_LogHomeSearchPreferences", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.OfferLogs.BuyerLog", b =>
@@ -1575,7 +1575,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogBuyers", (string)null);
+                    b.ToTable("_LogBuyers", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.OfferLogs.CoBuyerLog", b =>
@@ -1695,7 +1695,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogEscalationClauses", (string)null);
+                    b.ToTable("_LogEscalationClauses", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.OfferLogs.OfferContingencyLog", b =>
@@ -1770,7 +1770,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogOfferContingencys", (string)null);
+                    b.ToTable("_LogOfferContingencys", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.OfferLogs.OfferDocumentLog", b =>
@@ -1826,7 +1826,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogOfferDocuments", (string)null);
+                    b.ToTable("_LogOfferDocuments", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.OfferLogs.OfferLog", b =>
@@ -1922,9 +1922,12 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<string>("StatusKey")
                         .HasColumnType("NVARCHAR(50)");
 
+                    b.Property<string>("StatusReason")
+                        .HasColumnType("NVARCHAR(2000)");
+
                     b.HasKey("Id");
 
-                    b.ToTable("LogOffers", (string)null);
+                    b.ToTable("_LogOffers", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.UserLogss.UserDocumentLog", b =>
@@ -1989,7 +1992,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.HasKey("Id");
 
-                    b.ToTable("LogUserDocuments", (string)null);
+                    b.ToTable("_LogUserDocuments", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.UserLogss.UserLog", b =>
@@ -2033,6 +2036,16 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsPhoneVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("LastName")
                         .HasColumnType("NVARCHAR(100)");
 
@@ -2052,15 +2065,21 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<string>("PhoneNumber")
                         .HasColumnType("NVARCHAR(15)");
 
+                    b.Property<string>("Provider")
+                        .HasColumnType("NVARCHAR(15)");
+
                     b.Property<string>("RoleTypeKey")
                         .HasColumnType("NVARCHAR(50)");
 
                     b.Property<string>("StatusKey")
                         .HasColumnType("NVARCHAR(50)");
 
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
                     b.HasKey("Id");
 
-                    b.ToTable("LogUsers", (string)null);
+                    b.ToTable("_LogUsers", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Messages.Message", b =>
@@ -2416,6 +2435,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .IsRequired()
                         .HasColumnType("NVARCHAR(50)");
 
+                    b.Property<string>("StatusReason")
+                        .HasColumnType("NVARCHAR(2000)");
+
                     b.HasKey("Id");
 
                     b.HasIndex("PropertyId");
@@ -2700,7 +2722,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<string>("Subject")
                         .HasColumnType("NVARCHAR(500)");
 
-                    b.Property<long>("UserId")
+                    b.Property<long?>("UserId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
@@ -2708,6 +2730,56 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.HasIndex("UserId");
 
                     b.ToTable("EmailHistories", (string)null);
+                });
+
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.EmailValidation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(100)");
+
+                    b.Property<DateTime>("DmlDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("DmlType")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("NVARCHAR(10)")
+                        .HasDefaultValue("I");
+
+                    b.Property<long>("DmlUserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Email")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(100)");
+
+                    b.Property<DateTime>("ExpireDate")
+                        .HasColumnType("DATETIME2(0)");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("IsUsed")
+                        .HasColumnType("bit");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("EmailValidation", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.Favourite", b =>
@@ -2747,55 +2819,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.HasIndex("UserId");
 
                     b.ToTable("Favourite");
-                });
-
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.SmsValidation", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Code")
-                        .IsRequired()
-                        .HasColumnType("NVARCHAR(100)");
-
-                    b.Property<DateTime>("DmlDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME2(0)")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<string>("DmlType")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("NVARCHAR(10)")
-                        .HasDefaultValue("I");
-
-                    b.Property<long>("DmlUserId")
-                        .HasColumnType("bigint");
-
-                    b.Property<DateTime>("ExpireDate")
-                        .HasColumnType("DATETIME2(0)");
-
-                    b.Property<bool>("IsActive")
-                        .HasColumnType("bit");
-
-                    b.Property<bool>("IsUsed")
-                        .HasColumnType("bit");
-
-                    b.Property<string>("Message")
-                        .IsRequired()
-                        .HasColumnType("NVARCHAR(250)");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("SmsValidation", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.User", b =>
@@ -2839,6 +2862,16 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("IsEmailVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsPhoneVerified")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bit")
+                        .HasDefaultValue(false);
+
                     b.Property<string>("LastName")
                         .HasColumnType("NVARCHAR(100)");
 
@@ -2851,6 +2884,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("NVARCHAR(250)");
 
                     b.Property<string>("PhoneNumber")
+                        .HasColumnType("NVARCHAR(15)");
+
+                    b.Property<string>("ProviderTypeKey")
                         .HasColumnType("NVARCHAR(15)");
 
                     b.Property<string>("RoleTypeKey")
@@ -3164,7 +3200,16 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
                         .WithMany()
-                        .HasForeignKey("UserId")
+                        .HasForeignKey("UserId");
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.EmailValidation", b =>
+                {
+                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
+                        .WithOne("EmailValidation")
+                        .HasForeignKey("OpenRealtor.Domain.Entities.Users.EmailValidation", "UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -3175,17 +3220,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
                         .WithMany("Favourites")
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
-                });
-
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.SmsValidation", b =>
-                {
-                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
-                        .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
@@ -3233,6 +3267,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.User", b =>
                 {
                     b.Navigation("Documents");
+
+                    b.Navigation("EmailValidation");
 
                     b.Navigation("Favourites");
 

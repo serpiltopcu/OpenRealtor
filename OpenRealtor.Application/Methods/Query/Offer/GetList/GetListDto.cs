@@ -20,7 +20,9 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
         public decimal? PurchasePrice { get; set; }
         public string OfferValidityDate { get; set; }
         public string CreatedDate { get; set; }
+        public string StatusKey { get; set; }
         public string Status { get; set; }
+        public string StatusReason { get; set; }
         public bool IsDraft { get; set; }
 
     }

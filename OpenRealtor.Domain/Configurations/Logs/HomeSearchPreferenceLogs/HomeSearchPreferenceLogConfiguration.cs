@@ -17,7 +17,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.HomeSearchPreferenceLogs
         public override void Configure(EntityTypeBuilder<HomeSearchPreferenceLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("LogHomeSearchPreferences");
+            builder.ToTable("_LogHomeSearchPreferences");
 
             builder.Property(o => o.HomeSearchPreferenceId)
             .IsRequired()

@@ -1,6 +1,8 @@
 using System.Reflection;
 using System.Text;
+using FirebaseAdmin;
 using FluentValidation.AspNetCore;
+using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -23,6 +25,11 @@ Console.WriteLine($"ASPNETCORE_ENVIRONMENT:${Environment.GetEnvironmentVariable(
 
 builder.Configuration.AddConfiguration(configuration);
 builder.WebHost.ConfigureKestrel(serverOptions => { serverOptions.Limits.MaxRequestBodySize = 10 * 1024 * 1024; });
+
+//FirebaseApp.Create(new AppOptions()
+//{
+//    Credential = GoogleCredential.FromFile("../common/App_Data/firebase-adminsdk.json"),
+//});
 
 services.AddControllers().AddJsonOptions(options =>
 {

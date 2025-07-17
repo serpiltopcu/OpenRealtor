@@ -50,7 +50,7 @@ namespace OpenRealtor.Domain.Interfaces
         #endregion 
 
         DbSet<EmailHistory> EmailHistories { get; set; }
-        DbSet<SmsValidation> SmsValidations { get; set; }
+        DbSet<EmailValidation> EmailValidations { get; set; }
         DbSet<Message> Messages { get; set; }
         DbSet<MessageDetail> MessageDetails { get; set; }
         DbSet<UserTokenLog> UserTokenLogs { get; set; }

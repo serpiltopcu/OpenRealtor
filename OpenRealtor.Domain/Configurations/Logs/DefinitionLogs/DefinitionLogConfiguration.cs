@@ -10,7 +10,7 @@ namespace OpenRealtor.Domain.Configurations.Log.DefinitionLogs
         public void Configure(EntityTypeBuilder<DefinitionLog> builder)
         {
 
-            builder.ToTable("LogDefinitions");
+            builder.ToTable("_LogDefinitions");
 
             builder.HasKey(d => d.Id);
 

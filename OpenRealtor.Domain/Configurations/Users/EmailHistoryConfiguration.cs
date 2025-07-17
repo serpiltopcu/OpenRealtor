@@ -13,7 +13,7 @@ public class EmailHistoryConfiguration(string providerName) : BaseDmlEntityConfi
         base.Configure(builder);
         builder.ToTable("EmailHistories");
 
-        builder.Property(bgm => bgm.UserId).IsRequired();
+        builder.Property(bgm => bgm.UserId);
 
         builder.Property(u => u.SenderEmail)
              .IsRequired()

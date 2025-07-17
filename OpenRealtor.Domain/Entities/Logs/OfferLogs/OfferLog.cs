@@ -25,4 +25,5 @@ public class OfferLog : BaseLogEntity
     public string StatusKey { get; set; }
     public bool IsDraft { get; set; }
     public int CurrentStep { get; set; }
+    public string StatusReason { get; set; }
 }

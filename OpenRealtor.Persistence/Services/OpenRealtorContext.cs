@@ -63,7 +63,7 @@ namespace OpenRealtor.Persistence.Services
 
         public DbSet<OfferPreparationStatus> OfferPreparationStatuses { get; set; }
         public DbSet<EmailHistory> EmailHistories { get; set; }
-        public DbSet<SmsValidation> SmsValidations { get; set; }
+        public DbSet<EmailValidation> EmailValidations { get; set; }
         public DbSet<Message> Messages { get; set; }
         public DbSet<MessageDetail> MessageDetails { get; set; }
         public DbSet<UserTokenLog> UserTokenLogs { get; set; }
@@ -150,7 +150,6 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new EscalationClauseConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferPreparationStatusConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EmailHistoryConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new SmsValidationConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new MessageConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new MessageDetailConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserTokenLogConfiguration(providerName));
@@ -160,6 +159,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new ReferralSourceConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferDocumentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserDocumentConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new EmailValidationConfirmation(providerName));
 
             #region Logs 
 

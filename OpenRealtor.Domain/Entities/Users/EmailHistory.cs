@@ -7,7 +7,7 @@ namespace OpenRealtor.Domain.Entities.Users
     {
 
         public string SenderEmail { get; set; }
-        public long UserId { get; set; }
+        public long? UserId { get; set; }
         [ForeignKey("UserId")]
         public User User { get; set; }
         public string RecipientEmail { get; set; }

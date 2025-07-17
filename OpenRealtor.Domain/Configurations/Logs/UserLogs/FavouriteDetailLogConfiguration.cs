@@ -10,7 +10,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.UserLogs
         public void Configure(EntityTypeBuilder<FavouriteDetailLog> builder)
         {
             base.Configure(builder);
-            builder.ToTable("LogFavouriteDetails");
+            builder.ToTable("_LogFavouriteDetails");
 
             builder.Property(fd => fd.FavouriteId).IsRequired();
 

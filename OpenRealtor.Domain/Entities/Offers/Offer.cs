@@ -28,6 +28,7 @@ public class Offer : BaseEntity
     public string StatusKey { get; set; }
     public bool IsDraft { get; set; }
     public int CurrentStep { get; set; }
+    public string StatusReason { get; set; }
 
     public Offer()
     {
