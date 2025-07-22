@@ -36,12 +36,12 @@ public class Offer : BaseEntity
         Contingencies = new HashSet<OfferContingency>();
     }
 
-    public CoBuyer CoBuyer { get; set; }
-    public Buyer Buyer { get; set; }
-    public EscalationClause EscalationClause { get; set; }
+    public virtual CoBuyer CoBuyer { get; set; }
+    public virtual Buyer Buyer { get; set; }
+    public virtual EscalationClause EscalationClause { get; set; }
     public ICollection<OfferDocument> Documents { get; set; }
     public ICollection<OfferContingency> Contingencies { get; set; }
-    public ReferralSource ReferralSource { get; set; }
+    public virtual ReferralSource ReferralSource { get; set; }
 
     public static OfferLog AddLog(Offer arg) => new ()
     {

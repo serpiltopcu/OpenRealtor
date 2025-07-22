@@ -26,7 +26,7 @@ namespace OpenRealtor.Application.Common.Services
     {
         private readonly long _userId = currentUserService.GetUserId();
         private readonly DateTime _sysdate = DateTime.UtcNow;
-        public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
+        public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken, int? currentStep = null )
         {
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
@@ -41,6 +41,7 @@ namespace OpenRealtor.Application.Common.Services
             offer.DmlUserId = _userId;
             offer.DmlDate = _sysdate;
             offer.DmlType = DmlTypeModel.Update;
+            offer.CurrentStep = currentStep ?? 0;
 
             await context.OfferLogs.AddAsync(Offer.AddLog(offer), cancellationToken);
 
@@ -109,17 +110,21 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task<DefaultResponse> UpdateEscalationClause(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
-            if (request.EscalationClause == null)
+            if (request.EscalationClause == null || !request.EscalationClause.IsSelect)
             {
                 if (offer.EscalationClause != null)
+                {
                     offer.EscalationClause.IsActive = false;
-
+                    offer.EscalationClause.DmlDate = _sysdate;
+                    offer.EscalationClause.DmlType = DmlTypeModel.Update;
+                    offer.EscalationClause.DmlUserId = _userId;
+                }
             }
             else
             {
                 if (offer.EscalationClause == null)
                 {
-                    offer.EscalationClause = new Domain.Entities.Offers.EscalationClause()
+                    offer.EscalationClause = new EscalationClause()
                     {
                         OfferId = offer.Id,
                         IsActive = true,
@@ -131,15 +136,21 @@ namespace OpenRealtor.Application.Common.Services
                 {
                     offer.EscalationClause.IncrementAmount = request.EscalationClause.IncrementAmount;
                     offer.EscalationClause.MaximumOfferPrice = request.EscalationClause.MaximumOfferPrice;
+                    offer.EscalationClause.DmlDate = _sysdate;
+                    offer.EscalationClause.DmlType = DmlTypeModel.Update;
+                    offer.EscalationClause.DmlUserId = _userId;
                 }
             }
 
-            await context.EscalationClauseLogs.AddAsync(EscalationClause.AddLog(offer.EscalationClause), cancellationToken);
+            if (offer.EscalationClause != null)
+                await context.EscalationClauseLogs.AddAsync(EscalationClause.AddLog(offer.EscalationClause), cancellationToken);
+
             return DefaultResponse.Successful();
         }
 
         public async Task<DefaultResponse> UpdateBuyer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
+            if (offer.Buyer == null) offer.Buyer = new Buyer();
 
             offer.Buyer.FirstName = request.Buyer.FirstName;
             offer.Buyer.LastName = request.Buyer.LastName;
@@ -150,6 +161,9 @@ namespace OpenRealtor.Application.Common.Services
             offer.Buyer.DmlDate = DateTime.UtcNow;
             offer.Buyer.DmlUserId = _userId;
 
+            if (offer.Buyer.Id == 0)
+                await context.SaveChangesAsync(cancellationToken);
+
             await context.BuyerLogs.AddAsync(Buyer.AddLog(offer.Buyer), cancellationToken);
 
             return DefaultResponse.Successful();
@@ -159,16 +173,15 @@ namespace OpenRealtor.Application.Common.Services
         {
             if (request.Buyer.WillBuyWithSomeoneElse)
             {
-                offer.CoBuyer = new Domain.Entities.Offers.CoBuyer()
-                {
-                    Address = request.CoBuyer.Address,
-                    Email = request.CoBuyer.Email,
-                    FirstName = request.CoBuyer.FirstName,
-                    LastName = request.CoBuyer.LastName,
-                    PhoneNumber = request.CoBuyer.PhoneNumber,
-                    IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer,
-                    IsActive = true,
-                };
+                if (offer.CoBuyer == null) offer.CoBuyer = new CoBuyer();
+
+                offer.CoBuyer.Address = request.CoBuyer.Address;
+                offer.CoBuyer.Email = request.CoBuyer.Email;
+                offer.CoBuyer.FirstName = request.CoBuyer.FirstName;
+                offer.CoBuyer.LastName = request.CoBuyer.LastName;
+                offer.CoBuyer.PhoneNumber = request.CoBuyer.PhoneNumber;
+                offer.CoBuyer.IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer;
+                offer.CoBuyer.IsActive = true;
 
                 await context.CoBuyerLogs.AddAsync(CoBuyer.AddLog(offer.CoBuyer), cancellationToken);
             }
@@ -183,10 +196,10 @@ namespace OpenRealtor.Application.Common.Services
             return DefaultResponse.Successful();
         }
 
-        public async Task DeleteDocuments(List<long> documentIds,  long offerId, CancellationToken cancellationToken)
+        public async Task DeleteDocuments(List<long> documentIds, long offerId, CancellationToken cancellationToken)
         {
-        var list =    await context.OfferDocuments
-             .Where(a => !documentIds.Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
+            var list = await context.OfferDocuments
+                 .Where(a => !documentIds.Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
 
             list.ForEach(a =>
             {
@@ -202,7 +215,7 @@ namespace OpenRealtor.Application.Common.Services
         public async Task<DefaultResponse> AddDocuments(List<UpsertUserDocumentModel> docs, string type, long offerId, CancellationToken cancellationToken)
         {
 
-            if (docs!= null && docs.Count > 0)
+            if (docs != null && docs.Count > 0)
             {
                 var datas = await AddUserDocument(docs, type, cancellationToken);
                 await AddDocument(datas, type, offerId, cancellationToken);

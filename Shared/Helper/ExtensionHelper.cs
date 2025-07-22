@@ -30,7 +30,7 @@ namespace Shared.Helper
             return date.ToString("dd MMM, yyyy", CultureInfo.InvariantCulture);
         }
 
-        static string[] formats = { "M/d/yyyy", "MM/dd/yyyy" };
+        static string[] formats = { "M/d/yyyy", "MM/dd/yyyy",  "yyyy-MM-ddTHH:mm:ss.fffZ","yyyy-MM-ddTHH:mm:ssZ","yyyy-MM-ddTHH:mm:ss" };
 
         /// <summary>
         ///  "M/d/yyyy", "MM/dd/yyyy" 

@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Methods.Command.Offer.AddPreparation;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
@@ -23,16 +24,28 @@ internal class AddPreparationCommandhandler(IOpenRealtorContext context, ICurren
     private async Task<DefaultResponse> AddPreparationHandle(AddPreparationCommand request, CancellationToken cancellationToken)
     {
         long _userId = currentUserService.GetUserId();
-        await context.OfferPreparationStatuses.AddAsync(new Domain.Entities.Offers.OfferPreparationStatus()
+        var existingStatus = await context.OfferPreparationStatuses.FirstOrDefaultAsync(x => x.UserId == _userId && x.IsActive, cancellationToken);
+       
+        if (existingStatus != null)
         {
-            UserId = _userId,
-            HasPreApproval = true,
-            HasInitialDeposit = true,
-            IsActive = true,
-            DmlDate = DateTime.UtcNow,
-            DmlUserId = _userId,
-            DmlType = DmlTypeModel.Insert
-        }, cancellationToken);
+            existingStatus.IsActive = true;
+            existingStatus.DmlDate = DateTime.UtcNow;
+            existingStatus.DmlUserId = _userId;
+            existingStatus.DmlType = DmlTypeModel.Update;
+        }
+        else
+        {
+            await context.OfferPreparationStatuses.AddAsync(new Domain.Entities.Offers.OfferPreparationStatus()
+            {
+                UserId = _userId,
+                HasPreApproval = true,
+                HasInitialDeposit = true,
+                IsActive = true,
+                DmlDate = DateTime.UtcNow,
+                DmlUserId = _userId,
+                DmlType = DmlTypeModel.Insert
+            }, cancellationToken);
+        }
 
         await context.SaveChangesAsync(cancellationToken);
         return DefaultResponse.Successful();

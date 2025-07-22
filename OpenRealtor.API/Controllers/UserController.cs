@@ -4,6 +4,8 @@ using OpenRealtor.Application.Methods.Command.Users.Email.ConfirmEmail;
 using OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail;
 using OpenRealtor.Application.Methods.Command.Users.Login;
 using OpenRealtor.Application.Methods.Command.Users.Logout;
+using OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword;
+using OpenRealtor.Application.Methods.Command.Users.Password.ResetPassword;
 using OpenRealtor.Application.Methods.Command.Users.Register;
 using OpenRealtor.Application.Methods.Command.Users.Sms.AddPhoneVerification;
 using OpenRealtor.Application.Methods.Command.Users.Token.RefreshToken;
@@ -48,5 +50,12 @@ namespace OpenRealtor.API.Controllers
 
         [HttpPost]
         public async Task<IActionResult> AddPhoneVerification([FromBody] AddPhoneVerificationCommand command) => Ok(await Mediator.Send(command));
+
+
+        [HttpPost]
+        public async Task<IActionResult> ForgotPassword([FromBody] ForgotPasswordCommand command) => Ok(await Mediator.Send(command));
+
+        [HttpPost]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordCommand command) => Ok(await Mediator.Send(command));
     }
 }

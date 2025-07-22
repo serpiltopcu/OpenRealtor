@@ -12,5 +12,6 @@ namespace Shared.Dto.General
         public const string Otp = "Otp";
         public const string PdfSender = "PdfSender";
         public const string PdfReceive = "PdfReceive";
+        public const string ForgotPassword = "ForgotPassword";
     }
 }

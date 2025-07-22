@@ -1742,7 +1742,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("bit");
 
                     b.Property<bool?>("IsDefectAllowance")
-                        .IsRequired()
                         .HasColumnType("bit");
 
                     b.Property<bool>("IsSelect")
@@ -2771,13 +2770,18 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<bool>("IsUsed")
                         .HasColumnType("bit");
 
-                    b.Property<long>("UserId")
+                    b.Property<string>("TypeKey")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(10)");
+
+                    b.Property<long?>("UserId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
                     b.HasIndex("UserId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[UserId] IS NOT NULL");
 
                     b.ToTable("EmailValidation", (string)null);
                 });
@@ -3209,9 +3213,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
                         .WithOne("EmailValidation")
-                        .HasForeignKey("OpenRealtor.Domain.Entities.Users.EmailValidation", "UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("OpenRealtor.Domain.Entities.Users.EmailValidation", "UserId");
 
                     b.Navigation("User");
                 });

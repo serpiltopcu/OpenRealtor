@@ -49,15 +49,15 @@ namespace OpenRealtor.Application.Common.Dto
 
     public class UpdateOfferCoBuyerModel : UpdateOfferBuyerInfo
     {
-        public bool IsSameAddressWithBuyer { get; set; }
+        public bool? IsSameAddressWithBuyer { get; set; }
     }
 
 
     public class UpdateOfferEscalationClauseModel
     {
         public bool IsSelect { get; set; }
-        public decimal MaximumOfferPrice { get; set; }
-        public decimal IncrementAmount { get; set; }
+        public decimal? MaximumOfferPrice { get; set; }
+        public decimal? IncrementAmount { get; set; }
     }
 
     public class UpdateOfferContingencyModel
@@ -74,7 +74,7 @@ namespace OpenRealtor.Application.Common.Dto
     public class UpdateOfferInspectionContingency : UpdateOfferContingencyInfoModel
     {
         public decimal? DefectAllowance { get; set; }
-        public bool IsDefectAllowance { get; set; }
+        public bool? IsDefectAllowance { get; set; }
     }
 
     public class UpdateOfferContingencyInfoModel

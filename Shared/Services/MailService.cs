@@ -23,7 +23,7 @@ namespace Shared.Services
             return string.Concat(Enumerable.Range(0, length).Select(_ => rng.Next(0, 10).ToString()));
         }
 
-        public async Task SendMail(string toEmail, string subject, string body, long?userId=null, byte[] attachment = null)
+        public async Task SendMail(string toEmail, string subject, string body, byte[] attachment = null)
         {
             MailMessage message = new();
             try
@@ -62,10 +62,10 @@ namespace Shared.Services
                 _error = ex.InnerException?.Message ?? ex.Message;
             }
 
-            AddEmailLog(message, _error == null, toEmail, _error, userId);
+            AddEmailLog(message, _error == null, toEmail, _error);
         }
 
-        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, long? userId = null)
+        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception)
         {
             context.EmailHistories.Add(new OpenRealtor.Domain.Entities.Users.EmailHistory()
             {
@@ -76,7 +76,7 @@ namespace Shared.Services
                 DmlDate = DateTime.UtcNow,
                 DmlUserId = currentUserService.GetUserId(),
                 DmlType = DmlTypeModel.Insert,
-                UserId = currentUserService.GetUserId()!= 0 ? currentUserService.GetUserId() : userId.Value,
+                UserId = currentUserService.GetUserId()!= 0 ? currentUserService.GetUserId() : null,
                 StatusKey = isSuccess ? "S" : "F",
                 ErrorMessage = exception,
                 Subject = mail.Subject,
@@ -102,6 +102,9 @@ namespace Shared.Services
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 case "PdfReceive":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfReceive.html");
+                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
+                case "ForgotPassword":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "ForgotPasswordTemplate.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 default:
                     return null;
@@ -133,6 +136,14 @@ namespace Shared.Services
             return template;
         }
 
+        public async Task<string> GetForgotPasswordEmailBody(string fullName, string code, CancellationToken cancellationToken)
+        {
+            string template = await GetTemplate(EmailTypeModel.ForgotPassword, cancellationToken);
+            template = template.Replace("{{FullName}}", fullName);
+            template = template.Replace("{{ResetLink}}", GetResetLink(code));
+            return template;
+        }
+
         public async Task<string> GetOtpEmailBody(string otpCode, CancellationToken cancellationToken)
         {
             string template = await GetTemplate(EmailTypeModel.Otp, cancellationToken);
@@ -145,6 +156,7 @@ namespace Shared.Services
             return type switch
             {
                 "Otp" => "Your One-Time Verification Code",
+                "ForgotPassword" => "Forgot your password? Here’s the reset link",
                 "ConfirmEmail" => "Please confirm your email",
                 "PdfSender" => "📤 A New Offer Has Been Created – PDF Attached",
                 "PdfReceive" => $"Your Offer PDF Document is Ready  on {date.Value.ToLongDateString()}",
@@ -157,5 +169,9 @@ namespace Shared.Services
             return $"{configSettingService.GetBaseUrl()}confirmemail?code={code}";
         }
 
+        public string GetResetLink(string code)
+        {
+            return $"{configSettingService.GetBaseUrl()}reset-password?token={code}";
+        }
     }
 }

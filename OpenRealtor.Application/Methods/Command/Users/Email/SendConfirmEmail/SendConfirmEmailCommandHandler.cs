@@ -20,9 +20,8 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
         {
             var validation = await context.EmailValidations.FirstOrDefaultAsync(x => x.IsActive, cancellationToken);
 
-            if (validation == null)
+            if (validation != null)
             {
-
                 validation.DmlDate = DateTime.UtcNow;
                 validation.DmlType = DmlTypeModel.Update;
                 validation.IsActive = false;
@@ -31,7 +30,10 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
 
             string code = Guid.NewGuid().ToString();
 
-            _ = await context.EmailValidations.AddAsync(new EmailValidation()
+            var userInfo = await context.Users.Select(a => new { a.Id, a.Name, a.LastName, a.Email }).AsNoTracking()
+                .FirstAsync(a => a.Id == _userId, cancellationToken);
+
+            _ = await context.EmailValidations.AddAsync(new ()
             {
                 IsActive = true,
                 Code = code,
@@ -39,16 +41,14 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
                 UserId = _userId,
                 DmlDate = DateTime.UtcNow,
                 DmlType = DmlTypeModel.Insert,
-                DmlUserId = _userId
+                DmlUserId = _userId,
+                Email = userInfo.Email
             }, cancellationToken);
-
-            var userInfo = await context.Users.Select(a => new { a.Id, a.Name, a.LastName, a.Email }).AsNoTracking()
-                .FirstAsync(a => a.Id == _userId, cancellationToken);
 
             string template = await mailService.GetConfirmEmailBody($"{userInfo.Name} {userInfo.LastName}", code, cancellationToken);
             string subject = mailService.GetSubjectTitle(EmailTypeModel.ConfirmEmail);
 
-            await mailService.SendMail(userInfo.Email, subject, template, _userId);
+            await mailService.SendMail(userInfo.Email, subject, template);
             await context.SaveChangesAsync(cancellationToken);
 
             return DefaultResponse.Successful();

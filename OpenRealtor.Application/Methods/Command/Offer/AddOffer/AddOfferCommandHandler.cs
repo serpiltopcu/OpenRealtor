@@ -14,6 +14,7 @@ using Shared.Dto.OfferModel;
 using Shared.Dto.UsertModels;
 using Shared.Helper;
 using Shared.Interfaces;
+using System;
 using System.Security.AccessControl;
 using System.Threading;
 using System.Threading.Tasks;
@@ -35,75 +36,101 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
             long? draftId = null;
 
-            var draftOffer = await CheckHasAndGetDraftOffer(request.PropertyAddress, EncryptDecryptHelper.Decrypt(request.DraftOfferId), cancellationToken);
+            var draftOffer = await CheckHasAndGetDraftOffer(request.PropertyAddress, EncryptDecryptHelper.Decrypt(request.DraftId), cancellationToken);
 
             if (draftOffer != null)
             {
                 draftId = draftOffer.Id;
-                await offerService.UpdateOffer(draftOffer, request, cancellationToken);
+                if (!request.IsDraft)
+                {
+                    await SetDraftToPassive(draftOffer, cancellationToken);
+                }
+                else
+                {
+                    await offerService.UpdateOffer(draftOffer, request, cancellationToken, request.CurrentStep);
 
-                if (request.ContingencyData != null)
-                    _ = await offerService.UpdateContingency(draftOffer, request, cancellationToken);
+                    if (request.ContingencyData != null)
+                        _ = await offerService.UpdateContingency(draftOffer, request, cancellationToken);
 
-                if (request.EscalationClause != null)
-                    _ = await offerService.UpdateEscalationClause(draftOffer, request, cancellationToken);
+                    if (request.EscalationClause != null)
+                        _ = await offerService.UpdateEscalationClause(draftOffer, request, cancellationToken);
 
-                if (request.Buyer != null)
-                    _ = await offerService.UpdateBuyer(draftOffer, request, cancellationToken);
+                    if (request.Buyer != null)
+                        _ = await offerService.UpdateBuyer(draftOffer, request, cancellationToken);
 
-                if (request.CoBuyer != null)
-                    _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
+                    if (request.CoBuyer != null)
+                        _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
 
-                if (request.InitialDepositDocuments != null)
-                    _ = await offerService.AddDocuments([.. request.InitialDepositDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.InitialDepositDocument, draftOffer.Id, cancellationToken);
+                    if (request.InitialDepositDocuments != null)
+                        _ = await offerService.AddDocuments([.. request.InitialDepositDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.InitialDepositDocument, draftOffer.Id, cancellationToken);
 
-                if (request.PreApprovalDocuments != null)
-                    _ = await offerService.AddDocuments([.. request.PreApprovalDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.PreApproval, draftOffer.Id, cancellationToken);
+                    if (request.PreApprovalDocuments != null)
+                        _ = await offerService.AddDocuments([.. request.PreApprovalDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.PreApproval, draftOffer.Id, cancellationToken);
+                }
+
             }
 
-
-            Domain.Entities.Offers.Offer dto = await AddOffer(request, cancellationToken);
-            draftId = dto.Id;
-            _ = AddContingency(request, dto);
-            _ = await offerService.AddDocuments(request.InitialDepositDocuments, DocumentTypeKeyModel.InitialDepositDocument, dto.Id, cancellationToken);
-            _ = await offerService.AddDocuments(request.PreApprovalDocuments, DocumentTypeKeyModel.PreApproval, dto.Id, cancellationToken);
-            _ = await AddReferrerSource(dto.Id, request.ReferralSourceTypeKey, request.ReferralOtherText, cancellationToken);
-
+            if (!request.IsDraft)
+            {
+                Domain.Entities.Offers.Offer dto = await AddOffer(request, cancellationToken);
+                draftId = dto.Id;
+                _ = AddContingency(request, dto);
+                _ = await offerService.AddDocuments(request.InitialDepositDocuments, DocumentTypeKeyModel.InitialDepositDocument, dto.Id, cancellationToken);
+                _ = await offerService.AddDocuments(request.PreApprovalDocuments, DocumentTypeKeyModel.PreApproval, dto.Id, cancellationToken);
+                _ = await AddReferrerSource(dto.Id, request.ReferralSourceTypeKey, request.ReferralOtherText, cancellationToken);
+            }
 
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
-            if(!request.IsDraft)
+            if (!request.IsDraft)
             {
-                await AddPdfSenderMail(request,  cancellationToken);
-                await AddPdfReceiveMail(request, cancellationToken); 
+                await AddPdfSenderMail(request, cancellationToken);
+                await AddPdfReceiveMail(request, cancellationToken);
             }
 
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(draftId.Value));
         }
 
-        private async Task AddPdfSenderMail(AddOfferCommand request,  CancellationToken cancellationToken)
+
+        private async Task SetDraftToPassive(Domain.Entities.Offers.Offer draft, CancellationToken cancellationToken)
+        {
+            draft.IsActive = false;
+            draft.DmlDate = _sysdate;
+            draft.DmlType = DmlTypeModel.Delete;
+            draft.DmlUserId = _userId;
+
+            await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(draft), cancellationToken);
+        }
+
+        private async Task AddPdfSenderMail(AddOfferCommand request, CancellationToken cancellationToken)
         {
             var template = await mailService.GetPdfSenderEmailBody($"{request.Buyer.FirstName} {request.Buyer.LastName}", cancellationToken);
 
             string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender);
 
-            await mailService.SendMail(request.Buyer.Email, subject, template, null, request.Attachment);
+            await mailService.SendMail(request.Buyer.Email, subject, template, request.Attachment);
         }
 
-        private async Task AddPdfReceiveMail(AddOfferCommand request,  CancellationToken cancellationToken)
+        private async Task AddPdfReceiveMail(AddOfferCommand request, CancellationToken cancellationToken)
         {
             var template = await mailService.GetPdfReceiveEmailBody($"{request.Buyer.FirstName} {request.Buyer.LastName}", cancellationToken);
 
-            string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive);
+            string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, DateTime.Now);
 
-            await mailService.SendMail(null, subject, template, null, request.Attachment);
+            await mailService.SendMail(null, subject, template, request.Attachment);
         }
 
 
         private async Task<Domain.Entities.Offers.Offer> CheckHasAndGetDraftOffer(string address, long? id, CancellationToken cancellationToken)
         {
-            var draft = await context.Offers.FirstOrDefaultAsync(a => a.CreatedByUserId == _userId && a.IsDraft && ((id != null && a.Id == id) || a.PropertyAddress == address), cancellationToken);
+            var draft = await context.Offers
+                .Include(a => a.Buyer)
+                .Include(a => a.CoBuyer)
+                .Include(a => a.Contingencies)
+                .Include(a => a.EscalationClause)
+                .Include(a => a.Documents)
+                .FirstOrDefaultAsync(a => a.CreatedByUserId == _userId && a.IsDraft && ((id != null && a.Id == id) || a.PropertyAddress == address), cancellationToken);
 
             return draft;
 
@@ -218,7 +245,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         TypeKey = ContingencyTypeKeyModel.Other,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
-                        OfferId = dto.Id
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending
                     });
 
                 if (request.ContingencyData.LeadPaint.IsSelect)
@@ -228,8 +256,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         TypeKey = ContingencyTypeKeyModel.LeadPaint,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
-                        OfferId = dto.Id
-
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending
                     });
 
                 if (request.ContingencyData.Pest.IsSelect)
@@ -241,8 +269,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         TypeKey = ContingencyTypeKeyModel.PEST,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
-                        OfferId = dto.Id
-
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending
                     });
 
                 if (request.ContingencyData.Radon.IsSelect)
@@ -254,8 +282,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         TypeKey = ContingencyTypeKeyModel.Radon,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
-                        OfferId = dto.Id
-
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending
                     });
 
                 if (request.ContingencyData.Inspection.IsSelect)
@@ -269,8 +297,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         TypeKey = ContingencyTypeKeyModel.Inspection,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
-                        OfferId = dto.Id
-
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending
                     });
 
                 if (request.ContingencyData.Mortgage.IsSelect)
@@ -282,7 +310,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         TypeKey = ContingencyTypeKeyModel.Mortgage,
                         CreatedByUserId = _userId,
                         CreatedDate = _sysdate,
-                        OfferId = dto.Id
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending
                     });
             }
 

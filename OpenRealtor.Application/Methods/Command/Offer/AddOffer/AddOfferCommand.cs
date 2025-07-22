@@ -6,7 +6,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 {
     public class AddOfferCommand : UpsertOfferCommandModel, IRequest<DefaultResponse<string>>
     {
-        public string DraftOfferId { get; set; }
+        public string DraftId { get; set; }
         public string ReferralSourceTypeKey { get; set; }
         public string ReferralOtherText { get; set; }
         public bool IsDraft { get; set; }

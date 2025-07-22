@@ -63,7 +63,7 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             string template = await mailService.GetConfirmEmailBody(request.Name, code, cancellationToken);
             string subject = mailService.GetSubjectTitle(EmailTypeModel.ConfirmEmail);
 
-            await mailService.SendMail(request.Email, subject, template, newUser.Id);
+            await mailService.SendMail(request.Email, subject, template);
         }
 
         var tokenDto = tokenService.CreateToken(newUser.Id.ToString(), newUser.Name);

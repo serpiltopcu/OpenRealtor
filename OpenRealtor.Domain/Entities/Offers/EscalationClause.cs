@@ -13,6 +13,7 @@ namespace OpenRealtor.Domain.Entities.Offers
     public class EscalationClause : BaseEntity
     {
         public long OfferId { get; set; }
+        [ForeignKey("OfferId")]
         public Offer Offer { get; set; }
         public decimal? MaximumOfferPrice { get; set; }
         public decimal? IncrementAmount { get; set; }

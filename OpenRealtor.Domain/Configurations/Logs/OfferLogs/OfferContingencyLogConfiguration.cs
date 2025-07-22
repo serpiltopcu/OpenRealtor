@@ -35,7 +35,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
             builder.Property(oc => oc.DefectAllowance)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
-            builder.Property(oc => oc.IsDefectAllowance).IsRequired();
+            builder.Property(oc => oc.IsDefectAllowance);
 
             builder.Property(oc => oc.StatusKey)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));

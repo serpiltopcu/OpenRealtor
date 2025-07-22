@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
+using Shared.Dto.OfferModel;
 using Shared.Helper;
 using Shared.Interfaces;
 
@@ -52,7 +53,8 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
                     TypeKey = x.TypeKey,
                     Type = x.TypeKey,
                     OfDays = GetOfDays(x.ToDate.Value),
-                    Status = x.StatusKey
+                    StatusKey = x.StatusKey,
+                    Status = OfferTaskStatusKeyModel.GetStatusName(x.StatusKey)
                 }).ToList()
 
             }).ToList();

@@ -45,4 +45,10 @@
 		<ProjectReference Include="..\OpenRealtor.Domain\OpenRealtor.Domain.csproj" />
 	</ItemGroup>
 
+	<ItemGroup>
+	  <None Update="Templates\ForgotPasswordTemplate.html">
+	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+	  </None>
+	</ItemGroup>
+
 </Project>

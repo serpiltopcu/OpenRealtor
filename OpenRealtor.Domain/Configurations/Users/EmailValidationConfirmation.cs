@@ -18,7 +18,7 @@ public class EmailValidationConfirmation(string providerName) : BaseDmlEntityCon
         base.Configure(builder);
         builder.ToTable("EmailValidation");
 
-        builder.Property(bgm => bgm.UserId).IsRequired();
+        builder.Property(bgm => bgm.UserId);
 
         builder.Property(u => u.Code)
              .IsRequired()
@@ -27,6 +27,10 @@ public class EmailValidationConfirmation(string providerName) : BaseDmlEntityCon
         builder.Property(u => u.Email)
             .IsRequired()
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
+
+        builder.Property(u => u.TypeKey)
+            .IsRequired()
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
 
         builder.Property(e => e.IsUsed);
 
