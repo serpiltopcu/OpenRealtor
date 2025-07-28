@@ -2,6 +2,7 @@
 using MediatR;
 using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
@@ -171,6 +172,23 @@ namespace OpenRealtor.Application.Common.Services
             return DefaultResponse.Successful();
         }
 
+        public async Task<DefaultResponse> UpdateDocument(Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
+        {
+            var checkTableIds = request.CheckDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
+            var preApprovalTableIds = request.PreApprovalDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
+
+            var allTableIds = checkTableIds
+                .Concat(preApprovalTableIds)
+                .ToList() ?? [];
+
+            await DeleteDocuments(allTableIds, offer.Id, cancellationToken);
+
+            await AddDocuments(request.PreApprovalDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.PreApproval, offer.Id, cancellationToken);
+            await AddDocuments(request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
+
+            return DefaultResponse.Successful();
+        }
+
         public async Task<DefaultResponse> UpdateCoBuyer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
             if (request.Buyer.WillBuyWithSomeoneElse)
@@ -224,7 +242,7 @@ namespace OpenRealtor.Application.Common.Services
 
             if (docs != null && docs.Count > 0)
             {
-                await AddDocuments(docs.Select(a=>a.Id).ToList(), type, offerId, cancellationToken);
+                await AddDocuments(docs.Select(a=>a.DocumentId).ToList(), type, offerId, cancellationToken);
             }
 
             return DefaultResponse.Successful();

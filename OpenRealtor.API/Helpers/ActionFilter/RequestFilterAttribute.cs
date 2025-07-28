@@ -21,7 +21,7 @@ public class RequestFilterAttribute(ICurrentUserService currentUserService) : Ac
                 context.Result = new JsonResult(exceptionLog);
 #else
 
-                context.Result = new JsonResult(DefaultResponse.Failure("FailureRequest"));
+                context.Result = new JsonResult(exceptionLog);// new JsonResult(DefaultResponse.Failure("FailureRequest"));
 #endif
             }
         }

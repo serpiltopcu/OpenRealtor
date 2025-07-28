@@ -56,12 +56,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                     if (request.CoBuyer != null)
                         _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
 
-                    if (request.CheckDocuments != null)
-                        _ = await offerService.AddDocuments([.. request.CheckDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.CheckDocument, draftOffer.Id, cancellationToken);
+                _ = await offerService.UpdateDocument(draftOffer, request, cancellationToken);
 
-                    if (request.PreApprovalDocuments != null)
-                        _ = await offerService.AddDocuments([.. request.PreApprovalDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.PreApproval, draftOffer.Id, cancellationToken);
-                
             }
 
             if (draftOffer == null)
@@ -72,6 +68,12 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 _ = await offerService.AddDocuments(request.CheckDocuments, DocumentTypeKeyModel.CheckDocument, dto.Id, cancellationToken);
                 _ = await offerService.AddDocuments(request.PreApprovalDocuments, DocumentTypeKeyModel.PreApproval, dto.Id, cancellationToken);
                 _ = await AddReferrerSource(dto.Id, request.ReferralSourceTypeKey, request.ReferralOtherText, cancellationToken);
+            }
+
+            if (draftOffer != null && !request.IsDraft)
+            {
+                draftOffer.IsDraft = false;
+                draftOffer.StatusKey = OfferStatusKeyModel.Submitted;
             }
 
             await context.SaveChangesAsync(cancellationToken);

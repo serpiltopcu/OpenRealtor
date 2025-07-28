@@ -22,6 +22,7 @@ namespace OpenRealtor.Application.Common.Interfaces
         List<long> GetNewDocumentIds(List<long> totalDocumentIds, string type, Offer offer);
         Task AddDocuments(List<string> docIds, string type, long offerId, CancellationToken cancellationToken);
         Task AddPdfMail(string firstName, string lastName, string toEmail, byte[] pdf, string emailType, CancellationToken cancellationToken);
+        Task<DefaultResponse> UpdateDocument(Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken);
 
     }
 }

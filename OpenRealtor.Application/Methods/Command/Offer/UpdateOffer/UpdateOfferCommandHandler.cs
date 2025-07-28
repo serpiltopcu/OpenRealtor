@@ -44,7 +44,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             _ = await offerService.UpdateEscalationClause(offer, request, cancellationToken);
             _ = await offerService.UpdateBuyer(offer, request, cancellationToken);
             _ = await offerService.UpdateCoBuyer(offer, request, cancellationToken);
-            _ = await UpdateDocument(offer, request, cancellationToken);
+            _ = await offerService.UpdateDocument(offer, request, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -55,22 +55,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             return DefaultResponse.Successful();
         }
 
-        private async Task<DefaultResponse> UpdateDocument(Domain.Entities.Offers.Offer offer, UpsertOfferCommand request, CancellationToken cancellationToken)
-        {
-            var checkTableIds = request.CheckDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
-            var preApprovalTableIds = request.PreApprovalDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
-
-            var allTableIds = checkTableIds
-                .Concat(preApprovalTableIds)
-                .ToList() ?? [];
-
-            await offerService.DeleteDocuments(allTableIds, offer.Id, cancellationToken);
-
-            await offerService.AddDocuments(request.PreApprovalDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.PreApproval, offer.Id, cancellationToken);
-            await offerService.AddDocuments(request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
-
-            return DefaultResponse.Successful();
-        }
+      
 
     }
 }
