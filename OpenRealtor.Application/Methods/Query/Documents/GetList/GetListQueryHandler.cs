@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.DefinitionModels;
@@ -19,12 +20,12 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-            var list =  context.UserDocuments.AsNoTracking().Where(a => a.UserId == currentUserService.GetUserId());
+            var list =  context.UserDocuments.AsNoTracking().Where(a => a.UserId == currentUserService.GetUserId() && (request.Type == null || a.DocumentTypeKey == request.Type));
 
             var model = await list.Select(a => new GetListDto()
             {
                 Id = EncryptDecryptHelper.Encrypt(a.Id),
-                File = a.File,
+                File = request.Type.IsNullOrEmpty() ?  a.File : null,
                 ContentType = a.ContentType,
                 FileName = a.FileName,
                 Type = a.DocumentTypeKey == UserDocumentTypeKeyModel.PreApproval ? "Pre-Approval" : "Initial-Deposit",

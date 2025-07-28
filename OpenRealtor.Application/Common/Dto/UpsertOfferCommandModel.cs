@@ -24,11 +24,12 @@ namespace OpenRealtor.Application.Common.Dto
         public string ClosingDate { get; set; }
         public string ClosingTime { get; set; }
         public List<UpsertUserDocumentModel> PreApprovalDocuments { get; set; }
-        public List<UpsertUserDocumentModel> InitialDepositDocuments { get; set; }
+        public List<UpsertUserDocumentModel> CheckDocuments { get; set; }
         public UpdateOfferContingencyModel ContingencyData { get; set; }
         public UpdateOfferEscalationClauseModel EscalationClause { get; set; }
         public UpdateOfferCoBuyerModel CoBuyer { get; set; }
         public UpdateOfferBuyerModel Buyer { get; set; }
+        public byte[] PdfAttachment { get; set; }
     }
 
     public class UpdateOfferBuyerModel : UpdateOfferBuyerInfo

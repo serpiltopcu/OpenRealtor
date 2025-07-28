@@ -53,17 +53,19 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             {
                 IsActive = true,
                 Code = code,
+                Email = request.Email,
                 ExpireDate = DateTime.UtcNow.AddDays(1),
                 UserId = newUser.Id,
                 DmlDate = DateTime.UtcNow,
                 DmlType = DmlTypeModel.Insert,
-                DmlUserId = newUser.Id
+                DmlUserId = newUser.Id,
+                TypeKey = "R"
             }, cancellationToken);
 
             string template = await mailService.GetConfirmEmailBody(request.Name, code, cancellationToken);
             string subject = mailService.GetSubjectTitle(EmailTypeModel.ConfirmEmail);
 
-            await mailService.SendMail(request.Email, subject, template);
+            await mailService.SendMail(request.Email, subject, template, null, newUser.Id);
         }
 
         var tokenDto = tokenService.CreateToken(newUser.Id.ToString(), newUser.Name);
@@ -74,7 +76,8 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             {
                 Email = request.Email,
                 Name = request.Name,
-                Id = newUser.Id
+                Id = newUser.Id,
+                PhoneNumber = request.PhoneNumber
             },
             Token = tokenDto.Token
         };

@@ -43,6 +43,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
 
             var dto = new GetDetailDto()
             {
+                Id = request.Id,
                 AdditionalDeposit = offerDetail.AdditionalDeposit,
                 ClosingDate = offerDetail.ClosingDate,
                 DownPayment = offerDetail.DownPayment,
@@ -72,7 +73,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                     FirstName = offerDetail.CoBuyer.FirstName,
                     LastName = offerDetail.CoBuyer.LastName,
                     PhoneNumber = offerDetail.CoBuyer.PhoneNumber,
-                    IsSameAddressWithBuyer = offerDetail.CoBuyer.Address == offerDetail.Buyer.Address
+                    IsSameAddressWithBuyer = offerDetail.CoBuyer.IsSameAddressWithBuyer ?? false
                 } : null,
                 EscalationClause = offerDetail.EscalationClause != null ? new OfferEscalationClauseModel()
                 {
@@ -99,20 +100,20 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                 model.PreApprovalDocuments = offerDetail.Documents.Where(a => a.TypeKey == DocumentTypeKeyModel.PreApproval).Select(a => new OfferDocumentModel()
                 {
                     ContentType = a.Document.ContentType,
-                    File = a.Document.File,
                     FileName = a.Document.FileName,
-                    Id = a.UserDocumentId,
+                    DocumentId = EncryptDecryptHelper.Encrypt(a.UserDocumentId),
+                    Id = EncryptDecryptHelper.Encrypt(a.Id),
                 }).ToList();
             }
 
-            if (offerDetail.Documents.Any(a => a.TypeKey == DocumentTypeKeyModel.InitialDepositDocument))
+            if (offerDetail.Documents.Any(a => a.TypeKey == DocumentTypeKeyModel.CheckDocument))
             {
-                model.PreApprovalDocuments = offerDetail.Documents.Where(a => a.TypeKey == DocumentTypeKeyModel.InitialDepositDocument).Select(a => new OfferDocumentModel()
+                model.CheckDocuments = offerDetail.Documents.Where(a => a.TypeKey == DocumentTypeKeyModel.CheckDocument).Select(a => new OfferDocumentModel()
                 {
                     ContentType = a.Document.ContentType,
-                    File = a.Document.File,
                     FileName = a.Document.FileName,
-                    Id = a.UserDocumentId,
+                    DocumentId = EncryptDecryptHelper.Encrypt(a.UserDocumentId),
+                    Id = EncryptDecryptHelper.Encrypt(a.Id),
                 }).ToList();
             }
 

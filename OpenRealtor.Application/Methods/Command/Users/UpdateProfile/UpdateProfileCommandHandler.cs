@@ -1,4 +1,5 @@
 ﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Application.Methods.Command.Users.Login;
 using OpenRealtor.Domain.Interfaces;
@@ -28,6 +29,12 @@ namespace OpenRealtor.Application.Methods.Command.Users.UpdateProfile
             {
                 return DefaultResponse.Failure("User not found");
             }
+
+            if(await context.Users.AsNoTracking().AnyAsync(a=>a.Email == request.Email && a.Id != user.Id , cancellationToken))
+                return DefaultResponse.FailureText("This email address is already registered to a different user in our system.");
+
+            if (await context.Users.AsNoTracking().AnyAsync(a => a.PhoneNumber == request.PhoneNumber && a.Id != user.Id, cancellationToken))
+                return DefaultResponse.FailureText("This phone number is already registered to a different user in our system.");
 
             user.Name = request.FirstName;
             user.LastName = request.LastName;

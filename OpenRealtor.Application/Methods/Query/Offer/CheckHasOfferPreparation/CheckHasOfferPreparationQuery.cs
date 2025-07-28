@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Query.Offer.CheckHasOfferPreparation
 {
-    public class CheckHasOfferPreparationQuery : IRequest<DefaultResponse<bool>>
+    public class CheckHasOfferPreparationQuery : IRequest<DefaultResponse<CheckHasOfferPreparationDto>>
     {
     }
 }

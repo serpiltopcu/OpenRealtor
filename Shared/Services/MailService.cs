@@ -1,4 +1,5 @@
-﻿using OpenRealtor.Domain.Interfaces;
+﻿using OpenRealtor.Domain.Entities.Users;
+using OpenRealtor.Domain.Interfaces;
 using Shared.Dto.General;
 using Shared.Interfaces;
 using System;
@@ -23,19 +24,22 @@ namespace Shared.Services
             return string.Concat(Enumerable.Range(0, length).Select(_ => rng.Next(0, 10).ToString()));
         }
 
-        public async Task SendMail(string toEmail, string subject, string body, byte[] attachment = null)
+        public async Task SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId=null)
         {
             MailMessage message = new();
             try
             {
+                toEmail = toEmail ?? configSettingService.GetSenderEmail();
+
                 message = new MailMessage
                 {
-                    From = new MailAddress("no-reply@opentrue.com", "Opentrue"),
+                    From = new MailAddress("no-reply@opentwrue.com", "Opentrue"),
                     Subject = subject,
                     Body = body,
                     IsBodyHtml = true
                 };
                 message.To.Add(toEmail ?? configSettingService.GetSenderEmail());
+          
                 if (attachment != null)
                 {
               var      ms = new MemoryStream(attachment);
@@ -65,7 +69,7 @@ namespace Shared.Services
             AddEmailLog(message, _error == null, toEmail, _error);
         }
 
-        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception)
+        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception,  long? userId = null)
         {
             context.EmailHistories.Add(new OpenRealtor.Domain.Entities.Users.EmailHistory()
             {
@@ -74,9 +78,9 @@ namespace Shared.Services
                 SenderEmail = configSettingService.GetSenderEmail(),
                 SentDate = _sysdate,
                 DmlDate = DateTime.UtcNow,
-                DmlUserId = currentUserService.GetUserId(),
+                DmlUserId = userId ?? currentUserService.GetUserId(),
                 DmlType = DmlTypeModel.Insert,
-                UserId = currentUserService.GetUserId()!= 0 ? currentUserService.GetUserId() : null,
+                UserId =userId ?? (  currentUserService.GetUserId()!= 0 ? currentUserService.GetUserId() : null),
                 StatusKey = isSuccess ? "S" : "F",
                 ErrorMessage = exception,
                 Subject = mail.Subject,

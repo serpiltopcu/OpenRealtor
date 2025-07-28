@@ -9,6 +9,6 @@ namespace Shared.Dto.OfferModel
     public class DocumentTypeKeyModel
     {
         public const string PreApproval = "PreApproval";
-        public const string InitialDepositDocument = "InitialDepositDocument";
+        public const string CheckDocument = "Check";
     }
 }

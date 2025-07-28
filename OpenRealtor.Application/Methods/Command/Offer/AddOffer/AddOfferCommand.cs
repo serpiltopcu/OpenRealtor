@@ -11,6 +11,5 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
         public string ReferralOtherText { get; set; }
         public bool IsDraft { get; set; }
         public int CurrentStep { get; set; }
-        public byte[] Attachment { get; set; }
     }
 }

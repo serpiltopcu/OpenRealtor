@@ -22,7 +22,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
 
         private async Task<DefaultResponse> ForgotPassword(ForgotPasswordCommand request, CancellationToken cancellationToken)
         {
-            var checkUser = await context.Users.FirstOrDefaultAsync(x => x.Email == request.Email, cancellationToken);
+            var checkUser = await context.Users.FirstOrDefaultAsync(x => x.Email == request.Email || x.PhoneNumber == request.PhoneNumber, cancellationToken);
 
             if (checkUser == null)
             {
@@ -30,20 +30,28 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
             }
 
             string code = Guid.NewGuid().ToString();
-            _ = await context.EmailValidations.AddAsync(new()
+            if(request.Type == "email")
             {
-                IsActive = true,
-                Code = code,
-                ExpireDate = DateTime.UtcNow.AddDays(1),
-                DmlDate = DateTime.UtcNow,
-                DmlType = DmlTypeModel.Insert,
-                Email = checkUser.Email
-            }, cancellationToken);
+                _ = await context.EmailValidations.AddAsync(new()
+                {
+                    IsActive = true,
+                    Code = code,
+                    ExpireDate = DateTime.UtcNow.AddDays(1),
+                    DmlDate = DateTime.UtcNow,
+                    DmlType = DmlTypeModel.Insert,
+                    Email = checkUser.Email
+                }, cancellationToken);
 
-            string template = await mailService.GetForgotPasswordEmailBody($"{checkUser.Name} {checkUser.LastName}", code, cancellationToken);
-            string subject = mailService.GetSubjectTitle(EmailTypeModel.ForgotPassword);
+                string template = await mailService.GetForgotPasswordEmailBody($"{checkUser.Name} {checkUser.LastName}", code, cancellationToken);
+                string subject = mailService.GetSubjectTitle(EmailTypeModel.ForgotPassword);
 
-            await mailService.SendMail(checkUser.Email, subject, template);
+                await mailService.SendMail(checkUser.Email, subject, template);
+            }
+            else
+            {
+                //sms templatei girilecek
+            }
+        
             await context.SaveChangesAsync(cancellationToken);
 
             return DefaultResponse.Successful();

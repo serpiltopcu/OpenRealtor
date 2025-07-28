@@ -11,7 +11,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
 {
     public class UpsertOfferCommand : UpsertOfferCommandModel, IRequest<DefaultResponse>
     {
-        public long OfferId { get; set; }
+        public string Id { get; set; }
     }
 
 }

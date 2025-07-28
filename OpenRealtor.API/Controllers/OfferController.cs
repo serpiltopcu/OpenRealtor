@@ -4,6 +4,7 @@ using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
 using OpenRealtor.Application.Methods.Command.Offer.AddPreparation;
 using OpenRealtor.Application.Methods.Command.Offer.DeleteOffer;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
+using OpenRealtor.Application.Methods.Command.Users.AddRating;
 using OpenRealtor.Application.Methods.Command.Users.UpdateProfile;
 using OpenRealtor.Application.Methods.Query.Offer.CheckHasOfferPreparation;
 using OpenRealtor.Application.Methods.Query.Offer.GetDetail;
@@ -77,5 +78,13 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> Delete([FromBody] DeleteOfferCommand command) => Ok(await Mediator.Send(command));
+
+        /// <summary>
+        /// add rating
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<IActionResult> AddRating([FromBody] AddRatingCommand command) => Ok(await Mediator.Send(command));
     }
 }

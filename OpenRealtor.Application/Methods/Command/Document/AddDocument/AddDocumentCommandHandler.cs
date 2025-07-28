@@ -3,19 +3,20 @@ using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
+using Shared.Helper;
 using Shared.Interfaces;
 
 namespace OpenRealtor.Application.Methods.Command.Document.AddDocument
 {
-    public class AddDocumentCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<AddDocumentCommand, DefaultResponse>
+    public class AddDocumentCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<AddDocumentCommand, DefaultResponse<string>>
     {
         private readonly long _userId = currentUserService.GetUserId();
-        public async Task<DefaultResponse> Handle(AddDocumentCommand request, CancellationToken cancellationToken)
+        public async Task<DefaultResponse<string>> Handle(AddDocumentCommand request, CancellationToken cancellationToken)
         {
             return await AddDocumentHandle(request, cancellationToken);
         }
 
-        private async Task<DefaultResponse> AddDocumentHandle(AddDocumentCommand request, CancellationToken cancellationToken)
+        private async Task<DefaultResponse<string>> AddDocumentHandle(AddDocumentCommand request, CancellationToken cancellationToken)
         {
             var newDoc = new UserDocument()
             {
@@ -37,7 +38,7 @@ namespace OpenRealtor.Application.Methods.Command.Document.AddDocument
 
             await context.SaveChangesAsync(cancellationToken);
 
-            return DefaultResponse.Successful();
+            return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(newDoc.Id));
         }
 }
 }

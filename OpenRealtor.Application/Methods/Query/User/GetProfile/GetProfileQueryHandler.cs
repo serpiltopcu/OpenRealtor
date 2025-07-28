@@ -27,7 +27,9 @@ namespace OpenRealtor.Application.Methods.Query.User.GetProfile
                 LastName = user.LastName,
                 Name = user.Name,
                 Email = user.Email,
-                PhoneNumber = user.PhoneNumber
+                PhoneNumber = user.PhoneNumber,
+                IsMailVerification = user.IsEmailVerified,
+                IsPhoneVerification = user.IsPhoneVerified,
             });
         }
     }

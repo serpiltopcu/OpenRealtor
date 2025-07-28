@@ -38,6 +38,7 @@ namespace OpenRealtor.Domain.Interfaces
         //DbSet<TourRequest> TourRequests { get; set; }
         DbSet<ContactRequest> ContactRequests { get; set; }
         DbSet<UserDocument> UserDocuments { get; set; }
+        DbSet<UserRating> UserRatings { get; set; }
         DbSet<ReferralSource> ReferralSources { get; set; }
         #region Offer
         DbSet<Offer> Offers { get; set; }

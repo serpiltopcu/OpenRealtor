@@ -20,7 +20,7 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
             var dto = await context.OfferContingencies
                 .Include(a => a.Offer)
                 .AsNoTracking()
-                .Where(a => a.Offer.CreatedByUserId == currentUserService.GetUserId()).ToListAsync(cancellationToken);
+                .Where(a => a.Offer.CreatedByUserId == currentUserService.GetUserId() && a.Offer.StatusKey == OfferStatusKeyModel.Accepted).ToListAsync(cancellationToken);
 
             var groupList = dto.GroupBy(
                  a => a.OfferId,

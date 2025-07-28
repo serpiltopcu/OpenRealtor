@@ -8,6 +8,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
 {
     public class GetDetailDto
     {
+        public string Id { get; set; }
         public string PropertyAddress { get; set; }
         public string PropertyUsingTypeKey { get; set; }
         public decimal? PurchasePrice { get; set; }
@@ -21,7 +22,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
         public DateTime? ClosingDate { get; set; }
         public string ClosingTime { get; set; }
         public List<OfferDocumentModel> PreApprovalDocuments { get; set; }
-        public List<OfferDocumentModel> InitialDepositDocuments { get; set; }
+        public List<OfferDocumentModel> CheckDocuments { get; set; }
         public OfferContingencyModel ContingencyData { get; set; }
         public OfferEscalationClauseModel EscalationClause { get; set; }
         public OfferCoBuyerModel CoBuyer { get; set; }
@@ -62,7 +63,8 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
 
     public class OfferDocumentModel
     {
-        public long? Id { get; set; }
+        public string Id { get; set; }
+        public string DocumentId { get; set; }
         public byte[] File { get; set; }
         public string ContentType { get; set; }
         public string FileName { get; set; }

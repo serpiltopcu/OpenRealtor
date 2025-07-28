@@ -1,4 +1,6 @@
-﻿using Microsoft.CodeAnalysis;
+﻿using Azure.Core;
+using MediatR;
+using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
@@ -22,7 +24,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Services
 {
-    public class OfferService(ICurrentUserService currentUserService, IOpenRealtorContext context) : IOfferService
+    public class OfferService(ICurrentUserService currentUserService, IOpenRealtorContext context, IMailService mailService) : IOfferService
     {
         private readonly long _userId = currentUserService.GetUserId();
         private readonly DateTime _sysdate = DateTime.UtcNow;
@@ -196,10 +198,10 @@ namespace OpenRealtor.Application.Common.Services
             return DefaultResponse.Successful();
         }
 
-        public async Task DeleteDocuments(List<long> documentIds, long offerId, CancellationToken cancellationToken)
+        public async Task DeleteDocuments(List<string> documentIds, long offerId, CancellationToken cancellationToken)
         {
             var list = await context.OfferDocuments
-                 .Where(a => !documentIds.Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
+                 .Where(a => !documentIds.Select(x=>EncryptDecryptHelper.Decrypt(x)).Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
 
             list.ForEach(a =>
             {
@@ -212,46 +214,28 @@ namespace OpenRealtor.Application.Common.Services
             await context.OfferDocumentLogs.AddRangeAsync(OfferDocument.AddLog(list), cancellationToken);
         }
 
+        public List<long> GetNewDocumentIds(List<long> totalDocumentIds, string type, Offer offer)
+        {
+            return totalDocumentIds.Where(a => !offer.Documents.Any(x =>x.TypeKey == type &&  x.UserDocumentId == a)).Select(a => a).ToList();
+        }
+
         public async Task<DefaultResponse> AddDocuments(List<UpsertUserDocumentModel> docs, string type, long offerId, CancellationToken cancellationToken)
         {
 
             if (docs != null && docs.Count > 0)
             {
-                var datas = await AddUserDocument(docs, type, cancellationToken);
-                await AddDocument(datas, type, offerId, cancellationToken);
+                await AddDocuments(docs.Select(a=>a.Id).ToList(), type, offerId, cancellationToken);
             }
 
             return DefaultResponse.Successful();
         }
 
-        private async Task<List<UserDocument>> AddUserDocument(List<UpsertUserDocumentModel> docs, string type, CancellationToken cancellationToken)
+        public async Task AddDocuments(List<string> docIds, string type, long offerId, CancellationToken cancellationToken)
         {
-            var models = docs.Select(item => new Domain.Entities.Users.UserDocument()
-            {
-                DocumentTypeKey = type,
-                FileName = item.FileName,
-                ContentType = item.ContentType,
-                File = item.File,
-                CreatedByUserId = _userId,
-                CreatedDate = _sysdate,
-                IsActive = true,
-                UserId = _userId
-            });
-
-            await context.UserDocuments.AddRangeAsync(models, cancellationToken);
-            await context.SaveChangesAsync(cancellationToken);
-
-            await context.UserDocumentLogs.AddRangeAsync(UserDocument.AddLog(models), cancellationToken);
-
-            return models.ToList();
-        }
-
-        public async Task AddDocument(List<UserDocument> docs, string type, long offerId, CancellationToken cancellationToken)
-        {
-            var models = docs.Select(a => new Domain.Entities.Offers.OfferDocument()
+            var models = docIds.Select(a => new Domain.Entities.Offers.OfferDocument()
             {
                 OfferId = offerId,
-                UserDocumentId = a.Id,
+                UserDocumentId = EncryptDecryptHelper.Decrypt(a).Value,
                 TypeKey = type,
                 CreatedByUserId = _userId,
                 CreatedDate = _sysdate,
@@ -263,5 +247,33 @@ namespace OpenRealtor.Application.Common.Services
 
             await context.OfferDocumentLogs.AddRangeAsync(OfferDocument.AddLog(models), cancellationToken);
         }
+
+
+        public async Task AddPdfMail(string firstName, string lastName, string toEmail, byte[] pdf, string emailType, CancellationToken cancellationToken)
+        {
+            string template = null;
+            string subject = null;
+
+            switch (emailType)
+            {
+                case EmailTypeModel.PdfSender:
+                    template = await mailService.GetPdfSenderEmailBody($"{firstName} {lastName}", cancellationToken);
+
+                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender, DateTime.Now);
+                    await mailService.SendMail(toEmail, subject, template, pdf);
+                    break;
+                case EmailTypeModel.PdfReceive:
+                    template = await mailService.GetPdfReceiveEmailBody($"{firstName} {lastName}", cancellationToken);
+
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, DateTime.Now);
+                    await mailService.SendMail(null, subject, template, pdf);
+                    break;
+                default:
+                    break;
+            }
+
+   
+        }
+
     }
 }

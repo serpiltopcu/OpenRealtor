@@ -21,7 +21,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 {
-    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService, IMailService mailService) : IRequestHandler<AddOfferCommand, DefaultResponse<string>>
+    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<AddOfferCommand, DefaultResponse<string>>
     {
         private readonly long _userId = currentUserService.GetUserId();
         private readonly DateTime _sysdate = DateTime.UtcNow;
@@ -41,13 +41,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             if (draftOffer != null)
             {
                 draftId = draftOffer.Id;
-                if (!request.IsDraft)
-                {
-                    await SetDraftToPassive(draftOffer, cancellationToken);
-                }
-                else
-                {
-                    await offerService.UpdateOffer(draftOffer, request, cancellationToken, request.CurrentStep);
+               
+                    await offerService.UpdateOffer(draftOffer, request, cancellationToken, request.IsDraft ? request.CurrentStep : 0);
 
                     if (request.ContingencyData != null)
                         _ = await offerService.UpdateContingency(draftOffer, request, cancellationToken);
@@ -61,21 +56,20 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                     if (request.CoBuyer != null)
                         _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
 
-                    if (request.InitialDepositDocuments != null)
-                        _ = await offerService.AddDocuments([.. request.InitialDepositDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.InitialDepositDocument, draftOffer.Id, cancellationToken);
+                    if (request.CheckDocuments != null)
+                        _ = await offerService.AddDocuments([.. request.CheckDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.CheckDocument, draftOffer.Id, cancellationToken);
 
                     if (request.PreApprovalDocuments != null)
                         _ = await offerService.AddDocuments([.. request.PreApprovalDocuments.Where(a => a.Id == null)], DocumentTypeKeyModel.PreApproval, draftOffer.Id, cancellationToken);
-                }
-
+                
             }
 
-            if (!request.IsDraft)
+            if (draftOffer == null)
             {
                 Domain.Entities.Offers.Offer dto = await AddOffer(request, cancellationToken);
                 draftId = dto.Id;
                 _ = AddContingency(request, dto);
-                _ = await offerService.AddDocuments(request.InitialDepositDocuments, DocumentTypeKeyModel.InitialDepositDocument, dto.Id, cancellationToken);
+                _ = await offerService.AddDocuments(request.CheckDocuments, DocumentTypeKeyModel.CheckDocument, dto.Id, cancellationToken);
                 _ = await offerService.AddDocuments(request.PreApprovalDocuments, DocumentTypeKeyModel.PreApproval, dto.Id, cancellationToken);
                 _ = await AddReferrerSource(dto.Id, request.ReferralSourceTypeKey, request.ReferralOtherText, cancellationToken);
             }
@@ -85,42 +79,12 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
             if (!request.IsDraft)
             {
-                await AddPdfSenderMail(request, cancellationToken);
-                await AddPdfReceiveMail(request, cancellationToken);
+                await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, request.Buyer.Email, request.PdfAttachment, EmailTypeModel.PdfSender, cancellationToken);
+                await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, null, request.PdfAttachment, EmailTypeModel.PdfReceive, cancellationToken);
             }
 
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(draftId.Value));
         }
-
-
-        private async Task SetDraftToPassive(Domain.Entities.Offers.Offer draft, CancellationToken cancellationToken)
-        {
-            draft.IsActive = false;
-            draft.DmlDate = _sysdate;
-            draft.DmlType = DmlTypeModel.Delete;
-            draft.DmlUserId = _userId;
-
-            await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(draft), cancellationToken);
-        }
-
-        private async Task AddPdfSenderMail(AddOfferCommand request, CancellationToken cancellationToken)
-        {
-            var template = await mailService.GetPdfSenderEmailBody($"{request.Buyer.FirstName} {request.Buyer.LastName}", cancellationToken);
-
-            string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender);
-
-            await mailService.SendMail(request.Buyer.Email, subject, template, request.Attachment);
-        }
-
-        private async Task AddPdfReceiveMail(AddOfferCommand request, CancellationToken cancellationToken)
-        {
-            var template = await mailService.GetPdfReceiveEmailBody($"{request.Buyer.FirstName} {request.Buyer.LastName}", cancellationToken);
-
-            string subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, DateTime.Now);
-
-            await mailService.SendMail(null, subject, template, request.Attachment);
-        }
-
 
         private async Task<Domain.Entities.Offers.Offer> CheckHasAndGetDraftOffer(string address, long? id, CancellationToken cancellationToken)
         {

@@ -8,9 +8,7 @@ namespace OpenRealtor.Application.Common.Dto
 {
     public class UpsertUserDocumentModel
     {
-        public long? Id { get; set; }
-        public byte[] File { get; set; }
-        public string ContentType { get; set; }
-        public string FileName { get; set; }
+        public string Id { get; set; }
+        public string DocumentId { get; set; }
     }
 }
