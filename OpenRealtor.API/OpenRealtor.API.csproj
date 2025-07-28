@@ -5,6 +5,9 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
 	</PropertyGroup>
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);CS9107</NoWarn>
+	</PropertyGroup>
 
 	<ItemGroup>
 	  <Content Include="Templates\ConfirmEmailTemplate.html">

@@ -6,29 +6,6 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-	  <None Remove="Templates\PdfReceive.html" />
-	  <None Remove="Templates\PdfSender.html" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Content Include="Templates\PdfSender.html">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </Content>
-	</ItemGroup>
-
-	<ItemGroup>
-	  <Content Include="Templates\ConfirmEmailTemplate.html">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="Templates\OtpEmailTemplate.html">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </Content>
-	  <Content Include="Templates\PdfReceive.html">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </Content>
-	</ItemGroup>
-
-	<ItemGroup>
 		<PackageReference Include="FirebaseAdmin" Version="3.3.0" />
 		<PackageReference Include="Google.Apis.Auth" Version="1.70.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.3.0" />
@@ -43,12 +20,6 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\OpenRealtor.Domain\OpenRealtor.Domain.csproj" />
-	</ItemGroup>
-
-	<ItemGroup>
-	  <None Update="Templates\ForgotPasswordTemplate.html">
-	    <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-	  </None>
 	</ItemGroup>
 
 </Project>
