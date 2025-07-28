@@ -1,34 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Users
 {
-    public class FavouriteConfiguration(IHelperService helperService) : BaseEntityConfiguration<Favourite>(helperService)
+    public class FavouriteConfiguration(string providerName) : BaseEntityConfiguration<Favourite>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<Favourite> builder)
+        public override void Configure(EntityTypeBuilder<Favourite> builder)
         {
-            
-            builder.ToTable("Favourites");
-             
-            builder.HasKey(f => f.Id);
+            base.Configure(builder);
 
-            builder.HasOne(f => f.User)
-                   .WithMany()
-                   .HasForeignKey(f => f.UserId);
+            builder.ToTable("Favourites");
+
+            builder.Property(f => f.UserId).IsRequired();
 
             builder.Property(f => f.Title)
-            .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-            .HasMaxLength(255);
+                   .IsRequired()
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(f => f.IsActive)
                    .IsRequired();

@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace OpenRealtor.Domain.Entities.Definitions;
+﻿namespace OpenRealtor.Domain.Entities.Definitions;
 
 public class Definition
 {

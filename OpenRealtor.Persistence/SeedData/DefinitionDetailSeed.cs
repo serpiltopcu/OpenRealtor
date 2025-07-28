@@ -1,6 +1,7 @@
-﻿using System.Globalization;
-using OpenRealtor.Domain.Entities.Definitions;
+﻿using OpenRealtor.Domain.Entities.Definitions;
 using Shared.Dto;
+using System.Collections.Generic;
+using System.Globalization;
 
 namespace OpenRealtor.Persistence.SeedData;
 public static class DefinitionDetailSeed
@@ -409,8 +410,8 @@ public static class DefinitionDetailSeed
                 DmlType = "I",
             },
             #endregion
-              #region OfferStatusKey
-              new DefinitionDetail()
+            #region OfferStatusKey
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("0fb6b4cb-6608-4f56-a6e4-bb3204c6930d"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
@@ -426,7 +427,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-               new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("669d5182-3a9a-45e4-8f1b-b1214e4fb0ec"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
@@ -442,7 +443,6 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-
                 new DefinitionDetail()
             {
                 Id = Guid.Parse("9003d91b-3d82-48a9-a8e8-60502a766e3d"),
@@ -459,7 +459,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-            new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("b818f3da-338f-4e1e-b651-d44b13d8c699"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
@@ -477,7 +477,7 @@ public static class DefinitionDetailSeed
             },
             #endregion  
             #region DownPaymentTypeKey
-              new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("4bda18f9-bcd4-48b8-a77b-2e4fb01bc81a"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
@@ -493,7 +493,7 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-               new DefinitionDetail()
+                new DefinitionDetail()
             {
                 Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
@@ -509,9 +509,9 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
-              new DefinitionDetail()
+                new DefinitionDetail()
             {
-                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                Id = Guid.Parse("1d95bb0a-012c-4495-86be-cbc6d400cf2b"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
                 Key = "PI",
                 Value = "Pest Inspection",
@@ -524,9 +524,10 @@ public static class DefinitionDetailSeed
                     DateTimeStyles.None
                     ),
                 DmlType = "I",
-            },  new DefinitionDetail()
+            },
+                new DefinitionDetail()
             {
-                Id = Guid.Parse("3a689d1d-71ad-4b17-b865-ccc19e9024aa"),
+                Id = Guid.Parse("687d537f-5f84-421e-bec8-cd1877483c06"),
                 DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
                 Key = "R",
                 Value = "Radon",
@@ -541,6 +542,437 @@ public static class DefinitionDetailSeed
                 DmlType = "I",
             },
             #endregion
+            #region MessageStatusKey
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("4060629c-8e71-4222-b693-19f5af5f67e7"),
+                DefinitionId = DefinitionKeyModel.MessageStatusKey,
+                Key = "S",
+                Value = "Send",
+                Description = "Send",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("6ab186f2-421e-4ddc-992a-ba6ebb020571"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "D",
+                Value = "Delivered",
+                Description = "Delivered",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                new DefinitionDetail()
+            {
+                Id = Guid.Parse("8e4ac985-659b-42d4-8cc3-474fe9ca3441"),
+                DefinitionId = DefinitionKeyModel.ContingencyTypeKey,
+                Key = "R",
+                Value = "Read",
+                Description = "Read",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                #endregion
+#region HomePreferenceOptionKey
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("b50c98c4-b00c-4bc8-8d3b-736c4982d72a"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "01",
+        Value = "Garage",
+        Description = "Garage",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("1ac3b572-5d4a-4f83-8b9a-c1c8dc4ae295"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "02",
+        Value = "Pool",
+        Description = "Pool",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("b3a7af3a-74f0-4b3d-a7e7-8856805dff66"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "03",
+        Value = "Outdoor Space",
+        Description = "Outdoor Space",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("d48c35a2-3f0b-4b86-b6b7-5d52e6ad653d"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "04",
+        Value = "View",
+        Description = "View",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("92a63c12-882b-4dd4-9ae2-02a582b04865"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "05",
+        Value = "Central Air",
+        Description = "Central Air",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("4ab03f8c-f391-4e5b-9ff9-264cca3f6b8e"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "06",
+        Value = "Finished Basement",
+        Description = "Finished Basement",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("c92dd29e-0d8a-4a5f-a31e-72b7a9c1dd1b"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "07",
+        Value = "Open Floor Plan",
+        Description = "Open Floor Plan",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("abef4391-0e90-4d91-95c2-46db8da0a115"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "08",
+        Value = "Patio/Porch",
+        Description = "Patio/Porch",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("7ebcfd83-3b2d-42c3-9205-30cf64637ce5"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "09",
+        Value = "Large Kitchen",
+        Description = "Large Kitchen",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("c6486e69-75c7-4034-bfe0-7d89ef1fbb2f"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "010",
+        Value = "Hardwood Floor",
+        Description = "Hardwood Floor",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("b74b230d-1b50-4a3b-b69e-ff3fb7ea2c6c"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "011",
+        Value = "Good School District",
+        Description = "Good School District",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("2e3828e0-c173-4c42-808b-4894f7be6d90"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "012",
+        Value = "Home Office",
+        Description = "Home Office",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("8e00d44a-00f8-445a-8bdf-73b0a82f2d10"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "013",
+        Value = "Fenced Backyard",
+        Description = "Fenced Backyard",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("f2a5ad52-6387-44d4-8e14-c6595ab4fdf4"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "014",
+        Value = "Fireplace",
+        Description = "Fireplace",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("e83ac68c-798a-4a3f-9314-8bb7bb4ee97f"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "015",
+        Value = "Recently Built",
+        Description = "Recently Built",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("cb310ca1-df0b-4ef5-833d-96a95cb9c9d8"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceOptionKey,
+        Key = "016",
+        Value = "No HOA",
+        Description = "No HOA",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+
+        #endregion
+        #region HomePreferenceBuyingTimeFrameKey
+        new DefinitionDetail()
+            {
+                Id = Guid.Parse("8bf4c793-e9f9-41a4-b0fb-4b645d92a1ad"),
+                DefinitionId = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Key = "0",
+                Value = "I'm just exploring",
+                Description = "I'm just exploring",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+              new DefinitionDetail()
+            {
+                Id = Guid.Parse("9392a3ce-781a-43f0-ad0b-3fb8a194cfce"),
+                DefinitionId = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Key = "01",
+                Value = "Within a month",
+                Description = "Within a month",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                       new DefinitionDetail()
+            {
+                Id = Guid.Parse("71d06b9a-638c-45e2-b5d4-3910c78a9dcb"),
+                DefinitionId = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Key = "02",
+                Value = "1-3 months",
+                Description = "1-3 months",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                           new DefinitionDetail()
+            {
+                Id = Guid.Parse("6723f442-1d8b-48e6-b7c3-e42a6355cea1"),
+                DefinitionId = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Key = "03",
+                Value = "3-6 months",
+                Description = "3-6 months",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                           new DefinitionDetail()
+            {
+                Id = Guid.Parse("22281c70-0b17-4b4c-88b9-335a46291865"),
+                DefinitionId = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Key = "04",
+                Value = "6-12 months",
+                Description = "6-12 months",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+                           new DefinitionDetail()
+            {
+                Id = Guid.Parse("67117171-06ca-416b-a48d-e472b41ccb8b"),
+                DefinitionId = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Key = "05",
+                Value = "12+ months",
+                Description = "12+ months",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+            #endregion
+            #region HomePreferenceHomeTypeKey
+             new DefinitionDetail
+    {
+        Id = Guid.Parse("a6b7ec5f-1329-4a6e-b54a-d56e44799d36"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+        Key = "1",
+        Value = "House",
+        Description = "House",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("21b50357-11d0-4422-90bc-5a2f72809e61"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+        Key = "2",
+        Value = "Condo/Co-op",
+        Description = "Condo/Co-op",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("0a13956b-51c6-4a3f-b41a-948b4e99ad7e"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+        Key = "3",
+        Value = "Townhome",
+        Description = "Townhome",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("7f36c49a-beb3-4cd8-bc72-b2df92ab2df2"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+        Key = "4",
+        Value = "Lot/Land",
+        Description = "Lot/Land",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("0a177a64-c329-4df4-9352-f18b8a5eab52"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+        Key = "5",
+        Value = "Multi-family",
+        Description = "Multi-family",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+    new DefinitionDetail
+    {
+        Id = Guid.Parse("334b03dc-623e-4058-85fd-f61ae85d5cba"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+        Key = "5",
+        Value = "Manufactured",
+        Description = "Manufactured",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+            #endregion
+    #region HomePreferenceStatusKey
+      new DefinitionDetail
+    {
+        Id = Guid.Parse("1b683c10-907c-4fc0-9997-a8445df1ff33"),
+        DefinitionId = DefinitionKeyModel.HomePreferenceStatusKey,
+        Key = "1",
+        Value = "New",
+        Description = "New",
+        IsActive = true,
+        DmlUserId = 1,
+        DmlDate = DateTime.Parse("01.02.2025 09:00:00", new CultureInfo("tr-TR"), DateTimeStyles.None),
+        DmlType = "I",
+    },
+#endregion
         ];
     }
 }

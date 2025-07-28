@@ -1,13 +1,6 @@
-﻿using Microsoft.VisualBasic;
+﻿using System.Globalization;
 using OpenRealtor.Domain.Entities.Definitions;
 using Shared.Dto;
-using Shared.Helper;
-using System;
-using System.Collections.Generic;
-using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Persistence.SeedData;
 public static class DefinitionSeed
@@ -74,7 +67,7 @@ public static class DefinitionSeed
             },
             new Definition()
             {
-                Id = DefinitionKeyModel.PropertyListingStatusKey,
+                Id = DefinitionKeyModel.PropertyListingTypeKey,
                 Value = "Property_Listening_Type_Key",
                 Description = "Property listening type",
                 DmlUserId = 1,
@@ -127,7 +120,7 @@ public static class DefinitionSeed
                     new CultureInfo("tr-TR"),
                     DateTimeStyles.None
                     )
-            }, 
+            },
             new Definition()
             {
                 Id = DefinitionKeyModel.DownPaymentTypeKey,
@@ -147,6 +140,76 @@ public static class DefinitionSeed
                 Id = DefinitionKeyModel.ContingencyTypeKey,
                 Value = "ContingencyTypeKey",
                 Description = "ContingencyTypeKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.MessageStatusKey,
+                Value = "MessageStatusKey",
+                Description = "MessageStatusKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceHomeTypeKey,
+                Value = "HomePreferenceHomeTypeKey",
+                Description = "HomePreferenceHomeTypeKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceOptionKey,
+                Value = "HomePreferenceOptionKey",
+                Description = "HomePreferenceOptionKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceStatusKey,
+                Value = "HomePreferenceStatusKey",
+                Description = "HomePreferenceStatusKey",
+                DmlUserId = 1,
+                DmlType = "I",
+                IsActive = true,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    )
+            },
+            new Definition()
+            {
+                Id = DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey,
+                Value = "HomePreferenceBuyingTimeFrameKey",
+                Description = "HomePreferenceBuyingTimeFrameKey",
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,

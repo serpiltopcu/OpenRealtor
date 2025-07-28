@@ -1,5 +1,8 @@
 using System.Reflection;
+using System.Text;
+using FirebaseAdmin;
 using FluentValidation.AspNetCore;
+using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
@@ -13,9 +16,9 @@ using Shared.Dto;
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
 IConfiguration configuration = new ConfigurationBuilder()
-                           // .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}.json", true, true)
-                            .AddJsonFile($"appsettings.dev.json", true, true)
-                            .AddJsonFile($"appsettings.json", true, true)
+                            // .AddJsonFile($"appsettings.{Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}.json", true, true)
+                            .AddJsonFile($"appsettings.dev.json", false, true)
+                            .AddJsonFile($"appsettings.json", false, true)
                             .Build();
 
 Console.WriteLine($"ASPNETCORE_ENVIRONMENT:${Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}");
@@ -23,15 +26,23 @@ Console.WriteLine($"ASPNETCORE_ENVIRONMENT:${Environment.GetEnvironmentVariable(
 builder.Configuration.AddConfiguration(configuration);
 builder.WebHost.ConfigureKestrel(serverOptions => { serverOptions.Limits.MaxRequestBodySize = 10 * 1024 * 1024; });
 
+//FirebaseApp.Create(new AppOptions()
+//{
+//    Credential = GoogleCredential.FromFile("../common/App_Data/firebase-adminsdk.json"),
+//});
+
 services.AddControllers().AddJsonOptions(options =>
 {
     options.JsonSerializerOptions.PropertyNamingPolicy = null;
 });
+
+services.AddOpenRealtorApplication(builder.Configuration);
 services.AddFluentValidationAutoValidation();
 services.AddHttpContextAccessor();
 
-services.Configure<CustomTokenOption>(builder.Configuration.GetSection("TokenOption"));
-var tokenOptions = builder.Configuration.GetSection("TokenOption").Get<CustomTokenOption>();
+
+services.Configure<CustomTokenOption>(configuration.GetSection("TokenOption"));
+var tokenOptions = configuration.GetSection("TokenOption").Get<CustomTokenOption>();
 
 services.AddAuthentication(options =>
 {
@@ -46,7 +57,7 @@ services.AddAuthentication(options =>
         ValidateIssuerSigningKey = false,
         SignatureValidator = delegate (string token, TokenValidationParameters parameters)
         {
-            var jwt = new JsonWebToken(token); 
+            var jwt = new JsonWebToken(token);
             if (parameters.ValidateIssuer && parameters.ValidIssuer != jwt.Issuer)
                 return null;
             return jwt;
@@ -54,6 +65,7 @@ services.AddAuthentication(options =>
         ValidIssuer = tokenOptions.Issuer,
         ValidAudience = tokenOptions.Audience[0],
         RequireSignedTokens = false,
+        IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(tokenOptions.Issuer)),
         ClockSkew = TimeSpan.Zero
     };
 #if DEBUG
@@ -64,7 +76,7 @@ services.AddAuthentication(options =>
 builder.Services.Configure<RequestLocalizationOptions>(
     options =>
     {
-        options.DefaultRequestCulture = new RequestCulture(culture:  "en");
+        options.DefaultRequestCulture = new RequestCulture(culture: "en");
         options.AddInitialRequestCultureProvider(new CustomRequestCultureProvider(async context =>
         {
             var cookieValueFromContext = context.Request.Cookies["langCp"];
@@ -81,6 +93,7 @@ if ((bool)builder.Configuration.GetSection("Swagger").GetValue(typeof(bool), "Us
 {
     services.AddSwaggerGen(c =>
     {
+        c.CustomSchemaIds(type => type.FullName);
         c.SwaggerDoc("general", new OpenApiInfo { Title = "General API", Version = "module 1" });
 
         c.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
@@ -125,10 +138,6 @@ services.Configure<ApiBehaviorOptions>(apiBehavourOptions => apiBehavourOptions.
         ResultText = string.Join(",", actionContext.ModelState.Values.SelectMany(a => a.Errors).Select(x => x.ErrorMessage).ToList())
     });
 });
-
-services.AddOpenRealtorApplication(builder.Configuration);
-
-services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(Assembly.GetExecutingAssembly()));
 
 services.AddMvc().AddMvcOptions(options =>
 {

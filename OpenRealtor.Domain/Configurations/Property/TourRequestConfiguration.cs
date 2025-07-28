@@ -1,46 +1,34 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
-public class TourRequestConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<TourRequest>(helperService)
+public class TourRequestConfiguration(string providerName) : BaseDmlEntityConfiguration<TourRequest>(providerName)
 {
-    public void Configure(EntityTypeBuilder<TourRequest> builder)
+    public override void Configure(EntityTypeBuilder<TourRequest> builder)
     {
+        base.Configure(builder);
         builder.ToTable("TourRequests");
 
-        builder.HasKey(tr => tr.Id);
 
-        builder.HasOne(bg => bg.Property)
-              .WithMany()
-              .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
               .IsRequired();
 
-        builder.HasOne(bg => bg.User)
-               .WithMany()
-               .HasForeignKey(bg => bg.UserId)
+        builder.Property(bg => bg.UserId)
                .IsRequired();
 
         builder.Property(tr => tr.RequestDate)
               .IsRequired()
-                  .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType())); ;
+                  .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName)); ;
 
         builder.Property(tr => tr.StatusKey)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-               .HasMaxLength(50);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(tr => tr.Note)
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-               .HasMaxLength(2000);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
     }
 }

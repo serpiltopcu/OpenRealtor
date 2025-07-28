@@ -4,7 +4,6 @@ using Microsoft.AspNetCore.Mvc;
 
 namespace OpenRealtor.API.Controllers
 {
-    [Authorize]
     [Route("api/[controller]/[action]")]
     [ApiController]
     public abstract class BaseController : ControllerBase

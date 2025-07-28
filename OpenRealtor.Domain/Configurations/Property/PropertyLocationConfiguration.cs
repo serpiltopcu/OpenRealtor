@@ -1,48 +1,38 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Property;
-using OpenRealtor.Domain.Interfaces;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Property;
 
-public class PropertyLocationConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<PropertyLocation>(helperService)
+public class PropertyLocationConfiguration(string providerName) : BaseDmlEntityConfiguration<PropertyLocation>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<PropertyLocation> builder)
+    public override void Configure(EntityTypeBuilder<PropertyLocation> builder)
     {
-        
+        base.Configure(builder);
+
         builder.ToTable("PropertyLocations");
 
-         
-        builder.HasKey(pl => pl.Id);
 
-        builder.HasOne(bg => bg.Property)
-              .WithMany()
-              .HasForeignKey(bg => bg.PropertyId)
+        builder.Property(bg => bg.PropertyId)
               .IsRequired();
 
         builder.Property(pl => pl.Lat)
                .IsRequired()
-                   .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(10, 7)));
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(10, 7), providerName));
 
         builder.Property(pl => pl.Lng)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(10, 7)));
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(10, 7), providerName));
 
         builder.Property(pl => pl.Country)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-               .HasMaxLength(100);
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
         builder.Property(pl => pl.City)
                .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-               .HasMaxLength(100);
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
     }
 }
 

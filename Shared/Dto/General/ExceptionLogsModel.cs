@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Shared.Dto.General
+﻿namespace Shared.Dto.General
 {
     public class ExceptionLogsModel
     {
@@ -15,7 +9,6 @@ namespace Shared.Dto.General
         public DateTime CreateDate { get; set; }
         public string Headers { get; set; }
         public string UserId { get; set; }
-        public string FacilityId { get; set; }
         public string ExceptionMessage { get; set; }
         public string StackTrace { get; set; }
         public string ExceptionObject { get; set; }

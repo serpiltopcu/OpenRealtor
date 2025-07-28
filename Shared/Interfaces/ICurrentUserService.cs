@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Shared.Interfaces
+﻿namespace Shared.Interfaces
 {
     public interface ICurrentUserService
     {
@@ -12,9 +6,11 @@ namespace Shared.Interfaces
         string GetJwtClaimItem(string claimKey);
         string GetIpAddress();
         long GetUserId();
-        int GetFacilityId();
-        int? GetLangId();
+        string GetLanguage();
         string GetFullName();
         string GetNameOrder();
+        string GetClientCode();
+        string GetToken();
+        bool IsAuthentication();
     }
 }

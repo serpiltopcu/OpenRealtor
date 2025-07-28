@@ -1,34 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Entities.Base;
-using OpenRealtor.Domain.Interfaces;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Base
 {
-    public class BaseDmlEntityConfiguration<T>(IHelperService helperService) : IEntityTypeConfiguration<T> where T : BaseEntityOnlyDml
+    public class BaseDmlEntityConfiguration<T>(string providerName) : IEntityTypeConfiguration<T> where T : BaseEntityOnlyDml
     {
-        
-
-        public void Configure(EntityTypeBuilder<T> builder)
+        public virtual void Configure(EntityTypeBuilder<T> builder)
         {
             builder.HasKey(e => e.Id);
 
+            builder.Property(bg => bg.DmlUserId).IsRequired();
+
+            builder.Property(a => a.IsActive);
             builder.Property(e => e.DmlDate)
                     .IsRequired()
-                    .HasDefaultValueSql(helperService.GetCurrentTimestampFunction());
-
-            builder.Property(e => e.DmlUserId)
-                    .IsRequired();
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+                    .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlType)
                     .IsRequired()
-                    .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-                    .HasMaxLength(10)
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName))
                     .HasDefaultValue("I");
         }
 

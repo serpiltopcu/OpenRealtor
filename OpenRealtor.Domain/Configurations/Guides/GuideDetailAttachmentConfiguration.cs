@@ -1,45 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Guides;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Guides
 {
-    public class GuideDetailAttachmentConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<GuideDetailAttachment>(helperService)
+    public class GuideDetailAttachmentConfiguration(string providerName) : BaseDmlEntityConfiguration<GuideDetailAttachment>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<GuideDetailAttachment> builder)
+        public override void Configure(EntityTypeBuilder<GuideDetailAttachment> builder)
         {
-            
+            base.Configure(builder);
             builder.ToTable("GuideDetailAttachments");
 
-            builder.HasKey(gda => gda.Id);
-
-            builder.HasOne(gda => gda.GuideDetail)
-                   .WithMany()
-                   .HasForeignKey(gda => gda.GuideDetailId);
+            builder.Property(gda => gda.GuideDetailId).IsRequired();
 
             builder.Property(gda => gda.FileName)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-                   .HasMaxLength(255);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(gda => gda.FileUrl)
-                   .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-                   .HasMaxLength(500);
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(500), providerName));
 
             builder.Property(gda => gda.FileType)
-                   .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-                   .HasMaxLength(50);
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
             builder.Property(gda => gda.FileSize)
-                   .IsRequired().HasColumnType(helperService.GetColumnType(helperService.GetVarBinaryType()));
+                   .IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetVarBinaryType(), providerName));
 
             builder.Property(gda => gda.Order)
                    .IsRequired();

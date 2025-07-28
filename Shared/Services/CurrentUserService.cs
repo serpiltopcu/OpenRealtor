@@ -42,56 +42,55 @@ public class CurrentUserService : ICurrentUserService
         }
         return ip;
     }
+
+    public bool IsAuthentication()
+    {
+
+        return _httpContextAccessor.HttpContext?.User?.FindFirst("UserId") != null;
+    }
+
+
     public long GetUserId()
     {
         long id;
-        try
-        {
-            id = Convert.ToInt64(_httpContextAccessor.HttpContext?.User?.FindFirst("UserId")) == 0 ? 1 : Convert.ToInt64(_httpContextAccessor.HttpContext?.User?.FindFirst("UserId"));
-        }
-        catch
-        {
-            id = 1;
-        }
+      
+            id = _httpContextAccessor.HttpContext?.User?.FindFirst("UserId") != null ? Convert.ToInt64(_httpContextAccessor.HttpContext?.User?.FindFirst("UserId").Value) : 0;
+        
         return id;
     }
-    public int GetFacilityId()
+
+    public string GetLanguage()
     {
-        int id;
+        string id;
         try
         {
-            id = Convert.ToInt32(_httpContextAccessor.HttpContext?.User?.FindFirst("FacilityId"));
+            id = _httpContextAccessor.HttpContext.Request.Headers["Accept-Language"].ToString();
         }
         catch
         {
-            id = 1;
+            id = string.Empty;
         }
-
         return id;
     }
 
-    public int? GetLangId()
+    public string GetClientCode()
     {
-        int? id;
+        string clientId;
         try
         {
-            id = Convert.ToInt32(_httpContextAccessor.HttpContext?.Request.Cookies["langIdCp"]);
-            if (id == 0)
-                id = 1;
+            clientId = _httpContextAccessor.HttpContext.Request.Cookies["client_code"];
         }
         catch
         {
-            id = 1;
+            clientId = string.Empty;
         }
-
-        return id;
+        return clientId;
     }
-
 
     public string GetFullName()
     {
         string fullName = _httpContextAccessor.HttpContext?.Request.Cookies["NameSurname"];
-      
+
         return fullName;
     }
 
@@ -102,7 +101,7 @@ public class CurrentUserService : ICurrentUserService
         return name_order;
     }
 
-    public string GetBearerToken()
+    public string GetToken()
     {
         string tokenFromHeader;
         try
@@ -110,7 +109,7 @@ public class CurrentUserService : ICurrentUserService
             var handler = new JwtSecurityTokenHandler();
             tokenFromHeader = _httpContextAccessor.HttpContext.Request.Headers["Authorization"].ToString().Replace("Bearer", "").Trim();
             var readToken = handler.ReadJwtToken(tokenFromHeader);
-            tokenFromHeader = "Bearer " + readToken.RawData;
+            tokenFromHeader = readToken.RawData;
         }
         catch
         {
@@ -118,6 +117,11 @@ public class CurrentUserService : ICurrentUserService
 
         }
         return tokenFromHeader;
+    }
+
+    public string GetBearerToken()
+    {
+        return $"Bearer {GetToken()}";
     }
 
 }

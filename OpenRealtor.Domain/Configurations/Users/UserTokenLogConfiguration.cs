@@ -1,0 +1,47 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using OpenRealtor.Domain.Configurations.Base;
+using OpenRealtor.Domain.Entities.Users;
+using OpenRealtor.Domain.Helpers;
+
+namespace OpenRealtor.Domain.Configurations.Users;
+
+public class UserTokenLogConfiguration(string providerName) : BaseEntityConfiguration<UserTokenLog>(providerName)
+{
+    public override void Configure(EntityTypeBuilder<UserTokenLog> builder)
+    {
+        base.Configure(builder);
+
+        builder.ToTable("UserTokenLogs");
+
+        builder.Property(fd => fd.UserId).IsRequired();
+
+        builder.Property(u => u.ClientIp)
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
+
+        builder.Property(u => u.DeviceId)
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(150), providerName));
+
+        builder.Property(u => u.Language)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
+
+        builder.Property(u => u.TokenCode)
+            .IsRequired()
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(150), providerName));
+
+        builder.Property(u => u.LoginDate)
+            .IsRequired()
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
+
+        builder.Property(u => u.ExpireDate)
+           .IsRequired()
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
+
+        builder.Property(u => u.LoginDate)
+           .IsRequired()
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
+
+        builder.Property(u => u.IsActive)
+           .IsRequired();
+    }
+}

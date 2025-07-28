@@ -1,53 +1,71 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Offers;
-using OpenRealtor.Domain.Interfaces;
+using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.Offers;
 
-public class OfferConfiguration(IHelperService helperService) : BaseEntityConfiguration<Offer>(helperService)
+public class OfferConfiguration(string providerName) : BaseEntityConfiguration<Offer>(providerName)
 {
-    public new void Configure(EntityTypeBuilder<Offer> builder)
+    public override void Configure(EntityTypeBuilder<Offer> builder)
     {
+        base.Configure(builder);
 
         builder.ToTable("Offers");
 
-        builder.HasKey(o => o.Id);
+        builder.Property(bg => bg.PropertyId);
 
-        builder.Property(o => o.OfferAmount)
-            .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(18, 2)));
+        builder.Property(o => o.PropertyAddress)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
+
+        builder.Property(o => o.PropertyUsingTypeKey)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
+
+        builder.Property(o => o.PurchasePrice)
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
+
+        builder.Property(o => o.OfferValidityDate)
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+
+        builder.Property(o => o.OfferValidityTime)
+         .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
+
+        builder.Property(o => o.PayOptionTypeKey)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
+
+        builder.Property(o => o.DownPaymentTypeKey)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
+
+        builder.Property(o => o.DownPayment)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
 
         builder.Property(o => o.InitialDeposit)
-            .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetDecimalType(18, 2)));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
+
+        builder.Property(o => o.AdditionalDeposit)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
+
+        builder.Property(o => o.PSSignDate)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+
+        builder.Property(o => o.ClosingDate)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+
+        builder.Property(o => o.ClosingTime)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
         builder.Property(o => o.StatusKey)
             .IsRequired()
-             .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-            .HasMaxLength(50);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));
 
-        builder.Property(o => o.ClosingDate)
-             .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+        builder.Property(o => o.StatusReason)
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(2000), providerName));
 
-        builder.Property(o => o.ExpirationDate)
-             .HasColumnType(helperService.GetColumnType(helperService.GetDatetimeType()));
+        builder.Property(o => o.IsDraft)
+           .IsRequired();
 
-        builder.Property(o => o.DownPaymentTypeKey)
-            .IsRequired()
-              .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-            .HasMaxLength(50);
-
-        builder.Property(o => o.DownPayment)
-            .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-            .HasMaxLength(100);
+        builder.Property(o => o.CurrentStep);
     }
 }
 

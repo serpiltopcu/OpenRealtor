@@ -1,36 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Domain.Configurations.Base;
 using OpenRealtor.Domain.Entities.Guides;
 using OpenRealtor.Domain.Helpers;
-using OpenRealtor.Domain.Interfaces;
-using OpenRealtor.Domain.Configurations.Base;
 
 namespace OpenRealtor.Domain.Configurations.Guides
 {
 
-    public class GuideConfiguration(IHelperService helperService) : BaseDmlEntityConfiguration<Guide>(helperService)
+    public class GuideConfiguration(string providerName) : BaseDmlEntityConfiguration<Guide>(providerName)
     {
-        public new void Configure(EntityTypeBuilder<Guide> builder)
+        public override void Configure(EntityTypeBuilder<Guide> builder)
         {
-            
-            builder.ToTable("Guides");
+            base.Configure(builder);
 
-            builder.HasKey(g => g.Id);
+            builder.ToTable("Guides");
 
             builder.Property(g => g.Title)
             .IsRequired()
-            .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-            .HasMaxLength(100);
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(100), providerName));
 
             builder.Property(g => g.Description)
                 .IsRequired()
-                .HasColumnType(helperService.GetColumnType(helperService.GetStringType()))
-                   .HasMaxLength(500);
+                .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(500), providerName));
 
             builder.Property(g => g.Order)
                    .IsRequired();
