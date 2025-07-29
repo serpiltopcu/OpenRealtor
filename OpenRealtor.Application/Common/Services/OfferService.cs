@@ -331,7 +331,6 @@ namespace OpenRealtor.Application.Common.Services
         {
             string template = null;
             string subject = null;
-            string detailLinkForSign = "";
 
             switch (emailType)
             {
@@ -349,7 +348,7 @@ namespace OpenRealtor.Application.Common.Services
                     break;
 
                 case EmailTypeModel.PdfCoBuyerNeedSign:
-                    template = await mailService.GetPdfCoBuyerNeedSignEmailBody($"{firstName} {lastName}", detailLinkForSign, cancellationToken);
+                    template = await mailService.GetPdfCoBuyerNeedSignEmailBody($"{firstName} {lastName}", offerId, cancellationToken);
 
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, DateTime.Now);
                     await mailService.SendMail(null, subject, template, pdf);
