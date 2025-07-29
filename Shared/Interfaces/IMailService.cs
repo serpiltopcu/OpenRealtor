@@ -16,5 +16,8 @@ namespace Shared.Interfaces
         Task<string> GetPdfSenderEmailBody(string fullName, CancellationToken cancellationToken);
         Task<string> GetPdfReceiveEmailBody(string fullName, CancellationToken cancellationToken);
         Task<string> GetForgotPasswordEmailBody(string fullName, string code, CancellationToken cancellationToken);
+        Task<string> GetPdfCoBuyerNeedSignEmailBody(string fullName, string link, CancellationToken cancellationToken);
+        Task<string> GetPdfCoBuyerEmailBody(string fullName, CancellationToken cancellationToken);
+        Task<string> GetCompletedPdfSenderEmailBody(string fullName, CancellationToken cancellationToken);
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Azure.Core;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Users;
@@ -22,12 +23,30 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument
 
         private async Task<DefaultResponse> AddPdfDocumentHandle(AddPdfDocumentCommand request, CancellationToken cancellationToken)
         {
+            using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
+
+            var offer = await context.Offers
+                      .Include(a => a.Buyer)
+                .Include(a => a.CoBuyer)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(a => a.Id == EncryptDecryptHelper.Decrypt(request.OfferId).Value, cancellationToken);
+
+            if (offer == null)
+            {
+                return DefaultResponse.Failure("Offer not found");
+            }
+
             var data = await offerService.AddPdfDocument(request.File, request.OfferId, DocumentTypeKeyModel.CoBuyerPdfDocument, cancellationToken);
 
             await AddOfferDocument(data.Result, request.OfferId, request.TypeKey, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
 
+            await offerService.AddPdfMail(offer.Buyer.FirstName, offer.Buyer.LastName, offer.Buyer.Email, request.File, EmailTypeModel.PdfSender, cancellationToken);
+            await offerService.AddPdfMail(offer.CoBuyer.FirstName, offer.CoBuyer.LastName, offer.CoBuyer.Email, request.File, EmailTypeModel.PdfCoBuyerSender, cancellationToken);
+            await offerService.AddPdfMail(offer.Buyer.FirstName, offer.Buyer.LastName, null, request.File, EmailTypeModel.PdfReceive, cancellationToken);
+
+            await transaction.CommitAsync(cancellationToken);
             return DefaultResponse.Successful();
         }
 

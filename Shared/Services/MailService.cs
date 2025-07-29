@@ -1,16 +1,9 @@
-﻿using OpenRealtor.Domain.Entities.Users;
-using OpenRealtor.Domain.Interfaces;
+﻿using OpenRealtor.Domain.Interfaces;
 using Shared.Dto.General;
 using Shared.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
 using System.Net.Mail;
 using System.Net.Mime;
-using System.Text;
-using System.Threading.Tasks;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Shared.Services
 {
@@ -33,7 +26,7 @@ namespace Shared.Services
 
                 message = new MailMessage
                 {
-                    From = new MailAddress("no-reply@opentwrue.com", "Opentrue"),
+                    From = new MailAddress("no-reply@opentrue.com", "Opentrue"),
                     Subject = subject,
                     Body = body,
                     IsBodyHtml = true
@@ -104,6 +97,12 @@ namespace Shared.Services
                 case "PdfSender":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfSender.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
+                case "PdfCoBuyerNeedSign":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfCoBuyerNeedSign.html");
+                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
+                case "PdfCoBuyerSender":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfCoBuyerSender.html");
+                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 case "PdfReceive":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfReceive.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
@@ -127,23 +126,44 @@ namespace Shared.Services
 
         public async Task<string> GetPdfSenderEmailBody(string fullName, CancellationToken cancellationToken)
         {
-            string template = await GetTemplate(EmailTypeModel.PdfSender, cancellationToken);
+            return await GetBasicEmailBody(fullName, EmailTypeModel.PdfSender, cancellationToken);
+        }
+
+        public async Task<string> GetPdfCoBuyerNeedSignEmailBody(string fullName, string link, CancellationToken cancellationToken)
+        {
+            string template=  await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken);
+            template = template.Replace("{{Link}}", link);
+            return template;
+        }
+
+        public async Task<string> GetCompletedPdfSenderEmailBody(string fullName, CancellationToken cancellationToken)
+        {
+            return await GetBasicEmailBody(fullName, EmailTypeModel.CompletedPdfSender, cancellationToken);
+           
+        }
+
+        private async Task<string> GetBasicEmailBody(string fullName, string type, CancellationToken cancellationToken)
+        {
+            string template = await GetTemplate(type, cancellationToken);
             template = template.Replace("{{FullName}}", fullName);
             return template;
         }
 
+        public async Task<string> GetPdfCoBuyerEmailBody(string fullName, CancellationToken cancellationToken)
+        {
+            return await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerSender, cancellationToken);
+        }
+
         public async Task<string> GetPdfReceiveEmailBody(string fullName, CancellationToken cancellationToken)
         {
-            string template = await GetTemplate(EmailTypeModel.PdfReceive, cancellationToken);
-            template = template.Replace("{{FullName}}", fullName);
+            var template = await GetBasicEmailBody(fullName, EmailTypeModel.PdfReceive, cancellationToken);
             template = template.Replace("{{Date}}", DateTime.Now.ToLongDateString());
             return template;
         }
 
         public async Task<string> GetForgotPasswordEmailBody(string fullName, string code, CancellationToken cancellationToken)
         {
-            string template = await GetTemplate(EmailTypeModel.ForgotPassword, cancellationToken);
-            template = template.Replace("{{FullName}}", fullName);
+            var template = await GetBasicEmailBody(fullName, EmailTypeModel.ForgotPassword, cancellationToken);
             template = template.Replace("{{ResetLink}}", GetResetLink(code));
             return template;
         }
@@ -162,8 +182,11 @@ namespace Shared.Services
                 "Otp" => "Your One-Time Verification Code",
                 "ForgotPassword" => "Forgot your password? Here’s the reset link",
                 "ConfirmEmail" => "Please confirm your email",
+                "PdfCoBuyerNeedSign" => "Please sign your offer document",
                 "PdfSender" => "📤 A New Offer Has Been Created – PDF Attached",
-                "PdfReceive" => $"Your Offer PDF Document is Ready  on {date.Value.ToLongDateString()}",
+                "CompletedPdfSender" => "📤 Cobuyer has signed your PDF – PDF Attached",
+                "PdfCoBuyerSender" => "Your Offer PDF Document is Ready – PDF Attached",
+                "PdfReceive" => $"A new Offer created  on {date.Value.ToLongDateString()}",
                 _ => "📧 Notification from Our System"
             };
         }

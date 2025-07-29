@@ -327,10 +327,11 @@ namespace OpenRealtor.Application.Common.Services
         }
 
 
-        public async Task AddPdfMail(string firstName, string lastName, string toEmail, byte[] pdf, string emailType, CancellationToken cancellationToken)
+        public async Task AddPdfMail(string firstName, string lastName, string toEmail, byte[] pdf, string emailType,  CancellationToken cancellationToken, string offerId = null)
         {
             string template = null;
             string subject = null;
+            string detailLinkForSign = "";
 
             switch (emailType)
             {
@@ -346,10 +347,30 @@ namespace OpenRealtor.Application.Common.Services
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, DateTime.Now);
                     await mailService.SendMail(null, subject, template, pdf);
                     break;
+
+                case EmailTypeModel.PdfCoBuyerNeedSign:
+                    template = await mailService.GetPdfCoBuyerNeedSignEmailBody($"{firstName} {lastName}", detailLinkForSign, cancellationToken);
+
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, DateTime.Now);
+                    await mailService.SendMail(null, subject, template, pdf);
+                    break;
+
+                case EmailTypeModel.CompletedPdfSender:
+                    template = await mailService.GetCompletedPdfSenderEmailBody($"{firstName} {lastName}", cancellationToken);
+
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender, DateTime.Now);
+                    await mailService.SendMail(null, subject, template, pdf);
+                    break;
+
+                case EmailTypeModel.PdfCoBuyerSender:
+                    template = await mailService.GetPdfCoBuyerEmailBody($"{firstName} {lastName}", cancellationToken);
+
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerSender, DateTime.Now);
+                    await mailService.SendMail(null, subject, template, pdf);
+                    break;
                 default:
                     break;
             }
-
    
         }
 

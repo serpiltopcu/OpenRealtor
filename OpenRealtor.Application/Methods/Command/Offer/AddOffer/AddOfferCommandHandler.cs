@@ -82,6 +82,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             if (!request.IsDraft)
             {
                 await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, request.Buyer.Email, request.PdfAttachment, EmailTypeModel.PdfSender, cancellationToken);
+                await offerService.AddPdfMail(request.CoBuyer.FirstName, request.CoBuyer.LastName, request.CoBuyer.Email, request.PdfAttachment, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken, EncryptDecryptHelper.Encrypt(draftId.Value));
                 await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, null, request.PdfAttachment, EmailTypeModel.PdfReceive, cancellationToken);
             }
 
