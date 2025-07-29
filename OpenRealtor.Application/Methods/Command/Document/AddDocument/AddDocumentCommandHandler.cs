@@ -40,5 +40,5 @@ namespace OpenRealtor.Application.Methods.Command.Document.AddDocument
 
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(newDoc.Id));
         }
-}
+    }
 }

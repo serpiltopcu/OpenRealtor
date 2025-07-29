@@ -45,6 +45,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             _ = await offerService.UpdateBuyer(offer, request, cancellationToken);
             _ = await offerService.UpdateCoBuyer(offer, request, cancellationToken);
             _ = await offerService.UpdateDocument(offer, request, cancellationToken);
+            await offerService.UpdatePdfAttachment(request.PdfAttachment, offerId.Value, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
@@ -55,7 +56,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             return DefaultResponse.Successful();
         }
 
-      
+
 
     }
 }

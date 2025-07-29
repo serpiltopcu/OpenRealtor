@@ -6,6 +6,7 @@ using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
+using OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Users;
@@ -187,6 +188,65 @@ namespace OpenRealtor.Application.Common.Services
             await AddDocuments(request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
 
             return DefaultResponse.Successful();
+        }
+
+        public async Task UpdatePdfAttachment(byte[] pdf, long offerId, CancellationToken cancellationToken)
+        {
+            var data = await context.OfferDocuments
+                .Include(a=>a.Document)
+                .FirstOrDefaultAsync(a=>a.OfferId == offerId && a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument, cancellationToken);
+            if (data == null)
+            {
+                var userDocument = await AddPdfDocument(pdf, EncryptDecryptHelper.Encrypt(offerId), DocumentTypeKeyModel.BuyerPdfDocument,  cancellationToken);
+
+                var doc = new Domain.Entities.Offers.OfferDocument()
+                {
+                    OfferId = offerId,
+                    UserDocumentId = userDocument.Result,
+                    CreatedByUserId = _userId,
+                    CreatedDate = DateTime.Now,
+                    DmlType = DmlTypeModel.Insert,
+                    TypeKey = DocumentTypeKeyModel.BuyerPdfDocument
+                };
+                await context.OfferDocuments.AddAsync(doc, cancellationToken);
+
+                await context.SaveChangesAsync(cancellationToken);
+
+                data = doc;
+               
+            }
+            else
+            {
+                data.Document.File = pdf;
+                data.Document.DmlDate = DateTime.UtcNow;
+                data.DmlDate = DateTime.UtcNow;
+            }
+
+            await context.OfferDocumentLogs.AddAsync(OfferDocument.AddLog(data), cancellationToken);
+        }
+
+        public async Task<DefaultResponse<long>> AddPdfDocument(byte[] file, string offerId, string typeKey, CancellationToken cancellationToken)
+        {
+            var newDoc = new UserDocument()
+            {
+                ContentType = "application/pdf",
+                CreatedByUserId = _userId,
+                File = file,
+                FileName = $"offer-{offerId}",
+                DocumentTypeKey = typeKey,
+                CreatedDate = DateTime.Now,
+                DmlType = DmlTypeModel.Insert,
+                IsActive = true,
+                UserId = _userId
+            };
+
+            await context.UserDocuments.AddAsync(newDoc, cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
+
+            await context.UserDocumentLogs.AddAsync(UserDocument.AddLog(newDoc), cancellationToken);
+
+
+            return DefaultResponse<long>.Successful(newDoc.Id);
         }
 
         public async Task<DefaultResponse> UpdateCoBuyer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)

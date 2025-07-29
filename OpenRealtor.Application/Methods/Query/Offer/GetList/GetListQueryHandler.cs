@@ -1,5 +1,6 @@
 ﻿using Azure;
 using MediatR;
+using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.OfferModel;
@@ -10,6 +11,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 {
     public class GetListQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<GetListQuery, DefaultResponse<List<GetListDto>>>
     {
+
         public async Task<DefaultResponse<List<GetListDto>>> Handle(GetListQuery request, CancellationToken cancellationToken)
         {
             return await GetList(request, cancellationToken);
@@ -17,7 +19,12 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-            var dto = context.Offers.Where(a => a.CreatedByUserId == currentUserService.GetUserId());
+            var userInfo = await context.Users.FirstAsync(a=>a.Id == currentUserService.GetUserId(), cancellationToken);
+
+            var dto = await context.Offers
+                .Include(a=>a.CoBuyer)
+                .AsNoTracking()
+                .Where(a => a.CreatedByUserId == currentUserService.GetUserId() || (a.CoBuyer != null && a.CoBuyer.Email == userInfo.Email)).ToListAsync(cancellationToken);
 
             var groupList = dto.GroupBy(
                    a => a.PropertyAddress,
@@ -40,7 +47,8 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                     Status = b.IsDraft ? GetStatus(OfferStatusKeyModel.Draft) : GetStatus(b.StatusKey),
                     StatusKey = b.IsDraft ? OfferStatusKeyModel.Draft : b.StatusKey,
                     IsDraft = b.IsDraft,
-                    StatusReason = b.StatusReason
+                    StatusReason = b.StatusReason,
+                    IsCoBuyer = b.CoBuyer!= null && b.CoBuyer.Email == userInfo.Email
                 }).ToList()
             }).ToList();
 

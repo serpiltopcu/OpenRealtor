@@ -1,15 +1,15 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
+using OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument;
 using OpenRealtor.Application.Methods.Command.Offer.AddPreparation;
 using OpenRealtor.Application.Methods.Command.Offer.DeleteOffer;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
 using OpenRealtor.Application.Methods.Command.Users.AddRating;
-using OpenRealtor.Application.Methods.Command.Users.UpdateProfile;
 using OpenRealtor.Application.Methods.Query.Offer.CheckHasOfferPreparation;
 using OpenRealtor.Application.Methods.Query.Offer.GetDetail;
 using OpenRealtor.Application.Methods.Query.Offer.GetList;
-using OpenRealtor.Application.Methods.Query.User.GetProfile;
+using OpenRealtor.Application.Methods.Query.Offer.GetPdfDocumentByOfferId;
 
 namespace OpenRealtor.API.Controllers
 {
@@ -86,5 +86,22 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> AddRating([FromBody] AddRatingCommand command) => Ok(await Mediator.Send(command));
+
+
+        /// <summary>
+        /// add pdf document
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<IActionResult> AddPdfDocument([FromBody] AddPdfDocumentCommand command) => Ok(await Mediator.Send(command));
+
+        /// <summary>
+        /// return pdf 
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetPdfDocumentByOfferId([FromQuery] GetPdfDocumentByOfferIdQuery query) => Ok(await Mediator.Send(query));
     }
 }

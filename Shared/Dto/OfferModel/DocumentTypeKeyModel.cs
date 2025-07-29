@@ -10,5 +10,7 @@ namespace Shared.Dto.OfferModel
     {
         public const string PreApproval = "PreApproval";
         public const string CheckDocument = "Check";
+        public const string CoBuyerPdfDocument = "CoPdf";
+        public const string BuyerPdfDocument = "BuPdf";
     }
 }

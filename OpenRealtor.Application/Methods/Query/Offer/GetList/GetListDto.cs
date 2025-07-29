@@ -9,7 +9,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
     public class GetListDto 
     {
         public string PropertyAddress { get; set; }
-     
+
         public List<GetListInfoDto> List { get; set; }
     }
 
@@ -24,6 +24,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
         public string Status { get; set; }
         public string StatusReason { get; set; }
         public bool IsDraft { get; set; }
+        public bool IsCoBuyer { get; set; }
 
     }
 }
