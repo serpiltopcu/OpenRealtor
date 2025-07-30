@@ -28,15 +28,7 @@ namespace Shared.Services
     Encoding.UTF8, "application/json"), cancellationToken);
                 logger.LogInformation("Response:{response}", response.StatusCode);
 
-                await AddLog(new AddLogInfoRequestModel()
-                {
-                    ErrorMessage = "Request Status:" + response.StatusCode + ", Message: " + response.Content.ReadAsStringAsync(cancellationToken).Result,
-                    RequestModel = JsonSerializer.Serialize(arg.Data),
-                    MethodName = requestUri,
-                    PatientId = arg.PatientId
-                }, cancellationToken);
-
-
+             
                 return new DefaultResponse()
                 {
                     Success = response.IsSuccessStatusCode,
@@ -51,7 +43,7 @@ namespace Shared.Services
                     ErrorMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message,
                     RequestModel = JsonSerializer.Serialize(arg.Data),
                     MethodName = requestUri,
-                    PatientId = arg.PatientId
+                    UserId = arg.UserId
                 }, cancellationToken);
 
                 return new DefaultResponse()
@@ -71,14 +63,7 @@ namespace Shared.Services
                 using var _httpClient = CreateHttpClient(header, arg.Url);
                 var response = await _httpClient.DeleteAsync(requestUri, cancellationToken);
 
-                await AddLog(new AddLogInfoRequestModel()
-                {
-                    ErrorMessage = "Request Status:" + response.StatusCode + ", Message: " + response.Content.ReadAsStringAsync(cancellationToken).Result,
-                    RequestModel = JsonSerializer.Serialize(arg.Data),
-                    MethodName = requestUri,
-                    PatientId = arg.PatientId
-                }, cancellationToken);
-
+             
                 return new DefaultResponse()
                 {
                     Success = response.IsSuccessStatusCode,
@@ -92,7 +77,7 @@ namespace Shared.Services
                     ErrorMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message,
                     RequestModel = JsonSerializer.Serialize(arg.Data),
                     MethodName = requestUri,
-                    PatientId = arg.PatientId
+                    UserId = arg.UserId
                 }, cancellationToken);
 
                 return new DefaultResponse()
@@ -112,14 +97,7 @@ namespace Shared.Services
                 using var _httpClient = CreateHttpClient(header, arg.Url);
                 var response = await _httpClient.GetStringAsync(requestUri, cancellationToken);
 
-                await AddLog(new AddLogInfoRequestModel()
-                {
-                    ErrorMessage = "Response: " + response,
-                    RequestModel = JsonSerializer.Serialize(arg.Data),
-                    MethodName = requestUri,
-                    PatientId = arg.PatientId
-                }, cancellationToken);
-
+             
                 return response;
             }
             catch (Exception ex)
@@ -129,7 +107,7 @@ namespace Shared.Services
                     ErrorMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message,
                     RequestModel = JsonSerializer.Serialize(arg.Data),
                     MethodName = requestUri,
-                    PatientId = arg.PatientId
+                    UserId = arg.UserId
                 }, cancellationToken);
                 return null;
             }
@@ -144,14 +122,7 @@ namespace Shared.Services
                 var response = await _httpClient.PostAsync(requestUri, new StringContent(JsonSerializer.Serialize(arg.Data),
                         Encoding.UTF8, "application/json"), cancellationToken);
 
-                await AddLog(new AddLogInfoRequestModel()
-                {
-                    ErrorMessage = "Request Status:" + response.StatusCode + ", Message: " + response.Content.ReadAsStringAsync(cancellationToken).Result,
-                    RequestModel = JsonSerializer.Serialize(arg.Data),
-                    MethodName = requestUri,
-                    PatientId = arg.PatientId
-                }, cancellationToken);
-
+            
                 return response.IsSuccessStatusCode;
             }
             catch (Exception ex)
@@ -162,7 +133,7 @@ namespace Shared.Services
                     ErrorMessage = ex.InnerException != null ? ex.InnerException.Message : ex.Message,
                     RequestModel = JsonSerializer.Serialize(arg.Data),
                     MethodName = requestUri,
-                    PatientId = arg.PatientId
+                    UserId = arg.UserId
                 }, cancellationToken);
                 return false;
             }
@@ -170,12 +141,7 @@ namespace Shared.Services
 
         public async Task<DefaultResponse> AddLog(AddLogInfoRequestModel arg, CancellationToken cancellationToken)
         {
-            string url = $"{configSettingService.GetBaseUrl()}pm/integration/api/log/AddGeneralLog";
-            var header = AddTokenHeaderFromCookie(currentUserService.GetBearerToken());
-            using var _httpClient = CreateHttpClient(header, configSettingService.GetBaseUrl());
-            await _httpClient.PostAsync(url, new StringContent(JsonSerializer.Serialize(arg),
-                   Encoding.UTF8, "application/json"), cancellationToken);
-
+            
             return DefaultResponse.Successful();
         }
 

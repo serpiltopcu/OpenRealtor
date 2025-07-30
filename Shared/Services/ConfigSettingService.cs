@@ -8,5 +8,7 @@ namespace Shared.Services
         public string GetBaseUrl() => Configuration.GetSection("UrlStrings:BaseUrl").Value;
         public string GetSenderEmail() => Configuration.GetSection("EmailInfo:Sender").Value;
         public string GetSenderEmailPassword() => Configuration.GetSection("EmailInfo:Password").Value;
+        public string GetFacebookClientId() => Configuration.GetSection("Facebook:ClientId").Value;
+        public string GetFacebookRedirectUri() => Configuration.GetSection("Facebook:RedirectUri").Value;
     }
 }

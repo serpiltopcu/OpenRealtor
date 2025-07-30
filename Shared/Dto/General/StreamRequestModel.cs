@@ -5,7 +5,6 @@
         public object Data { get; set; }
         public string SubUrl { get; set; }
         public string Url { get; set; }
-        public string PatientId { get; set; }
-        public string VisitNumber { get; set; }
+        public long UserId { get; set; }
     }
 }

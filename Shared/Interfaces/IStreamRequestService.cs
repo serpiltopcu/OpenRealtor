@@ -3,7 +3,7 @@ using Shared.Dto.General;
 
 namespace Shared.Interfaces
 {
-    internal interface IStreamRequestService
+    public interface IStreamRequestService
     {
         Task<DefaultResponse> POST(StreamRequestModel arg, CancellationToken cancellationToken, bool isAdt = false);
         Task<DefaultResponse> DELETE(StreamRequestModel arg, CancellationToken cancellationToken);

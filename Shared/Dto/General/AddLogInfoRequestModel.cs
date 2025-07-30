@@ -2,7 +2,7 @@
 {
     public class AddLogInfoRequestModel
     {
-        public string PatientId { get; set; }
+        public long UserId { get; set; }
         public string ApiUrl { get; set; }
         public DateTime EventDate { get; set; }
         public string ErrorMessage { get; set; }

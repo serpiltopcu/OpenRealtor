@@ -40,10 +40,12 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             Email = request.Email,
             Password = BCrypt.Net.BCrypt.HashPassword(request.Password ??  Guid.NewGuid().ToString()),
             PhoneNumber = request.PhoneNumber,
+            IsActive = true
         };
 
         await context.Users.AddAsync(newUser, cancellationToken);
         await context.SaveChangesAsync(cancellationToken);
+        await context.UserLogs.AddAsync(User.AddLog(newUser), cancellationToken);
 
         if (!request.Email.IsNullOrEmpty())
         {

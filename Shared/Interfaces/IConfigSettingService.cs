@@ -5,5 +5,7 @@
         string GetBaseUrl();
         string GetSenderEmail();
         string GetSenderEmailPassword();
+        string GetFacebookClientId();
+        string GetFacebookRedirectUri();
     }
 }
