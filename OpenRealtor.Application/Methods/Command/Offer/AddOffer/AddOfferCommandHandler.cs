@@ -41,20 +41,20 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             if (draftOffer != null)
             {
                 draftId = draftOffer.Id;
-               
-                    await offerService.UpdateOffer(draftOffer, request, cancellationToken, request.IsDraft ? request.CurrentStep : 0);
 
-                    if (request.ContingencyData != null)
-                        _ = await offerService.UpdateContingency(draftOffer, request, cancellationToken);
+                await offerService.UpdateOffer(draftOffer, request, cancellationToken, request.IsDraft ? request.CurrentStep : 0);
 
-                    if (request.EscalationClause != null)
-                        _ = await offerService.UpdateEscalationClause(draftOffer, request, cancellationToken);
+                if (request.ContingencyData != null)
+                    _ = await offerService.UpdateContingency(draftOffer, request, cancellationToken);
 
-                    if (request.Buyer != null)
-                        _ = await offerService.UpdateBuyer(draftOffer, request, cancellationToken);
+                if (request.EscalationClause != null)
+                    _ = await offerService.UpdateEscalationClause(draftOffer, request, cancellationToken);
 
-                    if (request.CoBuyer != null)
-                        _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
+                if (request.Buyer != null)
+                    _ = await offerService.UpdateBuyer(draftOffer, request, cancellationToken);
+
+                if (request.CoBuyer != null)
+                    _ = await offerService.UpdateCoBuyer(draftOffer, request, cancellationToken);
 
                 _ = await offerService.UpdateDocument(draftOffer, request, cancellationToken);
 
@@ -148,6 +148,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                     IsActive = true,
                     OfferId = dto.Id
                 };
+
+                _ = await UpdateUserAddress(request.Buyer.Address, cancellationToken);
             }
 
             if (request.CoBuyer != null)
@@ -184,6 +186,16 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             return dto;
         }
 
+
+        private async Task<DefaultResponse> UpdateUserAddress(string address, CancellationToken cancellationToken)
+        {
+            var userInfo = await context.Users.FirstAsync(a => a.Id == currentUserService.GetUserId(), cancellationToken);
+
+            userInfo.Address = address;
+
+            return DefaultResponse.Successful();
+
+        }
         private async Task<DefaultResponse<string>> AddReferrerSource(long offerId, string referrerSource, string otherText, CancellationToken cancellationToken)
         {
             if (referrerSource.IsNullOrEmpty()) return DefaultResponse<string>.Successful();

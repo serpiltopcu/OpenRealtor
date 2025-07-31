@@ -40,6 +40,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.UpdateProfile
             user.LastName = request.LastName;
             user.Email = request.Email;
             user.PhoneNumber = request.PhoneNumber;
+            user.Address = request.Address;
 
             user.DmlDate = DateTime.UtcNow;
             user.DmlType = DmlTypeModel.Update;

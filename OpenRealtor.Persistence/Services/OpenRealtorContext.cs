@@ -117,6 +117,10 @@ namespace OpenRealtor.Persistence.Services
              .OnDelete(DeleteBehavior.NoAction);
 
             modelBuilder.Entity<Domain.Entities.Offers.Offer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.Buyer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.CoBuyer>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.OfferContingency>().HasQueryFilter(a => a.IsActive);
+            modelBuilder.Entity<Domain.Entities.Offers.EscalationClause>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.OfferDocument>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.HomeSearchPreferences.HomeSearchPreference>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Users.UserDocument>().HasQueryFilter(a => a.IsActive);

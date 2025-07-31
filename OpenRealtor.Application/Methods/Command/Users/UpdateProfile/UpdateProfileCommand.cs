@@ -25,5 +25,6 @@ namespace OpenRealtor.Application.Methods.Command.Users.UpdateProfile
             }
         }
         public string PhoneNumber { get; set; }
+        public string Address { get; set; }
     }
 }

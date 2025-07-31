@@ -30,6 +30,7 @@ namespace OpenRealtor.Application.Methods.Query.User.GetProfile
                 PhoneNumber = user.PhoneNumber,
                 IsMailVerification = user.IsEmailVerified,
                 IsPhoneVerification = user.IsPhoneVerified,
+                Address = user.Address,
             });
         }
     }
