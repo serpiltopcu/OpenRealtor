@@ -1,6 +1,7 @@
 ﻿using MediatR;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
+using Shared.Dto.HomePreference;
 using Shared.Interfaces;
 
 namespace OpenRealtor.Application.Methods.Command.HomePreference.AddHomePreference
@@ -36,7 +37,9 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.AddHomePreferen
                 Phone = request.PhoneNumber,
                 IsActive = true,
                 CreatedByUserId = currentUserService.GetUserId(),
-                CreatedDate = DateTime.UtcNow
+                CreatedDate = DateTime.UtcNow,
+                StatusKey = HomePreferenceStatusKeyModel.New,
+                 
             };
             await context.HomeSearchPreferences.AddAsync(dto, cancellationToken);
             await context.SaveChangesAsync(cancellationToken);

@@ -1174,14 +1174,13 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<long?>("DmlUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<long>("HomeSearchPreferenceId")
+                    b.Property<long?>("HomeSearchPreferenceId")
                         .HasColumnType("bigint");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit");
 
                     b.Property<long?>("OfferId")
-                        .IsRequired()
                         .HasColumnType("bigint");
 
                     b.Property<string>("OtherText")
@@ -1194,7 +1193,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.HasKey("Id");
 
                     b.HasIndex("OfferId")
-                        .IsUnique();
+                        .IsUnique()
+                        .HasFilter("[OfferId] IS NOT NULL");
 
                     b.ToTable("ReferralSources", (string)null);
                 });
@@ -3070,15 +3070,11 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.HomeSearchPreferences.HomeSearchPreference", "HomeSearchPreference")
                         .WithMany()
-                        .HasForeignKey("OfferId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("OfferId");
 
                     b.HasOne("OpenRealtor.Domain.Entities.Offers.Offer", "Offer")
                         .WithOne("ReferralSource")
-                        .HasForeignKey("OpenRealtor.Domain.Entities.General.ReferralSource", "OfferId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
+                        .HasForeignKey("OpenRealtor.Domain.Entities.General.ReferralSource", "OfferId");
 
                     b.Navigation("HomeSearchPreference");
 

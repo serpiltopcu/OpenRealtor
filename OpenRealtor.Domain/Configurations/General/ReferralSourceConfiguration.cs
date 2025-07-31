@@ -13,7 +13,7 @@ namespace OpenRealtor.Domain.Configurations.General
             base.Configure(builder);
 
             builder.ToTable("ReferralSources");
-            builder.Property(a => a.OfferId).IsRequired();
+            builder.Property(a => a.OfferId);
 
             builder.Property(f => f.SourceKey)
                    .IsRequired()
