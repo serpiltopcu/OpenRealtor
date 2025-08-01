@@ -8,8 +8,6 @@ using OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword;
 using OpenRealtor.Application.Methods.Command.Users.Password.ResetPassword;
 using OpenRealtor.Application.Methods.Command.Users.Register;
 using OpenRealtor.Application.Methods.Command.Users.Sms.AddPhoneVerification;
-using OpenRealtor.Application.Methods.Command.Users.SocialMedia.FacebookLogin;
-using OpenRealtor.Application.Methods.Command.Users.SocialMedia.GmailLogin;
 using OpenRealtor.Application.Methods.Command.Users.SocialMedia.LoginWithProvider;
 using OpenRealtor.Application.Methods.Command.Users.Token.RefreshToken;
 using OpenRealtor.Application.Methods.Command.Users.UpdateProfile;
