@@ -81,7 +81,8 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
                 Id = newUser.Id,
                 PhoneNumber = request.PhoneNumber
             },
-            Token = tokenDto.Token
+            Token = tokenDto.Token,
+            RefreshToken = tokenDto.RefreshToken,
         };
 
         await context.SaveChangesAsync(cancellationToken);

@@ -9,6 +9,8 @@ using OpenRealtor.Application.Methods.Command.Users.Password.ResetPassword;
 using OpenRealtor.Application.Methods.Command.Users.Register;
 using OpenRealtor.Application.Methods.Command.Users.Sms.AddPhoneVerification;
 using OpenRealtor.Application.Methods.Command.Users.SocialMedia.FacebookLogin;
+using OpenRealtor.Application.Methods.Command.Users.SocialMedia.GmailLogin;
+using OpenRealtor.Application.Methods.Command.Users.SocialMedia.LoginWithProvider;
 using OpenRealtor.Application.Methods.Command.Users.Token.RefreshToken;
 using OpenRealtor.Application.Methods.Command.Users.UpdateProfile;
 using OpenRealtor.Application.Methods.Query.User.GetProfile;
@@ -25,8 +27,8 @@ namespace OpenRealtor.API.Controllers
         public async Task<IActionResult> Register([FromBody] RegisterCommand command) => Ok(await Mediator.Send(command));
 
         [Authorize]
-        [HttpPost]
-        public async Task<IActionResult> Logout([FromBody] LogoutCommand command) => Ok(await Mediator.Send(command));
+        [HttpGet]
+        public async Task<IActionResult> Logout([FromQuery] LogoutCommand command) => Ok(await Mediator.Send(command));
 
         [Authorize]
         [HttpGet]
@@ -62,6 +64,6 @@ namespace OpenRealtor.API.Controllers
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordCommand command) => Ok(await Mediator.Send(command));
 
         [HttpPost]
-        public async Task<IActionResult> FacebookLogin([FromBody] FacebookLoginCommand command) => Ok(await Mediator.Send(command));
+        public async Task<IActionResult> LoginWithProvider([FromBody] LoginWithProviderCommand command) => Ok(await Mediator.Send(command));
     }
 }

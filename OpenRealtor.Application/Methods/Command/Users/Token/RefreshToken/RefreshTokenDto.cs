@@ -9,5 +9,6 @@ namespace OpenRealtor.Application.Methods.Command.Users.Token.RefreshToken
   public  class RefreshTokenDto
     {
         public string Token { get; set; }
+        public string RefreshToken { get; set; }
     }
 }

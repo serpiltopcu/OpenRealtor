@@ -26,6 +26,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Token.RefreshToken
             var RefreshTokenDto = new RefreshTokenDto
             {
                 Token = tokenDto.Token,
+                RefreshToken = tokenDto.RefreshToken,
             };
 
             return DefaultResponse<RefreshTokenDto>.Successful(RefreshTokenDto);

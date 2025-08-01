@@ -37,6 +37,7 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
         var loginDto = new LoginDto
         {
             Token = tokenDto.Token,
+            RefreshToken = tokenDto.RefreshToken,
             User = new LoginUserInfo()
             {
                 Email = user.Email,

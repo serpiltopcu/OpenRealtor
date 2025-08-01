@@ -1,6 +1,4 @@
-﻿using System.IdentityModel.Tokens.Jwt;
-using System.Security.Claims;
-using System.Text;
+﻿using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Interfaces;
@@ -9,6 +7,9 @@ using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace OpenRealtor.Application.Common.Services
 {
@@ -18,6 +19,7 @@ namespace OpenRealtor.Application.Common.Services
         public TokenDto CreateToken(string userId, string name)
         {
             var tokenExpiration = DateTime.Now.AddMinutes(tokenOption.TokenExpiration);
+            var refreshTokenExpiration = tokenExpiration.AddMinutes(3);
             var securityKey = new SymmetricSecurityKey(Encoding.UTF8
                            .GetBytes(tokenOption.SecurityKey));
 
@@ -33,14 +35,26 @@ namespace OpenRealtor.Application.Common.Services
                     signingCredentials: signingCredentials
                 );
 
+            JwtSecurityToken jwtSecurityRefreshToken = new JwtSecurityToken(
+                     issuer: tokenOption.Issuer,
+                     expires: refreshTokenExpiration,
+                     notBefore: DateTime.Now,
+                     claims: GetClaims(userId, name, tokenCode, tokenOption.Audience),
+                     signingCredentials: signingCredentials
+                     );
+
+
             var handler = new JwtSecurityTokenHandler();
 
             var token = handler.WriteToken(jwtSecurityToken);
+            var refreshToken = handler.WriteToken(jwtSecurityRefreshToken);
 
             var tokenDto = new TokenDto
             {
                 Token = token,
                 TokenExpiration = tokenExpiration,
+                RefreshToken = refreshToken,
+                RefreshTokenExpiration = refreshTokenExpiration,
                 TokenCode = tokenCode
             };
 
