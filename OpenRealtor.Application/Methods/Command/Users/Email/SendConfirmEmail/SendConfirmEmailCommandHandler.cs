@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
@@ -30,8 +31,17 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
 
             string code = Guid.NewGuid().ToString();
 
-            var userInfo = await context.Users.Select(a => new { a.Id, a.Name, a.LastName, a.Email }).AsNoTracking()
+            var userInfo = await context.Users
                 .FirstAsync(a => a.Id == _userId, cancellationToken);
+
+            if(!request.Email.IsNullOrEmpty() && request.Email.Trim()!= userInfo.Email.Trim())
+            {
+                userInfo.Email = request.Email.Trim();
+                userInfo.DmlDate = DateTime.UtcNow;
+                userInfo.DmlType = DmlTypeModel.Update;
+
+                await context.UserLogs.AddAsync(User.AddLog(userInfo), cancellationToken);
+            }
 
             _ = await context.EmailValidations.AddAsync(new ()
             {
@@ -42,7 +52,8 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
                 DmlDate = DateTime.UtcNow,
                 DmlType = DmlTypeModel.Insert,
                 DmlUserId = _userId,
-                Email = userInfo.Email
+                Email =request.Email ?? userInfo.Email,
+                TypeKey = EmailTypeModel.ConfirmEmail
             }, cancellationToken);
 
             string template = await mailService.GetConfirmEmailBody($"{userInfo.Name} {userInfo.LastName}", code, cancellationToken);

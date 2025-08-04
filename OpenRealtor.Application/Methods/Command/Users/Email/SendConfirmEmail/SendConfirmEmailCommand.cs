@@ -10,5 +10,6 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
 {
     public class SendConfirmEmailCommand:IRequest<DefaultResponse>
     {
+        public string Email { get; set; }
     }
 }

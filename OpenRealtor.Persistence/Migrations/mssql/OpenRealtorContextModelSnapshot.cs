@@ -2801,7 +2801,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.Property<string>("TypeKey")
                         .IsRequired()
-                        .HasColumnType("NVARCHAR(10)");
+                        .HasColumnType("NVARCHAR(30)");
 
                     b.Property<long?>("UserId")
                         .HasColumnType("bigint");

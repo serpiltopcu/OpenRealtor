@@ -30,7 +30,7 @@ public class EmailValidationConfirmation(string providerName) : BaseDmlEntityCon
 
         builder.Property(u => u.TypeKey)
             .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
 
         builder.Property(e => e.IsUsed);
 
