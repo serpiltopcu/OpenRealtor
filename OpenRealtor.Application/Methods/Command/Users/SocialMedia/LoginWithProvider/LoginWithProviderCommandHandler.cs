@@ -47,7 +47,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                 else
                 {
                     var clientId = configSettingService.GetFacebookClientId();
-                    var clientSecret = "2476c1df7ddbca45e33452f86eeec83b";
+                    var clientSecret = configSettingService.GetFacebookClientSecret();
                     var redirectUri = "https://victorious-grass-0ebc3dd0f.1.azurestaticapps.net/facebook-callback";
 
                     var tokenUrl = $"https://graph.facebook.com/v19.0/oauth/access_token" +
@@ -107,7 +107,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
         {
             var settings = new GoogleJsonWebSignature.ValidationSettings()
             {
-                Audience = new List<string>() { "198665873069-uo86qr3b69vvqtr5nnf3cgl0s6jr7upl.apps.googleusercontent.com" }
+                Audience = new List<string>() { configSettingService.GetGoogleSecretId() }
             };
 
             var payload = await GoogleJsonWebSignature.ValidateAsync(idToken, settings);

@@ -6,6 +6,7 @@ using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
+using Shared.Dto.UserModels;
 using Shared.Interfaces;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
@@ -16,7 +17,7 @@ namespace OpenRealtor.Application.Common.Services
     public class TokenService(IOptions<CustomTokenOption> options, IOpenRealtorContext context, ICurrentUserService currentUserService) : ITokenService
     {
         private readonly CustomTokenOption tokenOption = options.Value;
-        public TokenDto CreateToken(string userId, string name, string roleType = null)
+        public TokenDto CreateToken(string userId, string name, string roleType = UserRoleTypeKeyModel.Customer)
         {
             var tokenExpiration = DateTime.Now.AddMinutes(tokenOption.TokenExpiration);
             var refreshTokenExpiration = tokenExpiration.AddMinutes(3);

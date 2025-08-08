@@ -7,5 +7,7 @@
         string GetSenderEmailPassword();
         string GetFacebookClientId();
         string GetFacebookRedirectUri();
+        string GetFacebookClientSecret();
+        string GetGoogleSecretId();
     }
 }
