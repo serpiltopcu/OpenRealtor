@@ -16,7 +16,7 @@ namespace OpenRealtor.Application.Common.Services
     public class TokenService(IOptions<CustomTokenOption> options, IOpenRealtorContext context, ICurrentUserService currentUserService) : ITokenService
     {
         private readonly CustomTokenOption tokenOption = options.Value;
-        public TokenDto CreateToken(string userId, string name)
+        public TokenDto CreateToken(string userId, string name, string roleType = null)
         {
             var tokenExpiration = DateTime.Now.AddMinutes(tokenOption.TokenExpiration);
             var refreshTokenExpiration = tokenExpiration.AddMinutes(3);
@@ -31,7 +31,7 @@ namespace OpenRealtor.Application.Common.Services
                     issuer: tokenOption.Issuer,
                     expires: tokenExpiration,
                     notBefore: DateTime.Now,
-                    claims: GetClaims(userId, name, tokenCode, tokenOption.Audience),
+                    claims: GetClaims(userId, name, tokenCode, roleType, tokenOption.Audience),
                     signingCredentials: signingCredentials
                 );
 
@@ -39,7 +39,7 @@ namespace OpenRealtor.Application.Common.Services
                      issuer: tokenOption.Issuer,
                      expires: refreshTokenExpiration,
                      notBefore: DateTime.Now,
-                     claims: GetClaims(userId, name, tokenCode, tokenOption.Audience),
+                     claims: GetClaims(userId, name, tokenCode, roleType, tokenOption.Audience),
                      signingCredentials: signingCredentials
                      );
 
@@ -71,13 +71,14 @@ namespace OpenRealtor.Application.Common.Services
             return tokenDto;
         }
 
-        private IEnumerable<Claim> GetClaims(string userId, string name, string tokenCode, List<string> audiences)
+        private IEnumerable<Claim> GetClaims(string userId, string name, string tokenCode, string roleType, List<string> audiences)
         {
             var userList = new List<Claim> {
             new(ClaimTypes.Name,name),
             new("UserId", userId),
             new("TokenCode",tokenCode),
-            new(JwtRegisteredClaimNames.Jti,Guid.NewGuid().ToString())
+            new(ClaimTypes.Role, roleType),
+            new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
 
             userList.AddRange(audiences.Select(x => new Claim(JwtRegisteredClaimNames.Aud, x)));

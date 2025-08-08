@@ -30,7 +30,7 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
         //    return DefaultResponse<LoginDto>.Failure("PasswordIsWrong!");
         //}
 
-        var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name);
+        var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name, user.RoleTypeKey);
 
         tokenService.CreateUserTokenLog(user.Id, tokenDto);
 
@@ -43,7 +43,8 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
                 Email = user.Email,
                 Name = user.Name,
                 Id = user.Id,
-                PhoneNumber = user.PhoneNumber
+                PhoneNumber = user.PhoneNumber,
+                RoleType = user.RoleTypeKey
             },
         };
 

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Shared.Dto;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,7 +10,7 @@ namespace Shared.Interfaces
     public interface IMailService
     {
         string GenerateOtp(int length = 6);
-        Task SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId = null);
+        Task<DefaultResponse> SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId = null);
         string GetSubjectTitle(string type, DateTime? date = null);
         Task<string> GetConfirmEmailBody(string fullName, string code, CancellationToken cancellationToken);
         Task<string> GetOtpEmailBody(string otpCode, CancellationToken cancellationToken);

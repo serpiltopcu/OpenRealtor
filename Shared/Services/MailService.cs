@@ -1,4 +1,5 @@
 ﻿using OpenRealtor.Domain.Interfaces;
+using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
 using System.Net;
@@ -17,7 +18,7 @@ namespace Shared.Services
             return string.Concat(Enumerable.Range(0, length).Select(_ => rng.Next(0, 10).ToString()));
         }
 
-        public async Task SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId=null)
+        public async Task<DefaultResponse> SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId = null)
         {
             MailMessage message = new();
             try
@@ -32,11 +33,11 @@ namespace Shared.Services
                     IsBodyHtml = true
                 };
                 message.To.Add(toEmail ?? configSettingService.GetSenderEmail());
-          
+
                 if (attachment != null)
                 {
-              var      ms = new MemoryStream(attachment);
-                  var  newAttachment = new Attachment(ms, $"Offer-{DateTime.Now:MM-dd-yyyy}.pdf", MediaTypeNames.Application.Pdf);
+                    var ms = new MemoryStream(attachment);
+                    var newAttachment = new Attachment(ms, $"Offer-{DateTime.Now:MM-dd-yyyy}.pdf", MediaTypeNames.Application.Pdf);
                     message.Attachments.Add(newAttachment);
                 }
 
@@ -51,8 +52,8 @@ namespace Shared.Services
 
                 _sysdate = DateTime.UtcNow;
 
-                    await smtp.SendMailAsync(message);
-                
+                await smtp.SendMailAsync(message);
+
             }
             catch (Exception ex)
             {
@@ -60,9 +61,14 @@ namespace Shared.Services
             }
 
             AddEmailLog(message, _error == null, toEmail, _error);
+
+            if (_error == null)
+                return DefaultResponse.Successful();
+            else
+                return DefaultResponse.FailureText(_error);
         }
 
-        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception,  long? userId = null)
+        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, long? userId = null)
         {
             context.EmailHistories.Add(new OpenRealtor.Domain.Entities.Users.EmailHistory()
             {
@@ -73,7 +79,7 @@ namespace Shared.Services
                 DmlDate = DateTime.UtcNow,
                 DmlUserId = userId ?? currentUserService.GetUserId(),
                 DmlType = DmlTypeModel.Insert,
-                UserId =userId ?? (  currentUserService.GetUserId()!= 0 ? currentUserService.GetUserId() : null),
+                UserId = userId ?? (currentUserService.GetUserId() != 0 ? currentUserService.GetUserId() : null),
                 StatusKey = isSuccess ? "S" : "F",
                 ErrorMessage = exception,
                 Subject = mail.Subject,
@@ -131,7 +137,7 @@ namespace Shared.Services
 
         public async Task<string> GetPdfCoBuyerNeedSignEmailBody(string fullName, string offerId, CancellationToken cancellationToken)
         {
-            string template=  await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken);
+            string template = await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken);
             template = template.Replace("{{Link}}", $"{configSettingService.GetBaseUrl()}/dashboard/offers/detail/{offerId}");
             return template;
         }
@@ -139,7 +145,7 @@ namespace Shared.Services
         public async Task<string> GetCompletedPdfSenderEmailBody(string fullName, CancellationToken cancellationToken)
         {
             return await GetBasicEmailBody(fullName, EmailTypeModel.CompletedPdfSender, cancellationToken);
-           
+
         }
 
         private async Task<string> GetBasicEmailBody(string fullName, string type, CancellationToken cancellationToken)
