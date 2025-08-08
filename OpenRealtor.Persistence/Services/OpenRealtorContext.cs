@@ -116,6 +116,7 @@ namespace OpenRealtor.Persistence.Services
              .HasForeignKey(m => m.FromUserId)
              .OnDelete(DeleteBehavior.NoAction);
 
+            modelBuilder.Entity<Domain.Entities.Users.User>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.Offer>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.Buyer>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.CoBuyer>().HasQueryFilter(a => a.IsActive);

@@ -69,7 +69,7 @@ namespace OpenRealtor.Application.Common.Services
 
                 context.SaveChanges();
             }
-            return tokenDto;
+            return tokenDto;    
         }
 
         private IEnumerable<Claim> GetClaims(string userId, string name, string tokenCode, string roleType, List<string> audiences)
