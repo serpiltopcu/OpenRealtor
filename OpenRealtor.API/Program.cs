@@ -1,5 +1,4 @@
-using System.Reflection;
-using System.Text;
+using AspNetCoreRateLimit;
 using FirebaseAdmin;
 using FluentValidation.AspNetCore;
 using Google.Apis.Auth.OAuth2;
@@ -12,6 +11,8 @@ using Microsoft.OpenApi.Models;
 using OpenRealtor.API.Helpers.ActionFilter;
 using OpenRealtor.Application;
 using Shared.Dto;
+using System.Reflection;
+using System.Text;
 
 var builder = WebApplication.CreateBuilder(args);
 var services = builder.Services;
@@ -144,6 +145,12 @@ services.AddMvc().AddMvcOptions(options =>
     options.Filters.Add<RequestFilterAttribute>();
 });
 
+services.AddMemoryCache();
+
+services.Configure<IpRateLimitOptions>(builder.Configuration.GetSection("IpRateLimiting"));
+services.AddInMemoryRateLimiting();
+services.AddSingleton<IRateLimitConfiguration, RateLimitConfiguration>();
+
 var app = builder.Build();
 
 #if DEBUG
@@ -163,12 +170,23 @@ app.UseCors(x => x
    .AllowAnyMethod()
    .AllowAnyHeader());
 
-app.Use((context, next) => next(context));
-
 app.UseRouting();
 app.UseAuthentication();
 app.UseAuthorization();
-
+app.UseIpRateLimiting();
 app.MapControllers();
+app.UseHttpsRedirection();
+
+app.Use(async (context, next) =>
+{
+    context.Response.Headers.Append("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+    context.Response.Headers.Append("X-Content-Type-Options", "nosniff");
+    context.Response.Headers.Append("Cache-Control", "no-store");
+    context.Response.Headers.Append("Pragma", "no-cache");
+    context.Response.Headers.Append("X-Frame-Options", "SAMEORIGIN");
+    context.Response.Headers.Append("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline';");
+    context.Response.Headers.Append("Permissions-Policy", "geolocation=(), microphone=(), camera=()");
+    await next();
+});
 
 app.Run();

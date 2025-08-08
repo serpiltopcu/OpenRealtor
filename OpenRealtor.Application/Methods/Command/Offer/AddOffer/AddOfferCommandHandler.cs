@@ -81,9 +81,41 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
             if (!request.IsDraft)
             {
-                await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, request.Buyer.Email, request.PdfAttachment, EmailTypeModel.PdfSender, cancellationToken);
-                await offerService.AddPdfMail(request.CoBuyer.FirstName, request.CoBuyer.LastName, request.CoBuyer.Email, request.PdfAttachment, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken, EncryptDecryptHelper.Encrypt(draftId.Value));
-                await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, null, request.PdfAttachment, EmailTypeModel.PdfReceive, cancellationToken);
+                await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+                {
+                    Buyer = new Common.Dto.SendMailInfoQueryModel
+                    {
+                        Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}",
+                        Email = request.Buyer.Email
+                    },
+                    Pdf = request.PdfAttachment,
+                    EmailType = EmailTypeModel.PdfSender,
+                    Date = DateTime.UtcNow
+                }, cancellationToken);
+
+                await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+                {
+                    CoBuyer = new Common.Dto.SendMailInfoQueryModel
+                    {
+                        Name = $"{request.CoBuyer.FirstName} {request.CoBuyer.LastName}",
+                        Email = request.CoBuyer.Email,
+                    },
+                    Pdf = request.PdfAttachment,
+                    EmailType = EmailTypeModel.PdfCoBuyerNeedSign,
+                    OfferId = EncryptDecryptHelper.Encrypt(draftId.Value) ,
+                    Date = DateTime.UtcNow
+                }, cancellationToken);
+
+                await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+                {
+                    Buyer = new Common.Dto.SendMailInfoQueryModel
+                    {
+                        Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}"
+                    },
+                    Pdf = request.PdfAttachment,
+                    EmailType = EmailTypeModel.PdfReceive,
+                    Date = DateTime.UtcNow
+                }, cancellationToken);
             }
 
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(draftId.Value));

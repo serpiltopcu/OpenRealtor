@@ -42,9 +42,37 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument
 
             await context.SaveChangesAsync(cancellationToken);
 
-            await offerService.AddPdfMail(offer.Buyer.FirstName, offer.Buyer.LastName, offer.Buyer.Email, request.File, EmailTypeModel.PdfSender, cancellationToken);
-            await offerService.AddPdfMail(offer.CoBuyer.FirstName, offer.CoBuyer.LastName, offer.CoBuyer.Email, request.File, EmailTypeModel.PdfCoBuyerSender, cancellationToken);
-            await offerService.AddPdfMail(offer.Buyer.FirstName, offer.Buyer.LastName, null, request.File, EmailTypeModel.PdfReceive, cancellationToken);
+            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+            {
+                Buyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{offer.Buyer.FirstName} {offer.Buyer.LastName}",
+                    Email = offer.Buyer.Email
+                },
+                Pdf = request.File,
+                EmailType = EmailTypeModel.PdfSender
+            }, cancellationToken);
+
+            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+            {
+                CoBuyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{offer.CoBuyer.FirstName} {offer.CoBuyer.LastName}",
+                    Email = offer.CoBuyer.Email
+                },
+                Pdf = request.File,
+                EmailType = EmailTypeModel.PdfCoBuyerSender
+            }, cancellationToken);
+
+            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+            {
+                Buyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{offer.Buyer.FirstName} {offer.Buyer.LastName}"
+                },
+                Pdf = request.File,
+                EmailType = EmailTypeModel.PdfReceive,
+            }, cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
             return DefaultResponse.Successful();

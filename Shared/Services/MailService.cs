@@ -132,7 +132,7 @@ namespace Shared.Services
         public async Task<string> GetPdfCoBuyerNeedSignEmailBody(string fullName, string offerId, CancellationToken cancellationToken)
         {
             string template=  await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken);
-            template = template.Replace("{{Link}}", $"{configSettingService.GetBaseUrl()}#/dashboard/offers/detail/{offerId}");
+            template = template.Replace("{{Link}}", $"{configSettingService.GetBaseUrl()}/dashboard/offers/detail/{offerId}");
             return template;
         }
 

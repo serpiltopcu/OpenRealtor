@@ -50,8 +50,26 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             await context.SaveChangesAsync(cancellationToken);
             await transaction.CommitAsync(cancellationToken);
 
-            await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, request.Buyer.Email, request.PdfAttachment, EmailTypeModel.PdfSender, cancellationToken);
-            await offerService.AddPdfMail(request.Buyer.FirstName, request.Buyer.LastName, null, request.PdfAttachment, EmailTypeModel.PdfReceive, cancellationToken);
+            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+            {
+                Buyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{offer.Buyer.FirstName} {offer.Buyer.LastName}",
+                    Email = offer.Buyer.Email
+                },
+                Pdf = request.PdfAttachment,
+                EmailType = EmailTypeModel.PdfSender
+            }, cancellationToken);
+
+            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
+            {
+                Buyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{offer.Buyer.FirstName} {offer.Buyer.LastName}"
+                },
+                Pdf = request.PdfAttachment,
+                EmailType = EmailTypeModel.PdfReceive
+            }, cancellationToken);
 
             return DefaultResponse.Successful();
         }

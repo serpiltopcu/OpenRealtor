@@ -327,45 +327,45 @@ namespace OpenRealtor.Application.Common.Services
         }
 
 
-        public async Task AddPdfMail(string firstName, string lastName, string toEmail, byte[] pdf, string emailType,  CancellationToken cancellationToken, string offerId = null)
+        public async Task AddPdfMail(SendMailQueryModel data,  CancellationToken cancellationToken)
         {
-            string template = null;
-            string subject = null;
-
-            switch (emailType)
+            string template;
+            string subject;
+            switch (data.EmailType)
             {
                 case EmailTypeModel.PdfSender:
-                    template = await mailService.GetPdfSenderEmailBody($"{firstName} {lastName}", cancellationToken);
+                    template = await mailService.GetPdfSenderEmailBody( data.Buyer.Name, cancellationToken);
 
-                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender, DateTime.Now);
-                    await mailService.SendMail(toEmail, subject, template, pdf);
+                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender, data.Date);
+                    await mailService.SendMail(data.Buyer.Email, subject, template, data.Pdf);
                     break;
                 case EmailTypeModel.PdfReceive:
-                    template = await mailService.GetPdfReceiveEmailBody($"{firstName} {lastName}", cancellationToken);
+                    template = await mailService.GetPdfReceiveEmailBody(data.Buyer.Name, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, DateTime.Now);
-                    await mailService.SendMail(null, subject, template, pdf);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive,data.Date);
+                    await mailService.SendMail(null, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.PdfCoBuyerNeedSign:
-                    template = await mailService.GetPdfCoBuyerNeedSignEmailBody($"{firstName} {lastName}", offerId, cancellationToken);
+                    template = await mailService.GetPdfCoBuyerNeedSignEmailBody(data.CoBuyer.Name, data.OfferId, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, DateTime.Now);
-                    await mailService.SendMail(null, subject, template, pdf);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign,data.Date);
+                    await mailService.SendMail(data.CoBuyer.Email, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.CompletedPdfSender:
-                    template = await mailService.GetCompletedPdfSenderEmailBody($"{firstName} {lastName}", cancellationToken);
+                    template = await mailService.GetCompletedPdfSenderEmailBody(data.CoBuyer.Name, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender, DateTime.Now);
-                    await mailService.SendMail(null, subject, template, pdf);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender,data.Date);
+                    await mailService.SendMail(data.Buyer.Email, subject, template, data.Pdf);
+                    await mailService.SendMail(null, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.PdfCoBuyerSender:
-                    template = await mailService.GetPdfCoBuyerEmailBody($"{firstName} {lastName}", cancellationToken);
+                    template = await mailService.GetPdfCoBuyerEmailBody(data.CoBuyer.Name, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerSender, DateTime.Now);
-                    await mailService.SendMail(null, subject, template, pdf);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerSender,data.Date);
+                    await mailService.SendMail(data.CoBuyer.Email, subject, template, data.Pdf);
                     break;
                 default:
                     break;

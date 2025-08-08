@@ -24,6 +24,7 @@ public static class DependencyInjection
         services.TryAddSingleton<IHttpContextAccessor, HttpContextAccessor>();
         services.AddScoped<ITokenService, TokenService>();
         services.AddScoped<IOfferService, OfferService>();
+        services.AddScoped<IAdminService, AdminService>();
 
         services.AddSharedLibrary(configuration);
         services.AddOpenRealtorPersistence(configuration);
