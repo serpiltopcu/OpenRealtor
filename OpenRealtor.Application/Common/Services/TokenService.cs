@@ -78,7 +78,7 @@ namespace OpenRealtor.Application.Common.Services
             new(ClaimTypes.Name,name),
             new("UserId", userId),
             new("TokenCode",tokenCode),
-            new(ClaimTypes.Role, roleType),
+            new(ClaimTypes.Role, roleType ?? UserRoleTypeKeyModel.Customer),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
             };
 
