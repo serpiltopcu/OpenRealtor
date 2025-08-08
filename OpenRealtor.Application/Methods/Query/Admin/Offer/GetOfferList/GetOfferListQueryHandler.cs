@@ -47,7 +47,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList
                     StatusReason = b.StatusReason,
                     HasCoBuyer = b.CoBuyer!= null && b.CoBuyer.IsActive,
                     UserId = b.CreatedByUserId,
-                    UserName = $"{b.Buyer.FirstName} {b.Buyer.LastName}",
+                    UserName = $"{b.Buyer?.FirstName} {b.Buyer?.LastName}",
                     PropertyAddress = b.PropertyAddress
             }).ToList();
 
