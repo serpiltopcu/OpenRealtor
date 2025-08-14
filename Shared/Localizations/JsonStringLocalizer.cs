@@ -97,7 +97,7 @@ public class JsonStringLocalizer : IStringLocalizer
             return result;
         }
 
-        return default;
+        return key;
     }
 
     private static FilePathInfo GetFullPath()

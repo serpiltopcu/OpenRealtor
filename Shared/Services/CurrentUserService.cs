@@ -78,7 +78,7 @@ public class CurrentUserService : ICurrentUserService
         string clientId;
         try
         {
-            clientId = _httpContextAccessor.HttpContext.Request.Cookies["client_code"];
+            clientId = _httpContextAccessor.HttpContext?.Request?.Cookies?["client_code"];
         }
         catch
         {

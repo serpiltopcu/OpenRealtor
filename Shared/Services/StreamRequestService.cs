@@ -12,7 +12,7 @@ namespace Shared.Services
         ICurrentUserService currentUserService, IConfigSettingService configSettingService, ILogger<StreamRequestService> logger
             ) : IStreamRequestService
     {
-        public async Task<DefaultResponse> POST(StreamRequestModel arg, CancellationToken cancellationToken, bool isAdt = false)
+        public async Task<DefaultResponse> POST(StreamRequestModel arg, CancellationToken cancellationToken)
         {
             var requestUri = arg.Url + arg.SubUrl;
             try

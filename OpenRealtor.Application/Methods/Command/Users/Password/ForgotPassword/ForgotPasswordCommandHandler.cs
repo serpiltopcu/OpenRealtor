@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
 {
-    public class ForgotPasswordCommandHandler(IOpenRealtorContext context, IMailService mailService) : IRequestHandler<ForgotPasswordCommand, DefaultResponse>
+    public class ForgotPasswordCommandHandler(IOpenRealtorContext context,  IMailService mailService) : IRequestHandler<ForgotPasswordCommand, DefaultResponse>
     {
         public async Task<DefaultResponse> Handle(ForgotPasswordCommand request, CancellationToken cancellationToken)
         {
@@ -39,7 +39,8 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
                     ExpireDate = DateTime.UtcNow.AddDays(1),
                     DmlDate = DateTime.UtcNow,
                     DmlType = DmlTypeModel.Insert,
-                    Email = checkUser.Email
+                    Email = checkUser.Email,
+                    TypeKey = EmailTypeModel.ForgotPassword
                 }, cancellationToken);
 
                 string template = await mailService.GetForgotPasswordEmailBody($"{checkUser.Name} {checkUser.LastName}", code, cancellationToken);
@@ -47,14 +48,11 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
 
                 await mailService.SendMail(checkUser.Email, subject, template);
             }
-            else
-            {
-                //sms templatei girilecek
-            }
-        
+         
             await context.SaveChangesAsync(cancellationToken);
 
             return DefaultResponse.Successful();
         }
+
     }
 }

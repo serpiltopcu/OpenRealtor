@@ -19,7 +19,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
 
         private async Task<DefaultResponse> SendConfirmEmail(SendConfirmEmailCommand request, CancellationToken cancellationToken)
         {
-            var validation = await context.EmailValidations.FirstOrDefaultAsync(x => x.IsActive, cancellationToken);
+            var validation = await context.EmailValidations.FirstOrDefaultAsync(x => x.IsActive && x.Email == request.Email, cancellationToken);
 
             if (validation != null)
             {

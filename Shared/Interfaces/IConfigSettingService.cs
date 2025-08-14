@@ -9,5 +9,6 @@
         string GetFacebookRedirectUri();
         string GetFacebookClientSecret();
         string GetGoogleSecretId();
+        string GetFirebaseApiKey();
     }
 }

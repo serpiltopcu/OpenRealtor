@@ -5,7 +5,7 @@ namespace Shared.Interfaces
 {
     public interface IStreamRequestService
     {
-        Task<DefaultResponse> POST(StreamRequestModel arg, CancellationToken cancellationToken, bool isAdt = false);
+        Task<DefaultResponse> POST(StreamRequestModel arg, CancellationToken cancellationToken);
         Task<DefaultResponse> DELETE(StreamRequestModel arg, CancellationToken cancellationToken);
         Task<string> GET(StreamRequestModel arg, CancellationToken cancellationToken);
         Task<bool> POSTWithoutToken(StreamRequestModel arg, CancellationToken cancellationToken);

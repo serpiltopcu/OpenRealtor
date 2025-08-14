@@ -12,5 +12,6 @@ namespace Shared.Services
         public string GetFacebookClientSecret() => Configuration.GetSection("Facebook:ClientSecret").Value;
         public string GetGoogleSecretId() => Configuration.GetSection("GoogleSecretId").Value;
         public string GetFacebookRedirectUri() => Configuration.GetSection("Facebook:RedirectUri").Value;
+        public string GetFirebaseApiKey() => Configuration.GetSection("Firebase:ApiKey").Value;
     }
 }
