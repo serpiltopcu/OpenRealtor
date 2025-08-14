@@ -1,24 +1,15 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
-using Npgsql.Replication;
-using OpenRealtor.Application.Methods.Query.HomePreference.GetDetail;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
-using Shared.Dto.DefinitionModels;
 using Shared.Helper;
 using Shared.Interfaces;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Query.HomePreference.GetDetail
 {
-    public class GetDetailQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IDefinitionService definitionService) : IRequestHandler<GetDetailQuery, DefaultResponse<GetDetailDto>>
+    public class GetDetailQueryHandler(IOpenRealtorContext context, IDefinitionService definitionService) : IRequestHandler<GetDetailQuery, DefaultResponse<GetDetailDto>>
     {
-        private List<GetDefinitionKeyModel> _definitionKeys;
         public async Task<DefaultResponse<GetDetailDto>> Handle(GetDetailQuery request, CancellationToken cancellationToken)
         {
             return await GetList(request, cancellationToken);
@@ -35,10 +26,10 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetDetail
 
             var model = new GetDetailDto()
             {
-                Id = EncryptDecryptHelper.Encrypt(a.Id),
+                Id = request.Id,
                 BathroomCount = data.BathroomCountKey,
                 BedroomCount = data.BedroomCountKey,
-                BuyingTimeframe = definitionService.GetDefinitionValue(_definitionKeys, DefinitionKeyModel.HomePreferenceBuyingTimeFrameKey, a.BuyingTimeframeKey),
+                BuyingTimeframe =  data.BuyingTimeframeKey,
                 HomeTypes = data.HomeTypeKeys.Split(","),
                 MaxPrice = data.MaxPrice,
                 MinPrice = data.MinPrice,

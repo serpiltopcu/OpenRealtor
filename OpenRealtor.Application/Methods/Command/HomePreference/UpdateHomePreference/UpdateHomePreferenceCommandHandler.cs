@@ -40,10 +40,6 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.UpdateHomePrefe
                 entity.NewMustOptions = JoinOrNull(request.NewMustOptions);
                 entity.NiceToHaveKeys = JoinOrNull(request.NiceToHaveKeys);
                 entity.NewNiceOptions = JoinOrNull(request.NewNiceOptions);
-                entity.Name = request.Name;
-                entity.Email = request.Email;
-                entity.Phone = request.PhoneNumber;
-                entity.IsProvidedRegister = request.IsProvidedRegister;
 
                 entity.DmlDate = DateTime.UtcNow;
                 entity.DmlUserId = currentUserService.GetUserId();

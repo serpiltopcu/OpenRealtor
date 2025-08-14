@@ -17,11 +17,5 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.UpdateHomePrefe
         public string[] NewMustOptions{ get; set; }       
         public string[] NiceToHaveKeys { get; set; }
         public string[] NewNiceOptions { get; set; }
-        public string Name { get; set; }
-        public string Email { get; set; }
-        public string PhoneNumber { get; set; }
-        public string ReferralSourceKey { get; set; }
-        public string ReferralSourceOther { get; set; }
-        public bool IsProvidedRegister { get; set; }
     }
 }
