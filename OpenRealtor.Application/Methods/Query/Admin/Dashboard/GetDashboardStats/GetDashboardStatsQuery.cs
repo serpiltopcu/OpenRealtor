@@ -10,5 +10,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStat
 {
     public class GetDashboardStatsQuery : IRequest<DefaultResponse<GetDashboardStatsDto>>
     {
+        public DateTime? StartDate { get; set; }
+        public DateTime? EndDate { get; set; }
     }
 }

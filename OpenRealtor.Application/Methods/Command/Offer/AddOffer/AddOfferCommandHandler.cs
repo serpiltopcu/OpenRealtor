@@ -73,7 +73,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             if (draftOffer != null && !request.IsDraft)
             {
                 draftOffer.IsDraft = false;
-                draftOffer.StatusKey = OfferStatusKeyModel.Submitted;
+                draftOffer.StatusKey = OfferStatusKeyModel.Received;
             }
 
             await context.SaveChangesAsync(cancellationToken);
@@ -157,7 +157,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 OfferValidityTime = request.OfferValidityTime,
                 PayOptionTypeKey = request.PayOptionTypeKey,
                 PurchasePrice = request.PurchasePrice,
-                StatusKey = OfferStatusKeyModel.Submitted,
+                StatusKey = OfferStatusKeyModel.Received,
                 IsDraft = request.IsDraft,
                 CurrentStep = request.CurrentStep
             };

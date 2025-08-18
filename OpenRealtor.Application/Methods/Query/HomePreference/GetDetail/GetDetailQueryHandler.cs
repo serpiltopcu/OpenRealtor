@@ -33,9 +33,9 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetDetail
                 HomeTypes = data.HomeTypeKeys.Split(","),
                 MaxPrice = data.MaxPrice,
                 MinPrice = data.MinPrice,
-                OptionMustToHaves = data.NewMustOptions.IsNullOrEmpty() ? data.NewMustOptions.Split(",") : [],
-                OptionNiceToHaves = data.NewNiceOptions.IsNullOrEmpty() ? data.NewNiceOptions.Split(",") : [],
-                NiceToHaves = data.NewNiceOptions.Split(","),
+                OptionMustToHaves = data.NewMustOptions != null ? data.NewMustOptions.Split(",") : [],
+                OptionNiceToHaves = data.NewNiceOptions != null ? data.NewNiceOptions.Split(",") : [],
+                NiceToHaves = data.NiceToHaveKeys.Split(","),
                 MustToHaves = data.MustToHaveKeys.Split(","),
                 WantToLiveIns = data.WantToLiveInKeys.Split(","),
                 StatusKey = data.StatusKey

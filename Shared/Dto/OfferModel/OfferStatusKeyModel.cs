@@ -9,9 +9,16 @@ namespace Shared.Dto.OfferModel
 {
     public  class OfferStatusKeyModel
     {
+        /// <summary>
+        /// first step
+        /// </summary>
+        public const string Received = "RC";
+        /// <summary>
+        /// second step: admin update to this status
+        /// </summary>
         public const string Submitted = "S";
         public const string Accepted = "A";
-        public const string Rejected = "R";
+        public const string Rejected = "RJ";
         public const string CounterOffer = "CO";
         public const string Draft = "D";
     }

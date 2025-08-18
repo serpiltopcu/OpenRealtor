@@ -20,23 +20,36 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStat
             if (!adminService.IsAdmin())
                 return DefaultResponse<GetDashboardStatsDto>.Failure("YouAreNotAdmin");
 
-            var offerCounts = await context.Offers
-       .GroupBy(o => 1)
+            var offers = context.Offers.AsQueryable();
+
+            if (request.StartDate.HasValue)
+                offers = offers.Where(o => o.CreatedDate >= request.StartDate.Value);
+
+            if (request.EndDate.HasValue)
+                offers = offers.Where(o => o.CreatedDate <= request.EndDate.Value);
+
+            var offerCounts = await offers
+                   .GroupBy(o => 1)
        .Select(g => new
        {
+           Received = g.Count(x => x.StatusKey == OfferStatusKeyModel.Received),
            Accepted = g.Count(x => x.StatusKey == OfferStatusKeyModel.Accepted),
            Submitted = g.Count(x => x.StatusKey == OfferStatusKeyModel.Submitted),
-           Rejected = g.Count(x => x.StatusKey == OfferStatusKeyModel.Rejected)
+           Rejected = g.Count(x => x.StatusKey == OfferStatusKeyModel.Rejected),
+           AcceptedTotalPrice = g.Where(x => x.StatusKey == OfferStatusKeyModel.Accepted)
+                              .Sum(x => (decimal?)x.PurchasePrice) ?? 0m
        })
-       .FirstOrDefaultAsync();
+       .FirstOrDefaultAsync(cancellationToken);
 
-            GetDashboardStatsDto dto = new GetDashboardStatsDto()
+            GetDashboardStatsDto dto = new ()
             {
                 UserCount = context.Users.Count(),
+                ReceivedOfferCount = offerCounts.Received,
                 HomePreferenceCount = context.HomeSearchPreferences.Count(),
                 AcceptedOfferCount = offerCounts.Accepted,
                 SubmittedOfferCount = offerCounts.Submitted,
                 RejectOfferCount = offerCounts.Rejected,
+                TotalAcceptedOfferPrice = offerCounts.AcceptedTotalPrice,
             };
 
             return DefaultResponse<GetDashboardStatsDto>.Successful(dto);

@@ -59,6 +59,8 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
         {
             switch (key)
             {
+                case OfferStatusKeyModel.Received:
+                    return "Received";
                 case OfferStatusKeyModel.Accepted:
                     return "Accepted";
                 case OfferStatusKeyModel.Submitted:
