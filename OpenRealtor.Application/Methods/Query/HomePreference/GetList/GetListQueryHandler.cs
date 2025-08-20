@@ -42,7 +42,7 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetList
                 MinPrice = a.MinPrice,
                 MustToHaves = AddOptinal(a.NewMustOptions, a.MustToHaveKeys),
                 NiceToHaves = AddOptinal(a.NewNiceOptions, a.NiceToHaveKeys),
-                WantToLiveIns = a.WantToLiveInKeys,
+                WantToLiveIns = a.WantToLiveInKeys.Replace(",", ", "),
                 StatusKey = a.StatusKey,
                 Status = definitionService.GetDefinitionValue(_definitionKeys, DefinitionKeyModel.HomePreferenceStatusKey, a.StatusKey ),
                 CreatedDate = a.CreatedDate.ConvertToSpecialFormat(),
