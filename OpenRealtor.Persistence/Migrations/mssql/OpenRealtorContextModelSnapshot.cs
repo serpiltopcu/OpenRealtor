@@ -570,53 +570,92 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         {
                             Id = new Guid("0fb6b4cb-6608-4f56-a6e4-bb3204c6930d"),
                             DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
-                            Description = "Pending",
+                            Description = "Received",
                             DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
-                            Key = "Pending",
+                            Key = "RC",
                             Order = (short)0,
-                            Value = "Pending"
+                            Value = "Received"
                         },
                         new
                         {
                             Id = new Guid("669d5182-3a9a-45e4-8f1b-b1214e4fb0ec"),
+                            DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
+                            Description = "Submitted",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "S",
+                            Order = (short)0,
+                            Value = "Submitted"
+                        },
+                        new
+                        {
+                            Id = new Guid("9003d91b-3d82-48a9-a8e8-60502a766e3d"),
                             DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
                             Description = "Accepted",
                             DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
-                            Key = "Accepted",
+                            Key = "A",
                             Order = (short)0,
                             Value = "Accepted"
                         },
                         new
                         {
-                            Id = new Guid("9003d91b-3d82-48a9-a8e8-60502a766e3d"),
+                            Id = new Guid("6bc6931e-9746-4f4e-8e64-e4e862a9a630"),
+                            DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
+                            Description = "AcceptedAsBackup",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "AB",
+                            Order = (short)0,
+                            Value = "AcceptedAsBackup"
+                        },
+                        new
+                        {
+                            Id = new Guid("b818f3da-338f-4e1e-b651-d44b13d8c699"),
                             DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
                             Description = "Rejected",
                             DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
-                            Key = "Rejected",
+                            Key = "RJ",
                             Order = (short)0,
                             Value = "Rejected"
                         },
                         new
                         {
-                            Id = new Guid("b818f3da-338f-4e1e-b651-d44b13d8c699"),
+                            Id = new Guid("d86fbf95-8421-446f-9a17-bcfe8fedf214"),
                             DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
-                            Description = "Withdrawn",
+                            Description = "CounterOffer",
                             DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
-                            Key = "Withdrawn",
+                            Key = "CO",
                             Order = (short)0,
-                            Value = "Withdrawn"
+                            Value = "CounterOffer"
+                        },
+                        new
+                        {
+                            Id = new Guid("d7729dda-7b88-4917-abac-969c09ae1628"),
+                            DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
+                            Description = "Draft",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "D",
+                            Order = (short)0,
+                            Value = "Draft"
                         },
                         new
                         {

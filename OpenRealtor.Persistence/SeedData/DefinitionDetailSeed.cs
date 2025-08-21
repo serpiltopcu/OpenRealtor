@@ -415,9 +415,9 @@ public static class DefinitionDetailSeed
             {
                 Id = Guid.Parse("0fb6b4cb-6608-4f56-a6e4-bb3204c6930d"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
-                Key = "Pending",
-                Value = "Pending",
-                Description = "Pending",
+                Key = "RC",
+                Value = "Received",
+                Description = "Received",
                 IsActive = true,
                 DmlUserId = 1,
                 DmlDate = DateTime.Parse(
@@ -431,9 +431,9 @@ public static class DefinitionDetailSeed
             {
                 Id = Guid.Parse("669d5182-3a9a-45e4-8f1b-b1214e4fb0ec"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
-                Key = "Accepted",
-                Value = "Accepted",
-                Description = "Accepted",
+                Key = "S",
+                Value = "Submitted",
+                Description = "Submitted",
                 IsActive = true,
                 DmlUserId = 1,
                 DmlDate = DateTime.Parse(
@@ -447,9 +447,25 @@ public static class DefinitionDetailSeed
             {
                 Id = Guid.Parse("9003d91b-3d82-48a9-a8e8-60502a766e3d"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
-                Key = "Rejected",
-                Value = "Rejected",
-                Description = "Rejected",
+                Key = "A",
+                Value = "Accepted",
+                Description = "Accepted",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+             new DefinitionDetail()
+            {
+                Id = Guid.Parse("6bc6931e-9746-4f4e-8e64-e4e862a9a630"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "AB",
+                Value = "AcceptedAsBackup",
+                Description = "AcceptedAsBackup",
                 IsActive = true,
                 DmlUserId = 1,
                 DmlDate = DateTime.Parse(
@@ -463,9 +479,42 @@ public static class DefinitionDetailSeed
             {
                 Id = Guid.Parse("b818f3da-338f-4e1e-b651-d44b13d8c699"),
                 DefinitionId = DefinitionKeyModel.OfferStatusKey,
-                Key = "Withdrawn",
-                Value = "Withdrawn",
-                Description = "Withdrawn",
+                Key = "RJ",
+                Value = "Rejected",
+                Description = "Rejected",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+
+               new DefinitionDetail()
+            {
+                Id = Guid.Parse("d86fbf95-8421-446f-9a17-bcfe8fedf214"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "CO",
+                Value = "CounterOffer",
+                Description = "CounterOffer",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
+               new DefinitionDetail()
+            {
+                Id = Guid.Parse("d7729dda-7b88-4917-abac-969c09ae1628"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "D",
+                Value = "Draft",
+                Description = "Draft",
                 IsActive = true,
                 DmlUserId = 1,
                 DmlDate = DateTime.Parse(

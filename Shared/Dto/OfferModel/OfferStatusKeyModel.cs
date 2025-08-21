@@ -18,6 +18,7 @@ namespace Shared.Dto.OfferModel
         /// </summary>
         public const string Submitted = "S";
         public const string Accepted = "A";
+        public const string AcceptedAsBackup = "AB";
         public const string Rejected = "RJ";
         public const string CounterOffer = "CO";
         public const string Draft = "D";

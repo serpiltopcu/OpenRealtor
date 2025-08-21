@@ -34,6 +34,8 @@ namespace Shared.Services
                 };
                 message.To.Add(toEmail ?? configSettingService.GetSenderEmail());
 
+                message.CC.Add(new MailAddress(configSettingService.GetSenderEmail()));
+
                 if (attachment != null)
                 {
                     var ms = new MemoryStream(attachment);

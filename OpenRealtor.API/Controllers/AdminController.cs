@@ -8,6 +8,7 @@ using OpenRealtor.Application.Methods.Command.Admin.User.SendSpecialMail;
 using OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStats;
 using OpenRealtor.Application.Methods.Query.Admin.HomePreference.GetHomePreferenceList;
 using OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList;
+using OpenRealtor.Application.Methods.Query.Admin.Offer.GetPdfData;
 using OpenRealtor.Application.Methods.Query.Admin.User.GetUserList;
 
 namespace OpenRealtor.API.Controllers
@@ -49,6 +50,14 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> GetUserList([FromQuery] GetUserListQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// return offer pdf data
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetPdfData([FromQuery] GetPdfDataQuery query) => Ok(await Mediator.Send(query));
 
         /// <summary>
         /// update offer status
