@@ -2,6 +2,7 @@
 using OpenRealtor.Application.Methods.Command.Document.AddDocument;
 using OpenRealtor.Application.Methods.Command.Document.DeleteDocument;
 using OpenRealtor.Application.Methods.Command.Document.UpdateDocumentName;
+using OpenRealtor.Application.Methods.Query.Documents.GetAllList;
 using OpenRealtor.Application.Methods.Query.Documents.GetList;
 
 namespace OpenRealtor.API.Controllers
@@ -15,6 +16,14 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> GetList([FromQuery] GetListQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// return all list for dashboard- document list
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetAllList([FromQuery] GetAllListQuery query) => Ok(await Mediator.Send(query));
 
         /// <summary>
         /// add new document

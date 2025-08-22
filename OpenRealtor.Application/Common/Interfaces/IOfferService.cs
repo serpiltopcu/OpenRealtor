@@ -1,4 +1,5 @@
 ﻿using OpenRealtor.Application.Common.Dto;
+using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
 using OpenRealtor.Domain.Entities.Offers;
 using Shared.Dto;
@@ -25,6 +26,7 @@ namespace OpenRealtor.Application.Common.Interfaces
         Task<DefaultResponse> UpdateDocument(Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken);
         Task<DefaultResponse<long>> AddPdfDocument(byte[] file, string offerId, string typeKey, CancellationToken cancellationToken);
         Task UpdatePdfAttachment(byte[] pdf, long offerId, CancellationToken cancellationToken);
+        Task<Domain.Entities.Offers.Offer> AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken);
 
     }
 }

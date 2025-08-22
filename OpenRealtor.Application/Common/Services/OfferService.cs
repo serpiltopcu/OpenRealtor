@@ -3,23 +3,28 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Dto.OfferModel;
+using Shared.Dto.UsertModels;
 using Shared.Helper;
 using Shared.Interfaces;
+using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Services
 {
     public class OfferService(ICurrentUserService currentUserService, IOpenRealtorContext context, IMailService mailService) : IOfferService
     {
         private readonly long _userId = currentUserService.GetUserId();
-        private readonly DateTime _sysdate = DateTime.UtcNow;
+
         public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken, int? currentStep = null)
         {
+            var now = DateTime.UtcNow;
+
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
             offer.PurchasePrice = request.PurchasePrice;
@@ -31,83 +36,184 @@ namespace OpenRealtor.Application.Common.Services
             offer.PSSignDate = request.PSSignDate.ConvertStringToDatetime();
             offer.ClosingDate = request.ClosingDate.ConvertStringToDatetime();
             offer.DmlUserId = _userId;
-            offer.DmlDate = _sysdate;
+            offer.DmlDate = now;
             offer.DmlType = DmlTypeModel.Update;
             offer.CurrentStep = currentStep ?? 0;
 
             await context.OfferLogs.AddAsync(Offer.AddLog(offer), cancellationToken);
 
             return DefaultResponse.Successful();
-
         }
 
         public async Task<DefaultResponse> UpdateContingency(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
             if (request.ContingencyData != null)
             {
-                foreach (var item in offer.Contingencies)
+                if (offer.Contingencies != null && offer.Contingencies.Count > 0)
                 {
-                    if (item.TypeKey == ContingencyTypeKeyModel.Other)
+                    foreach (var item in offer.Contingencies)
                     {
-                        item.Address = request.ContingencyData.OtherContingency.Address;
-                        item.IsSelect = request.ContingencyData.OtherContingency.IsSelect;
-                    }
+                        switch (item.TypeKey)
+                        {
+                            case ContingencyTypeKeyModel.Other:
+                                item.Address = request.ContingencyData.OtherContingency.Address;
+                                item.IsSelect = request.ContingencyData.OtherContingency.IsSelect;
+                                break;
 
-                    if (item.TypeKey == ContingencyTypeKeyModel.LeadPaint)
-                    {
-                        item.IsSelect = request.ContingencyData.LeadPaint.IsSelect;
-                    }
+                            case ContingencyTypeKeyModel.LeadPaint:
+                                item.IsSelect = request.ContingencyData.LeadPaint.IsSelect;
+                                break;
 
-                    if (item.TypeKey == ContingencyTypeKeyModel.PEST)
-                    {
-                        item.FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime();
-                        item.ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime();
-                        item.IsSelect = request.ContingencyData.Pest.IsSelect;
-                    }
+                            case ContingencyTypeKeyModel.PEST:
+                                item.FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime();
+                                item.ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime();
+                                item.IsSelect = request.ContingencyData.Pest.IsSelect;
+                                break;
 
-                    if (item.TypeKey == ContingencyTypeKeyModel.Radon)
-                    {
-                        item.FromDate = request.ContingencyData.Radon.FromDate.ConvertStringToDatetime();
-                        item.ToDate = request.ContingencyData.Radon.ToDate.ConvertStringToDatetime();
-                        item.IsSelect = request.ContingencyData.Pest.IsSelect;
-                    }
-                    if (item.TypeKey == ContingencyTypeKeyModel.Inspection)
-                    {
-                        item.FromDate = request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime();
-                        item.ToDate = request.ContingencyData.Inspection.ToDate.ConvertStringToDatetime();
-                        item.IsSelect = request.ContingencyData.Inspection.IsSelect;
-                        item.DefectAllowance = request.ContingencyData.Inspection.DefectAllowance;
-                        item.IsDefectAllowance = request.ContingencyData.Inspection.IsDefectAllowance;
-                    }
+                            case ContingencyTypeKeyModel.Radon:
+                                item.FromDate = request.ContingencyData.Radon.FromDate.ConvertStringToDatetime();
+                                item.ToDate = request.ContingencyData.Radon.ToDate.ConvertStringToDatetime();
+                                item.IsSelect = request.ContingencyData.Radon.IsSelect; // düzeltildi
+                                break;
 
-                    if (item.TypeKey == ContingencyTypeKeyModel.Mortgage)
-                    {
-                        item.FromDate = request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime();
-                        item.ToDate = request.ContingencyData.Mortgage.ToDate.ConvertStringToDatetime();
-                        item.IsSelect = request.ContingencyData.Mortgage.IsSelect;
-                    }
+                            case ContingencyTypeKeyModel.Inspection:
+                                item.FromDate = request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime();
+                                item.ToDate = request.ContingencyData.Inspection.ToDate.ConvertStringToDatetime();
+                                item.IsSelect = request.ContingencyData.Inspection.IsSelect;
+                                item.DefectAllowance = request.ContingencyData.Inspection.DefectAllowance;
+                                item.IsDefectAllowance = request.ContingencyData.Inspection.IsDefectAllowance;
+                                break;
 
-                    if (item.TypeKey == ContingencyTypeKeyModel.PEST)
-                    {
-                        item.FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime();
-                        item.ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime();
-                        item.IsSelect = request.ContingencyData.Pest.IsSelect;
+                            case ContingencyTypeKeyModel.Mortgage:
+                                item.FromDate = request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime();
+                                item.ToDate = request.ContingencyData.Mortgage.ToDate.ConvertStringToDatetime();
+                                item.IsSelect = request.ContingencyData.Mortgage.IsSelect;
+                                break;
+                        }
                     }
                 }
+                else
+                {
+                    await AddContingency(new AddOfferCommand
+                    {
+                        ContingencyData = request.ContingencyData
+                    }, offer, cancellationToken);
+                }
             }
+
             await context.OfferContingencyLogs.AddRangeAsync(OfferContingency.AddLog(offer.Contingencies), cancellationToken);
 
             return DefaultResponse.Successful();
         }
 
+        public async Task<Domain.Entities.Offers.Offer> AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken)
+        {
+            var now = DateTime.UtcNow;
+            dto.Contingencies ??= new List<Domain.Entities.Offers.OfferContingency>();
+
+            if (request.ContingencyData != null)
+            {
+                if (request.ContingencyData.OtherContingency.IsSelect)
+                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
+                    {
+                        Address = request.ContingencyData.OtherContingency.Address,
+                        IsSelect = request.ContingencyData.OtherContingency.IsSelect,
+                        TypeKey = ContingencyTypeKeyModel.Other,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending,
+                        IsActive = true
+                    });
+
+                if (request.ContingencyData.LeadPaint.IsSelect)
+                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
+                    {
+                        IsSelect = request.ContingencyData.LeadPaint.IsSelect,
+                        TypeKey = ContingencyTypeKeyModel.LeadPaint,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending,
+                        IsActive = true
+                    });
+
+                if (request.ContingencyData.Pest.IsSelect)
+                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
+                    {
+                        IsSelect = request.ContingencyData.Pest.IsSelect,
+                        FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime(),
+                        ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime(),
+                        TypeKey = ContingencyTypeKeyModel.PEST,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending,
+                        IsActive = true
+                    });
+
+                if (request.ContingencyData.Radon.IsSelect)
+                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
+                    {
+                        IsSelect = request.ContingencyData.Radon.IsSelect,
+                        FromDate = request.ContingencyData.Radon.FromDate.ConvertStringToDatetime(),
+                        ToDate = request.ContingencyData.Radon.ToDate.ConvertStringToDatetime(),
+                        TypeKey = ContingencyTypeKeyModel.Radon,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending,
+                        IsActive = true
+                    });
+
+                if (request.ContingencyData.Inspection.IsSelect)
+                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
+                    {
+                        IsSelect = request.ContingencyData.Inspection.IsSelect,
+                        FromDate = request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime(),
+                        ToDate = request.ContingencyData.Inspection.ToDate.ConvertStringToDatetime(),
+                        DefectAllowance = request.ContingencyData.Inspection.DefectAllowance,
+                        IsDefectAllowance = request.ContingencyData.Inspection.IsDefectAllowance,
+                        TypeKey = ContingencyTypeKeyModel.Inspection,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending,
+                        IsActive = true
+                    });
+
+                if (request.ContingencyData.Mortgage.IsSelect)
+                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
+                    {
+                        IsSelect = request.ContingencyData.Mortgage.IsSelect,
+                        FromDate = request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime(),
+                        ToDate = request.ContingencyData.Mortgage.ToDate.ConvertStringToDatetime(),
+                        TypeKey = ContingencyTypeKeyModel.Mortgage,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        OfferId = dto.Id,
+                        StatusKey = OfferTaskStatusKeyModel.Pending,
+                        IsActive = true
+                    });
+            }
+
+            await context.OfferContingencies.AddRangeAsync(dto.Contingencies, cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
+
+            await context.OfferContingencyLogs.AddRangeAsync(OfferContingency.AddLog(dto.Contingencies), cancellationToken);
+            return dto;
+        }
+
         public async Task<DefaultResponse> UpdateEscalationClause(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
+            var now = DateTime.UtcNow;
+
             if (request.EscalationClause == null || !request.EscalationClause.IsSelect)
             {
                 if (offer.EscalationClause != null)
                 {
                     offer.EscalationClause.IsActive = false;
-                    offer.EscalationClause.DmlDate = _sysdate;
+                    offer.EscalationClause.DmlDate = now;
                     offer.EscalationClause.DmlType = DmlTypeModel.Update;
                     offer.EscalationClause.DmlUserId = _userId;
                 }
@@ -116,7 +222,7 @@ namespace OpenRealtor.Application.Common.Services
             {
                 if (offer.EscalationClause == null)
                 {
-                    offer.EscalationClause = new EscalationClause()
+                    offer.EscalationClause = new EscalationClause
                     {
                         OfferId = offer.Id,
                         IsActive = true,
@@ -128,7 +234,7 @@ namespace OpenRealtor.Application.Common.Services
                 {
                     offer.EscalationClause.IncrementAmount = request.EscalationClause.IncrementAmount;
                     offer.EscalationClause.MaximumOfferPrice = request.EscalationClause.MaximumOfferPrice;
-                    offer.EscalationClause.DmlDate = _sysdate;
+                    offer.EscalationClause.DmlDate = now;
                     offer.EscalationClause.DmlType = DmlTypeModel.Update;
                     offer.EscalationClause.DmlUserId = _userId;
                 }
@@ -142,7 +248,9 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task<DefaultResponse> UpdateBuyer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
-            if (offer.Buyer == null) offer.Buyer = new Buyer();
+            var now = DateTime.UtcNow;
+
+            offer.Buyer ??= new Buyer();
 
             offer.Buyer.FirstName = request.Buyer.FirstName;
             offer.Buyer.LastName = request.Buyer.LastName;
@@ -150,7 +258,7 @@ namespace OpenRealtor.Application.Common.Services
             offer.Buyer.Email = request.Buyer.Email;
             offer.Buyer.PhoneNumber = request.Buyer.PhoneNumber;
             offer.Buyer.DmlType = DmlTypeModel.Update;
-            offer.Buyer.DmlDate = DateTime.UtcNow;
+            offer.Buyer.DmlDate = now;
             offer.Buyer.DmlUserId = _userId;
 
             if (offer.Buyer.Id == 0)
@@ -163,54 +271,90 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task<DefaultResponse> UpdateDocument(Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
-            var checkTableIds = request.CheckDocuments != null ? request.CheckDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() : [];
-            var preApprovalTableIds = request.PreApprovalDocuments != null ? request.PreApprovalDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() : [];
+            // 1) Kalan tabloda var olan OfferDocument Id’leri (encrypted) topla
+            var checkTableIds = request.CheckDocuments?.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
+            var preApprovalTableIds = request.PreApprovalDocuments?.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
 
-            var allTableIds = checkTableIds
-                .Concat(preApprovalTableIds)
-                .ToList() ?? [];
+            var allTableIds = checkTableIds.Concat(preApprovalTableIds).ToList();
 
+            // 2) Tabloda olup request’te olmayanları pasifleştir
             await DeleteDocuments(allTableIds, offer.Id, cancellationToken);
 
+            // 3) Yeni upload edilen kullanıcı dokümanlarını oluştur (UserDocuments)
+            if (request.PreApprovalDocuments?.Count > 0)
+            {
+                foreach (var item in request.PreApprovalDocuments.Where(a => a.DocumentId.IsNullOrEmpty()))
+                {
+                    var added = await AddUserDocument(item.File, UserDocumentTypeKeyModel.PreApproval, item.ContentType, item.FileName, cancellationToken);
+                    item.DocumentId = EncryptDecryptHelper.Encrypt(added.Result);
+                }
+            }
+
+            if (request.CheckDocuments?.Count > 0)
+            {
+                foreach (var item in request.CheckDocuments.Where(a => a.DocumentId.IsNullOrEmpty()))
+                {
+                    var added = await AddUserDocument(item.File, UserDocumentTypeKeyModel.InitialDeposit, item.ContentType, item.FileName, cancellationToken);
+                    item.DocumentId = EncryptDecryptHelper.Encrypt(added.Result);
+                }
+            }
+
+            // 4) OfferDocuments’a ilişkilendir (yeni olanlar)
             if (request.PreApprovalDocuments != null)
-                await AddDocuments(request.PreApprovalDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.PreApproval, offer.Id, cancellationToken);
+            {
+                var ids = request.PreApprovalDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList();
+                await AddDocuments(ids, DocumentTypeKeyModel.PreApproval, offer.Id, cancellationToken);
+            }
 
             if (request.CheckDocuments != null)
-                await AddDocuments(request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
+            {
+                var ids = request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList();
+                await AddDocuments(ids, DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
+            }
 
             return DefaultResponse.Successful();
         }
 
         public async Task UpdatePdfAttachment(byte[] pdf, long offerId, CancellationToken cancellationToken)
         {
+            var now = DateTime.UtcNow;
+
             var data = await context.OfferDocuments
                 .Include(a => a.Document)
                 .FirstOrDefaultAsync(a => a.OfferId == offerId && a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument, cancellationToken);
+
             if (data == null)
             {
                 var userDocument = await AddPdfDocument(pdf, EncryptDecryptHelper.Encrypt(offerId), DocumentTypeKeyModel.BuyerPdfDocument, cancellationToken);
 
-                var doc = new Domain.Entities.Offers.OfferDocument()
+                var doc = new Domain.Entities.Offers.OfferDocument
                 {
                     OfferId = offerId,
                     UserDocumentId = userDocument.Result,
                     CreatedByUserId = _userId,
-                    CreatedDate = DateTime.Now,
+                    CreatedDate = now,
                     DmlType = DmlTypeModel.Insert,
-                    TypeKey = DocumentTypeKeyModel.BuyerPdfDocument
+                    TypeKey = DocumentTypeKeyModel.BuyerPdfDocument,
+                    IsActive = true
                 };
-                await context.OfferDocuments.AddAsync(doc, cancellationToken);
 
+                await context.OfferDocuments.AddAsync(doc, cancellationToken);
                 await context.SaveChangesAsync(cancellationToken);
 
                 data = doc;
-
             }
             else
             {
-                data.Document.File = pdf;
-                data.Document.DmlDate = DateTime.UtcNow;
-                data.DmlDate = DateTime.UtcNow;
+                if (data.Document != null)
+                {
+                    data.Document.File = pdf;
+                    data.Document.DmlDate = now;
+                }
+                data.DmlDate = now;
+                data.DmlType = DmlTypeModel.Update;
+                data.DmlUserId = _userId;
+
+                await context.SaveChangesAsync(cancellationToken);
             }
 
             await context.OfferDocumentLogs.AddAsync(OfferDocument.AddLog(data), cancellationToken);
@@ -218,14 +362,16 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task<DefaultResponse<long>> AddPdfDocument(byte[] file, string offerId, string typeKey, CancellationToken cancellationToken)
         {
-            var newDoc = new UserDocument()
+            var now = DateTime.UtcNow;
+
+            var newDoc = new UserDocument
             {
                 ContentType = "application/pdf",
                 CreatedByUserId = _userId,
                 File = file,
                 FileName = $"offer-{offerId}",
                 DocumentTypeKey = typeKey,
-                CreatedDate = DateTime.Now,
+                CreatedDate = now,
                 DmlType = DmlTypeModel.Insert,
                 IsActive = true,
                 UserId = _userId
@@ -236,6 +382,30 @@ namespace OpenRealtor.Application.Common.Services
 
             await context.UserDocumentLogs.AddAsync(UserDocument.AddLog(newDoc), cancellationToken);
 
+            return DefaultResponse<long>.Successful(newDoc.Id);
+        }
+
+        public async Task<DefaultResponse<long>> AddUserDocument(byte[] file, string typeKey, string contentTypeKey, string fileName, CancellationToken cancellationToken)
+        {
+            var now = DateTime.UtcNow;
+
+            var newDoc = new UserDocument
+            {
+                ContentType = contentTypeKey,
+                CreatedByUserId = _userId,
+                File = file,
+                FileName = fileName,
+                DocumentTypeKey = typeKey,
+                CreatedDate = now,
+                DmlType = DmlTypeModel.Insert,
+                IsActive = true,
+                UserId = _userId
+            };
+
+            await context.UserDocuments.AddAsync(newDoc, cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
+
+            await context.UserDocumentLogs.AddAsync(UserDocument.AddLog(newDoc), cancellationToken);
 
             return DefaultResponse<long>.Successful(newDoc.Id);
         }
@@ -244,7 +414,7 @@ namespace OpenRealtor.Application.Common.Services
         {
             if (request.Buyer.WillBuyWithSomeoneElse)
             {
-                if (offer.CoBuyer == null) offer.CoBuyer = new CoBuyer();
+                offer.CoBuyer ??= new CoBuyer();
 
                 offer.CoBuyer.Address = request.CoBuyer.Address;
                 offer.CoBuyer.Email = request.CoBuyer.Email;
@@ -269,28 +439,40 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task DeleteDocuments(List<string> documentIds, long offerId, CancellationToken cancellationToken)
         {
-            var list = await context.OfferDocuments
-                 .Where(a => !documentIds.Select(x => EncryptDecryptHelper.Decrypt(x)).Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
+            // documentIds: OfferDocument.Id (encrypted) listesi – tabloda bunlar dışındaki kayıtları pasifleştir.
+            var keepIds = documentIds
+                .Select(EncryptDecryptHelper.Decrypt)
+                .Where(x => x.HasValue)
+                .Select(x => x.Value)
+                .ToHashSet();
 
-            list.ForEach(a =>
+            var list = await context.OfferDocuments
+                .Where(a => a.OfferId == offerId && !keepIds.Contains(a.Id))
+                .ToListAsync(cancellationToken);
+
+            var now = DateTime.UtcNow;
+
+            foreach (var a in list)
             {
-                a.DmlDate = _sysdate;
+                a.DmlDate = now;
                 a.DmlType = DmlTypeModel.Delete;
                 a.DmlUserId = _userId;
                 a.IsActive = false;
-            });
+            }
 
+            await context.SaveChangesAsync(cancellationToken);
             await context.OfferDocumentLogs.AddRangeAsync(OfferDocument.AddLog(list), cancellationToken);
         }
 
         public List<long> GetNewDocumentIds(List<long> totalDocumentIds, string type, Offer offer)
         {
-            return totalDocumentIds.Where(a => !offer.Documents.Any(x => x.TypeKey == type && x.UserDocumentId == a)).Select(a => a).ToList();
+            return totalDocumentIds
+                .Where(a => !offer.Documents.Any(x => x.TypeKey == type && x.UserDocumentId == a))
+                .ToList();
         }
 
         public async Task<DefaultResponse> AddDocuments(List<UpsertUserDocumentModel> docs, string type, long offerId, CancellationToken cancellationToken)
         {
-
             if (docs != null && docs.Count > 0)
             {
                 await AddDocuments(docs.Select(a => a.DocumentId).ToList(), type, offerId, cancellationToken);
@@ -301,15 +483,18 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task AddDocuments(List<string> docIds, string type, long offerId, CancellationToken cancellationToken)
         {
-            var models = docIds.Select(a => new Domain.Entities.Offers.OfferDocument()
+            var now = DateTime.UtcNow;
+
+            var models = docIds.Select(a => new Domain.Entities.Offers.OfferDocument
             {
                 OfferId = offerId,
-                UserDocumentId = EncryptDecryptHelper.Decrypt(a).Value,
+                UserDocumentId = EncryptDecryptHelper.Decrypt(a).GetValueOrDefault(),
                 TypeKey = type,
                 CreatedByUserId = _userId,
-                CreatedDate = _sysdate,
+                CreatedDate = now,
                 IsActive = true,
-            });
+                DmlType = DmlTypeModel.Insert
+            }).ToList();
 
             await context.OfferDocuments.AddRangeAsync(models, cancellationToken);
             await context.SaveChangesAsync(cancellationToken);
@@ -317,36 +502,33 @@ namespace OpenRealtor.Application.Common.Services
             await context.OfferDocumentLogs.AddRangeAsync(OfferDocument.AddLog(models), cancellationToken);
         }
 
-
         public async Task AddPdfMail(SendMailQueryModel data, CancellationToken cancellationToken)
         {
             string template;
             string subject;
+
             switch (data.EmailType)
             {
                 case EmailTypeModel.PdfSender:
                     template = await mailService.GetPdfSenderEmailBody(data.Buyer.Name, cancellationToken);
-
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender, data.Date);
                     await mailService.SendMail(data.Buyer.Email, subject, template, data.Pdf);
                     break;
+
                 case EmailTypeModel.PdfReceive:
                     template = await mailService.GetPdfReceiveEmailBody(data.Buyer.Name, cancellationToken);
-
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, data.Date);
                     await mailService.SendMail(null, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.PdfCoBuyerNeedSign:
                     template = await mailService.GetPdfCoBuyerNeedSignEmailBody(data.CoBuyer.Name, data.OfferId, cancellationToken);
-
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Date);
                     await mailService.SendMail(data.CoBuyer.Email, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.CompletedPdfSender:
                     template = await mailService.GetCompletedPdfSenderEmailBody(data.CoBuyer.Name, cancellationToken);
-
                     subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender, data.Date);
                     await mailService.SendMail(data.Buyer.Email, subject, template, data.Pdf);
                     await mailService.SendMail(null, subject, template, data.Pdf);
@@ -354,15 +536,13 @@ namespace OpenRealtor.Application.Common.Services
 
                 case EmailTypeModel.PdfCoBuyerSender:
                     template = await mailService.GetPdfCoBuyerEmailBody(data.CoBuyer.Name, cancellationToken);
-
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerSender, data.Date);
                     await mailService.SendMail(data.CoBuyer.Email, subject, template, data.Pdf);
                     break;
+
                 default:
                     break;
             }
-
         }
-
     }
 }

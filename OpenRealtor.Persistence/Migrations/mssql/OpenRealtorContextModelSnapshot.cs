@@ -659,6 +659,19 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         },
                         new
                         {
+                            Id = new Guid("487391d9-be0a-4a19-ad0c-6ec4c8f83a26"),
+                            DefinitionId = new Guid("853935ea-1555-4dc6-851f-25a7356a06a5"),
+                            Description = "Waiting for Co-buyer’s Signature",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "WCS",
+                            Order = (short)0,
+                            Value = "Waiting for Co-buyer’s Signature"
+                        },
+                        new
+                        {
                             Id = new Guid("4bda18f9-bcd4-48b8-a77b-2e4fb01bc81a"),
                             DefinitionId = new Guid("0025fc87-231c-4a59-9396-512147e44cb8"),
                             Description = "Mortgage",
@@ -1230,6 +1243,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasColumnType("NVARCHAR(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("HomeSearchPreferenceId");
 
                     b.HasIndex("OfferId")
                         .IsUnique()
@@ -3109,7 +3124,7 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.HomeSearchPreferences.HomeSearchPreference", "HomeSearchPreference")
                         .WithMany()
-                        .HasForeignKey("OfferId");
+                        .HasForeignKey("HomeSearchPreferenceId");
 
                     b.HasOne("OpenRealtor.Domain.Entities.Offers.Offer", "Offer")
                         .WithOne("ReferralSource")

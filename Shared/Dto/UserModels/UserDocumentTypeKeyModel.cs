@@ -10,5 +10,6 @@ namespace Shared.Dto.UsertModels
     {
         public const string PreApproval = "PreApproval";
         public const string InitialDeposit = "InitialDeposit";
+        public const string Others = "Others";
     }
 }

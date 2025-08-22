@@ -10,5 +10,8 @@ namespace OpenRealtor.Application.Common.Dto
     {
         public string Id { get; set; }
         public string DocumentId { get; set; }
+        public byte[] File { get; set; }
+        public string ContentType { get; set; }
+        public string FileName { get; set; }
     }
 }

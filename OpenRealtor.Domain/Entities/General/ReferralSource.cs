@@ -16,7 +16,7 @@ namespace OpenRealtor.Domain.Entities.General
         [ForeignKey("OfferId")]
         public Offer Offer { get; set; }
         public long? HomeSearchPreferenceId { get; set; }
-        [ForeignKey("OfferId")]
+        [ForeignKey("HomeSearchPreferenceId")]
         public HomeSearchPreference HomeSearchPreference { get; set; }
         public string SourceKey { get; set; }
         public string OtherText { get; set; }
