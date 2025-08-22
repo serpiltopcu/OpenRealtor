@@ -20,7 +20,7 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-            var list =  context.UserDocuments.AsNoTracking().Where(a => a.UserId == currentUserService.GetUserId() && (request.Type == null || a.DocumentTypeKey == request.Type));
+            var list =  context.UserDocuments.AsNoTracking().Where(a => a.UserId == currentUserService.GetUserId() &&  a.DocumentTypeKey == request.Type);
 
             var model = await list.Select(a => new GetListDto()
             {

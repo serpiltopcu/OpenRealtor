@@ -30,7 +30,7 @@ namespace OpenRealtor.Application.Common.Services
     {
         private readonly long _userId = currentUserService.GetUserId();
         private readonly DateTime _sysdate = DateTime.UtcNow;
-        public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken, int? currentStep = null )
+        public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken, int? currentStep = null)
         {
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
@@ -175,8 +175,8 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task<DefaultResponse> UpdateDocument(Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
-            var checkTableIds = request.CheckDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
-            var preApprovalTableIds = request.PreApprovalDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() ?? [];
+            var checkTableIds = request.CheckDocuments != null ? request.CheckDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() : [];
+            var preApprovalTableIds = request.PreApprovalDocuments != null ? request.PreApprovalDocuments.Where(a => !a.Id.IsNullOrEmpty()).Select(a => a.Id).ToList() : [];
 
             var allTableIds = checkTableIds
                 .Concat(preApprovalTableIds)
@@ -184,8 +184,11 @@ namespace OpenRealtor.Application.Common.Services
 
             await DeleteDocuments(allTableIds, offer.Id, cancellationToken);
 
-            await AddDocuments(request.PreApprovalDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.PreApproval, offer.Id, cancellationToken);
-            await AddDocuments(request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
+            if (request.PreApprovalDocuments != null)
+                await AddDocuments(request.PreApprovalDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.PreApproval, offer.Id, cancellationToken);
+
+            if (request.CheckDocuments != null)
+                await AddDocuments(request.CheckDocuments.Where(a => a.Id.IsNullOrEmpty()).Select(a => a.DocumentId).ToList(), DocumentTypeKeyModel.CheckDocument, offer.Id, cancellationToken);
 
             return DefaultResponse.Successful();
         }
@@ -193,11 +196,11 @@ namespace OpenRealtor.Application.Common.Services
         public async Task UpdatePdfAttachment(byte[] pdf, long offerId, CancellationToken cancellationToken)
         {
             var data = await context.OfferDocuments
-                .Include(a=>a.Document)
-                .FirstOrDefaultAsync(a=>a.OfferId == offerId && a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument, cancellationToken);
+                .Include(a => a.Document)
+                .FirstOrDefaultAsync(a => a.OfferId == offerId && a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument, cancellationToken);
             if (data == null)
             {
-                var userDocument = await AddPdfDocument(pdf, EncryptDecryptHelper.Encrypt(offerId), DocumentTypeKeyModel.BuyerPdfDocument,  cancellationToken);
+                var userDocument = await AddPdfDocument(pdf, EncryptDecryptHelper.Encrypt(offerId), DocumentTypeKeyModel.BuyerPdfDocument, cancellationToken);
 
                 var doc = new Domain.Entities.Offers.OfferDocument()
                 {
@@ -213,7 +216,7 @@ namespace OpenRealtor.Application.Common.Services
                 await context.SaveChangesAsync(cancellationToken);
 
                 data = doc;
-               
+
             }
             else
             {
@@ -279,7 +282,7 @@ namespace OpenRealtor.Application.Common.Services
         public async Task DeleteDocuments(List<string> documentIds, long offerId, CancellationToken cancellationToken)
         {
             var list = await context.OfferDocuments
-                 .Where(a => !documentIds.Select(x=>EncryptDecryptHelper.Decrypt(x)).Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
+                 .Where(a => !documentIds.Select(x => EncryptDecryptHelper.Decrypt(x)).Contains(a.Id) && a.OfferId == offerId).ToListAsync(cancellationToken);
 
             list.ForEach(a =>
             {
@@ -294,7 +297,7 @@ namespace OpenRealtor.Application.Common.Services
 
         public List<long> GetNewDocumentIds(List<long> totalDocumentIds, string type, Offer offer)
         {
-            return totalDocumentIds.Where(a => !offer.Documents.Any(x =>x.TypeKey == type &&  x.UserDocumentId == a)).Select(a => a).ToList();
+            return totalDocumentIds.Where(a => !offer.Documents.Any(x => x.TypeKey == type && x.UserDocumentId == a)).Select(a => a).ToList();
         }
 
         public async Task<DefaultResponse> AddDocuments(List<UpsertUserDocumentModel> docs, string type, long offerId, CancellationToken cancellationToken)
@@ -302,7 +305,7 @@ namespace OpenRealtor.Application.Common.Services
 
             if (docs != null && docs.Count > 0)
             {
-                await AddDocuments(docs.Select(a=>a.DocumentId).ToList(), type, offerId, cancellationToken);
+                await AddDocuments(docs.Select(a => a.DocumentId).ToList(), type, offerId, cancellationToken);
             }
 
             return DefaultResponse.Successful();
@@ -327,36 +330,36 @@ namespace OpenRealtor.Application.Common.Services
         }
 
 
-        public async Task AddPdfMail(SendMailQueryModel data,  CancellationToken cancellationToken)
+        public async Task AddPdfMail(SendMailQueryModel data, CancellationToken cancellationToken)
         {
             string template;
             string subject;
             switch (data.EmailType)
             {
                 case EmailTypeModel.PdfSender:
-                    template = await mailService.GetPdfSenderEmailBody( data.Buyer.Name, cancellationToken);
+                    template = await mailService.GetPdfSenderEmailBody(data.Buyer.Name, cancellationToken);
 
-                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender, data.Date);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfSender, data.Date);
                     await mailService.SendMail(data.Buyer.Email, subject, template, data.Pdf);
                     break;
                 case EmailTypeModel.PdfReceive:
                     template = await mailService.GetPdfReceiveEmailBody(data.Buyer.Name, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive,data.Date);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, data.Date);
                     await mailService.SendMail(null, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.PdfCoBuyerNeedSign:
                     template = await mailService.GetPdfCoBuyerNeedSignEmailBody(data.CoBuyer.Name, data.OfferId, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign,data.Date);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Date);
                     await mailService.SendMail(data.CoBuyer.Email, subject, template, data.Pdf);
                     break;
 
                 case EmailTypeModel.CompletedPdfSender:
                     template = await mailService.GetCompletedPdfSenderEmailBody(data.CoBuyer.Name, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender,data.Date);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender, data.Date);
                     await mailService.SendMail(data.Buyer.Email, subject, template, data.Pdf);
                     await mailService.SendMail(null, subject, template, data.Pdf);
                     break;
@@ -364,13 +367,13 @@ namespace OpenRealtor.Application.Common.Services
                 case EmailTypeModel.PdfCoBuyerSender:
                     template = await mailService.GetPdfCoBuyerEmailBody(data.CoBuyer.Name, cancellationToken);
 
-                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerSender,data.Date);
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerSender, data.Date);
                     await mailService.SendMail(data.CoBuyer.Email, subject, template, data.Pdf);
                     break;
                 default:
                     break;
             }
-   
+
         }
 
     }
