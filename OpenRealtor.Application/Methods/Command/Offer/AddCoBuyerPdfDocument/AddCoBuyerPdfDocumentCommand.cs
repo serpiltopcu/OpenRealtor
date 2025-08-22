@@ -6,9 +6,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument
+namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
 {
-    public class AddPdfDocumentCommand : IRequest<DefaultResponse>
+    public class AddCoBuyerPdfDocumentCommand : IRequest<DefaultResponse>
     {
         public byte[] File { get; set; }
         public string OfferId { get; set; }

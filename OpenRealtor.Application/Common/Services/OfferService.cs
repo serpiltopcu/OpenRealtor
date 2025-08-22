@@ -1,28 +1,16 @@
-﻿using Azure.Core;
-using MediatR;
-using Microsoft.CodeAnalysis;
+﻿using Microsoft.CodeAnalysis;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
-using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
-using OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument;
-using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Dto.OfferModel;
-using Shared.Dto.UsertModels;
 using Shared.Helper;
 using Shared.Interfaces;
-using Shared.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Services
 {

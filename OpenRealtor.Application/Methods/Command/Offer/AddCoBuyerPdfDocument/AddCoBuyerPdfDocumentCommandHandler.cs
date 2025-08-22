@@ -11,24 +11,23 @@ using Shared.Dto.OfferModel;
 using Shared.Helper;
 using Shared.Interfaces;
 
-namespace OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument
+namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
 {
-    public class AddPdfDocumentCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<AddPdfDocumentCommand, DefaultResponse>
+    public class AddCoBuyerPdfDocumentCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<AddCoBuyerPdfDocumentCommand, DefaultResponse>
     {
         private readonly long _userId = currentUserService.GetUserId();
-        public async Task<DefaultResponse> Handle(AddPdfDocumentCommand request, CancellationToken cancellationToken)
+        public async Task<DefaultResponse> Handle(AddCoBuyerPdfDocumentCommand request, CancellationToken cancellationToken)
         {
             return await AddPdfDocumentHandle(request, cancellationToken);
         }
 
-        private async Task<DefaultResponse> AddPdfDocumentHandle(AddPdfDocumentCommand request, CancellationToken cancellationToken)
+        private async Task<DefaultResponse> AddPdfDocumentHandle(AddCoBuyerPdfDocumentCommand request, CancellationToken cancellationToken)
         {
             using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
 
             var offer = await context.Offers
                       .Include(a => a.Buyer)
                 .Include(a => a.CoBuyer)
-                .AsNoTracking()
                 .FirstOrDefaultAsync(a => a.Id == EncryptDecryptHelper.Decrypt(request.OfferId).Value, cancellationToken);
 
             if (offer == null)
@@ -39,6 +38,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument
             var data = await offerService.AddPdfDocument(request.File, request.OfferId, DocumentTypeKeyModel.CoBuyerPdfDocument, cancellationToken);
 
             await AddOfferDocument(data.Result, request.OfferId, request.TypeKey, cancellationToken);
+            await UpdateOfferStatus(offer, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
 
@@ -94,6 +94,16 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddPdfDocument
 
             await context.SaveChangesAsync(cancellationToken);
             await context.OfferDocumentLogs.AddAsync(OfferDocument.AddLog(doc), cancellationToken);
+        }
+        
+        private async Task UpdateOfferStatus(Domain.Entities.Offers.Offer offer, CancellationToken cancellationToken)
+        {
+            offer.StatusKey = OfferStatusKeyModel.Received;
+            offer.DmlType = DmlTypeModel.Update;
+            offer.DmlDate = DateTime.UtcNow;
+            offer.DmlUserId = _userId;
+
+           await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(offer), cancellationToken);
         }
     }
 }

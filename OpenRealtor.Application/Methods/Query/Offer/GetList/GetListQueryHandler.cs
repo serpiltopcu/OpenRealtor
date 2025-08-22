@@ -41,7 +41,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                 List = a.Offers.Select(b => new GetListInfoDto()
                 {
                     CreatedDate = b.CreatedDate.ConvertToSpecialFormat(),
-                    Id = EncryptDecryptHelper.Encrypt(a.Offers.FirstOrDefault().Id),
+                    Id = EncryptDecryptHelper.Encrypt(b.Id),
                     OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
                     Status = b.IsDraft ? GetStatus(OfferStatusKeyModel.Draft) : GetStatus(b.StatusKey),

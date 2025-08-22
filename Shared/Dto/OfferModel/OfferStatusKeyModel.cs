@@ -7,14 +7,18 @@ using System.Threading.Tasks;
 
 namespace Shared.Dto.OfferModel
 {
-    public  class OfferStatusKeyModel
+    public class OfferStatusKeyModel
     {
         /// <summary>
-        /// first step
+      /// first step
+      /// </summary>
+        public const string WaitingCoBuyerSignature = "WCS";
+        /// <summary>
+        /// second step: after co-buyer sign it will be update to this status automatically
         /// </summary>
         public const string Received = "RC";
         /// <summary>
-        /// second step: admin update to this status
+        /// third step: admin update to this status
         /// </summary>
         public const string Submitted = "S";
         public const string Accepted = "A";

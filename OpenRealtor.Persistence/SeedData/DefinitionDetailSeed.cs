@@ -524,6 +524,22 @@ public static class DefinitionDetailSeed
                     ),
                 DmlType = "I",
             },
+                 new DefinitionDetail()
+            {
+                Id = Guid.Parse("487391d9-be0a-4a19-ad0c-6ec4c8f83a26"),
+                DefinitionId = DefinitionKeyModel.OfferStatusKey,
+                Key = "WCS",
+                Value = "Waiting for Co-buyer’s Signature",
+                Description = "Waiting for Co-buyer’s Signature",
+                IsActive = true,
+                DmlUserId = 1,
+                DmlDate = DateTime.Parse(
+                    "01.02.2025 09:00:00",
+                    new CultureInfo("tr-TR"),
+                    DateTimeStyles.None
+                    ),
+                DmlType = "I",
+            },
             #endregion  
             #region DownPaymentTypeKey
                 new DefinitionDetail()
