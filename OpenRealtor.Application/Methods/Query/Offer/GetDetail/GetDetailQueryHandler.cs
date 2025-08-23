@@ -55,6 +55,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                 ClosingTime = offerDetail.ClosingTime,
                 PayOptionTypeKey = offerDetail.PayOptionTypeKey,
                 PurchasePrice = offerDetail.PurchasePrice,
+                StatusKey = offerDetail.StatusKey,
                 Buyer = offerDetail.Buyer!= null ? new OfferBuyerModel()
                 {
                     Address = offerDetail.Buyer.Address,

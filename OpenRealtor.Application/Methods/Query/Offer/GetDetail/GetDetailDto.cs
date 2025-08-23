@@ -30,6 +30,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
         public string ReferralSourceTypeKey { get; set; }
         public string ReferralOtherText { get; set; }
         public int CurrentStep { get; set; }
+        public string StatusKey { get; set; }
     }
 
     public class OfferBuyerModel : OfferBuyerInfo

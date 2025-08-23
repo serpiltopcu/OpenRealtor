@@ -50,7 +50,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
                     Email = offer.Buyer.Email
                 },
                 Pdf = request.File,
-                EmailType = EmailTypeModel.PdfSender
+                EmailType = EmailTypeModel.CompletedPdfSender
             }, cancellationToken);
 
             await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
@@ -62,16 +62,6 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
                 },
                 Pdf = request.File,
                 EmailType = EmailTypeModel.PdfCoBuyerSender
-            }, cancellationToken);
-
-            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
-            {
-                Buyer = new Common.Dto.SendMailInfoQueryModel
-                {
-                    Name = $"{offer.Buyer.FirstName} {offer.Buyer.LastName}"
-                },
-                Pdf = request.File,
-                EmailType = EmailTypeModel.PdfReceive,
             }, cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
