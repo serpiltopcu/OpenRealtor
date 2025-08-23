@@ -1,6 +1,7 @@
 ﻿using Azure;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.OfferModel;
@@ -9,7 +10,7 @@ using Shared.Interfaces;
 
 namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 {
-    public class GetListQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<GetListQuery, DefaultResponse<List<GetListDto>>>
+    public class GetListQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<GetListQuery, DefaultResponse<List<GetListDto>>>
     {
 
         public async Task<DefaultResponse<List<GetListDto>>> Handle(GetListQuery request, CancellationToken cancellationToken)
@@ -44,8 +45,8 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                     Id = EncryptDecryptHelper.Encrypt(b.Id),
                     OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
-                    Status = b.IsDraft ? GetStatus(OfferStatusKeyModel.Draft) : GetStatus(b.StatusKey),
-                    StatusKey = b.IsDraft ? OfferStatusKeyModel.Draft : b.StatusKey,
+                    Status = offerService.GetStatus(b.StatusKey),
+                    StatusKey = b.StatusKey,
                     IsDraft = b.IsDraft,
                     StatusReason = b.StatusReason,
                     IsCoBuyer = b.CoBuyer!= null && b.CoBuyer.Email == userInfo.Email
@@ -55,23 +56,6 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
             return DefaultResponse<List<GetListDto>>.Successful(model);
         }
 
-        private string GetStatus(string key)
-        {
-            switch (key)
-            {
-                case OfferStatusKeyModel.Received:
-                    return "Received";
-                case OfferStatusKeyModel.Accepted:
-                    return "Accepted";
-                case OfferStatusKeyModel.Submitted:
-                    return "Submitted";
-                case OfferStatusKeyModel.Rejected:
-                    return "Rejected";
-                case OfferStatusKeyModel.CounterOffer:
-                    return "Counter Offer";
-                default:
-                    return "Draft";
-            }
-        }
+       
     }
 }

@@ -27,6 +27,7 @@ namespace OpenRealtor.Application.Common.Interfaces
         Task<DefaultResponse<long>> AddPdfDocument(byte[] file, string offerId, string typeKey, CancellationToken cancellationToken);
         Task UpdatePdfAttachment(byte[] pdf, long offerId, CancellationToken cancellationToken);
         Task<Domain.Entities.Offers.Offer> AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken);
+        string GetStatus(string key);
 
     }
 }

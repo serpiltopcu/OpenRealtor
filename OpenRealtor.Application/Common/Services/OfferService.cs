@@ -1,4 +1,5 @@
 ﻿using Microsoft.CodeAnalysis;
+using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
@@ -249,20 +250,38 @@ namespace OpenRealtor.Application.Common.Services
         public async Task<DefaultResponse> UpdateBuyer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
             var now = DateTime.UtcNow;
+            if (offer.Buyer == null)
+            {
+                var buyer = new Buyer
+                {
+                    FirstName = request.Buyer.FirstName,
+                    LastName = request.Buyer.LastName,
+                    Address = request.Buyer.Address,
+                    Email = request.Buyer.Email,
+                    PhoneNumber = request.Buyer.PhoneNumber,
+                    CreatedByUserId = _userId,
+                    CreatedDate = now,
+                    DmlType = DmlTypeModel.Insert,
+                    OfferId = offer.Id,
+                    IsActive = true
+                };
 
-            offer.Buyer ??= new Buyer();
-
-            offer.Buyer.FirstName = request.Buyer.FirstName;
-            offer.Buyer.LastName = request.Buyer.LastName;
-            offer.Buyer.Address = request.Buyer.Address;
-            offer.Buyer.Email = request.Buyer.Email;
-            offer.Buyer.PhoneNumber = request.Buyer.PhoneNumber;
-            offer.Buyer.DmlType = DmlTypeModel.Update;
-            offer.Buyer.DmlDate = now;
-            offer.Buyer.DmlUserId = _userId;
-
-            if (offer.Buyer.Id == 0)
+                await context.Buyers.AddAsync(buyer, cancellationToken);
                 await context.SaveChangesAsync(cancellationToken);
+                offer.Buyer = buyer;
+            }
+            else
+            {
+                offer.Buyer.FirstName = request.Buyer.FirstName;
+                offer.Buyer.LastName = request.Buyer.LastName;
+                offer.Buyer.Address = request.Buyer.Address;
+                offer.Buyer.Email = request.Buyer.Email;
+                offer.Buyer.PhoneNumber = request.Buyer.PhoneNumber;
+                offer.Buyer.DmlType = DmlTypeModel.Update;
+                offer.Buyer.DmlDate = now;
+                offer.Buyer.DmlUserId = _userId;
+
+            }
 
             await context.BuyerLogs.AddAsync(Buyer.AddLog(offer.Buyer), cancellationToken);
 
@@ -414,15 +433,37 @@ namespace OpenRealtor.Application.Common.Services
         {
             if (request.Buyer.WillBuyWithSomeoneElse)
             {
-                offer.CoBuyer ??= new CoBuyer();
+                if (offer.CoBuyer == null)
+                {
+                    var coBuyer = new CoBuyer
+                    {
+                        FirstName = request.CoBuyer.FirstName,
+                        LastName = request.CoBuyer.LastName,
+                        Address = request.CoBuyer.Address,
+                        Email = request.CoBuyer.Email,
+                        PhoneNumber = request.CoBuyer.PhoneNumber,
+                        IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer,
+                        CreatedByUserId = _userId,
+                        CreatedDate = DateTime.UtcNow,
+                        DmlType = DmlTypeModel.Insert,
+                        OfferId = offer.Id,
+                        IsActive = true
+                    };
+                    await context.CoBuyers.AddAsync(coBuyer, cancellationToken);
+                    await context.SaveChangesAsync(cancellationToken);
+                    offer.CoBuyer = coBuyer;
+                }
+                else
+                {
+                    offer.CoBuyer.Address = request.CoBuyer.Address;
+                    offer.CoBuyer.Email = request.CoBuyer.Email;
+                    offer.CoBuyer.FirstName = request.CoBuyer.FirstName;
+                    offer.CoBuyer.LastName = request.CoBuyer.LastName;
+                    offer.CoBuyer.PhoneNumber = request.CoBuyer.PhoneNumber;
+                    offer.CoBuyer.IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer;
+                    offer.CoBuyer.IsActive = true;
+                }
 
-                offer.CoBuyer.Address = request.CoBuyer.Address;
-                offer.CoBuyer.Email = request.CoBuyer.Email;
-                offer.CoBuyer.FirstName = request.CoBuyer.FirstName;
-                offer.CoBuyer.LastName = request.CoBuyer.LastName;
-                offer.CoBuyer.PhoneNumber = request.CoBuyer.PhoneNumber;
-                offer.CoBuyer.IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer;
-                offer.CoBuyer.IsActive = true;
 
                 await context.CoBuyerLogs.AddAsync(CoBuyer.AddLog(offer.CoBuyer), cancellationToken);
             }
@@ -543,6 +584,22 @@ namespace OpenRealtor.Application.Common.Services
                 default:
                     break;
             }
+        }
+
+        public  string GetStatus(string key)
+        {
+            return key switch
+            {
+                OfferStatusKeyModel.Received => "Received",
+                OfferStatusKeyModel.Accepted => "Accepted",
+                OfferStatusKeyModel.AcceptedAsBackup => "Accepted As Backup",
+                OfferStatusKeyModel.Submitted => "Submitted",
+                OfferStatusKeyModel.Rejected => "Rejected",
+                OfferStatusKeyModel.CounterOffer => "Counter Offer",
+                OfferStatusKeyModel.WaitingCoBuyerSignature => "Waiting Co-Buyer Signature",
+                OfferStatusKeyModel.Draft => "Draft",
+                _ => "Draft",
+            };
         }
     }
 }

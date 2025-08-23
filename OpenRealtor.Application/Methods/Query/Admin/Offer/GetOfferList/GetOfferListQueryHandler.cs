@@ -16,7 +16,7 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList
 {
-    public class GetOfferListQueryHandler(IOpenRealtorContext context, IAdminService adminService) : IRequestHandler<GetOfferListQuery, DefaultResponse<List<GetOfferListDto>>>
+    public class GetOfferListQueryHandler(IOpenRealtorContext context, IAdminService adminService, IOfferService offerService) : IRequestHandler<GetOfferListQuery, DefaultResponse<List<GetOfferListDto>>>
     {
 
         public async Task<DefaultResponse<List<GetOfferListDto>>> Handle(GetOfferListQuery request, CancellationToken cancellationToken)
@@ -81,7 +81,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList
                     Id = b.Id,
                     OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
-                    Status =  GetStatus(b.StatusKey),
+                    Status =  offerService.GetStatus(b.StatusKey),
                     StatusKey =  b.StatusKey,
                     StatusReason = b.StatusReason,
                     HasCoBuyer = b.CoBuyer!= null && b.CoBuyer.IsActive,
@@ -93,17 +93,5 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList
             return DefaultResponse<List<GetOfferListDto>>.Successful(model);
         }
 
-        private string GetStatus(string key)
-        {
-            return key switch
-            {
-                OfferStatusKeyModel.Received => "Received",
-                OfferStatusKeyModel.Accepted => "Accepted",
-                OfferStatusKeyModel.Submitted => "Submitted",
-                OfferStatusKeyModel.Rejected => "Rejected",
-                OfferStatusKeyModel.CounterOffer => "Counter Offer",
-                _ => "Draft",
-            };
-        }
     }
 }
