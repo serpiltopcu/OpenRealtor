@@ -17,7 +17,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Admin.Offer.SendOfferEmail
 {
-    public class SendOfferEmailCommandHandler(IOpenRealtorContext context,  IAdminService adminService, IOfferService offerService) : IRequestHandler<SendOfferEmailCommand, DefaultResponse>
+    public class SendOfferEmailCommandHandler(IOpenRealtorContext context, IAdminService adminService, IOfferService offerService) : IRequestHandler<SendOfferEmailCommand, DefaultResponse>
     {
         public async Task<DefaultResponse> Handle(SendOfferEmailCommand request, CancellationToken cancellationToken)
         {
@@ -30,11 +30,11 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.SendOfferEmail
                 return DefaultResponse.Failure("YouAreNotAdmin");
 
             var offer = await context.Offers
-                .Include(a=>a.Buyer)
-                .Include(a=>a.CoBuyer)
-                .Include(a=>a.Documents)
-                .ThenInclude(a=>a.Document)
-                .FirstOrDefaultAsync(a=>a.Id ==request.OfferId, cancellationToken);
+                .Include(a => a.Buyer)
+                .Include(a => a.CoBuyer)
+                .Include(a => a.Documents)
+                .ThenInclude(a => a.Document)
+                .FirstOrDefaultAsync(a => a.Id == request.OfferId, cancellationToken);
 
             if (offer == null) return DefaultResponse.Failure("OfferIsNotFound");
 
@@ -53,7 +53,9 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.SendOfferEmail
                 EmailType = request.TypeKey,
                 Pdf = GetPdfByMailType(request.TypeKey, offer),
                 OfferId = EncryptDecryptHelper.Encrypt(request.OfferId),
-                Date = offer.DmlDate ?? offer.CreatedDate
+                Date = offer.DmlDate ?? offer.CreatedDate,
+                Address = offer.PropertyAddress,
+                AttachmentName = offerService.CreateAttachmentName(offer.Buyer.FirstName, offer.Buyer.LastName, offer.PropertyAddress)
             }, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);

@@ -11,6 +11,8 @@ using Shared.Dto.General;
 using Shared.Dto.OfferModel;
 using Shared.Helper;
 using Shared.Interfaces;
+using System;
+using System.Net.Mail;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -23,18 +25,16 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
         public async Task<DefaultResponse<string>> Handle(AddOfferCommand request, CancellationToken ct)
         {
-            // Transaction: tüm DB değişiklikleri tek commit ile
             await using var tx = await context.Database.BeginTransactionAsync(ct);
 
-            // 1) Var olan draft'ı bul (id/adres)
             var draftId = EncryptDecryptHelper.Decrypt(request.DraftId);
             var offer = await CheckHasAndGetDraftOffer(request.PropertyAddress, draftId, ct);
 
-            // 2) Yoksa oluştur (tek nokta)
             if (offer == null)
                 offer = await AddOffer(request, ct);
 
-            // 3) Ortak güncellemeler (draft veya submit)
+            string attachmentName = null;
+
             var upsert = MapToUpsert(request);
 
             await offerService.UpdateOffer(offer, upsert, ct, request.IsDraft ? request.CurrentStep : 0);
@@ -56,72 +56,64 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             if (!upsert.ReferralSourceTypeKey.IsNullOrEmpty())
                 await AddReferrerSource(offer.Id, upsert.ReferralSourceTypeKey, upsert.ReferralOtherText, ct);
 
-            // 4) Finalize (draft değilse statüleri ata)
             if (!request.IsDraft)
             {
+                attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName, request.Buyer.LastName, request.PropertyAddress);
+
                 offer.IsDraft = false;
                 offer.StatusKey = upsert.Buyer?.WillBuyWithSomeoneElse == true
                     ? OfferStatusKeyModel.WaitingCoBuyerSignature
                     : OfferStatusKeyModel.Received;
+
+                await offerService.UpdatePdfAttachment(request.PdfAttachment, offer.Id, DocumentTypeKeyModel.BuyerPdfDocument, attachmentName, ct);
             }
 
             await context.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
 
-            // 5) Yan etkiler (email) — COMMIT SONRASI
             if (!request.IsDraft)
             {
                 try
                 {
-                    // Buyer'a PDF (sender)
-                    await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
-                    {
-                        Buyer = new Common.Dto.SendMailInfoQueryModel
-                        {
-                            Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}",
-                            Email = request.Buyer.Email
-                        },
-                        Pdf = request.PdfAttachment,
-                        EmailType = EmailTypeModel.PdfSender,
-                        Date = DateTime.UtcNow
-                    }, ct);
-
-                    // Co-buyer imzası gerekiyorsa
                     if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
                     {
-                        await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
-                        {
-                            CoBuyer = new Common.Dto.SendMailInfoQueryModel
-                            {
-                                Name = $"{request.CoBuyer.FirstName} {request.CoBuyer.LastName}",
-                                Email = request.CoBuyer.Email
-                            },
-                            Pdf = request.PdfAttachment,
-                            EmailType = EmailTypeModel.PdfCoBuyerNeedSign,
-                            OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
-                            Date = DateTime.UtcNow
-                        }, ct);
+                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, attachmentName, offer, request, ct);
                     }
+                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer, attachmentName, offer, request, ct);
+                    
 
-                    // İç alıcı/office kopyası (receive)
-                    await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
-                    {
-                        Buyer = new Common.Dto.SendMailInfoQueryModel
-                        {
-                            Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}"
-                        },
-                        Pdf = request.PdfAttachment,
-                        EmailType = EmailTypeModel.PdfReceive,
-                        Date = DateTime.UtcNow
-                    }, ct);
+                    await SendMailInfoQueryModel(EmailTypeModel.PdfReceive, attachmentName, offer, request, ct);
                 }
                 catch
                 {
-                    // Burada loglayabilirsin. DB commit tamamlandı, e-mail hatası süreci bozmasın.
+
                 }
             }
 
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(offer.Id));
+        }
+
+        private async Task SendMailInfoQueryModel(string emailType, string attachmentName, Domain.Entities.Offers.Offer offer, AddOfferCommand request, CancellationToken ct)
+        {
+            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
+            {
+                CoBuyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{request.CoBuyer?.FirstName} {request.CoBuyer?.LastName}",
+                    Email = request.CoBuyer?.Email
+                },
+                AttachmentName = attachmentName,
+                Address = offer.PropertyAddress,
+                Pdf = request.PdfAttachment,
+                EmailType = emailType,
+                OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
+                Date = DateTime.UtcNow,
+                Buyer = new Common.Dto.SendMailInfoQueryModel
+                {
+                    Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}",
+                    Email = request.Buyer.Email
+                },
+            }, ct);
         }
 
         /// <summary>
@@ -230,7 +222,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                     OfferId = dto.Id
                 };
 
-                _ = await UpdateUserInfo(request.Buyer, ct);
+                _ = await offerService.UpdateUserInfo(request.Buyer, ct);
             }
 
             if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
@@ -263,15 +255,6 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             }
 
             return dto;
-        }
-
-        private async Task<DefaultResponse> UpdateUserInfo(UpdateOfferBuyerModel info, CancellationToken ct)
-        {
-            var userInfo = await context.Users.FirstAsync(a => a.Id == currentUserService.GetUserId(), ct);
-            userInfo.Address = info.Address;
-            userInfo.Name = info.FirstName;
-            userInfo.LastName = info.LastName;
-            return DefaultResponse.Successful();
         }
 
         private async Task<DefaultResponse<string>> AddReferrerSource(long offerId, string referrerSource, string otherText, CancellationToken ct)

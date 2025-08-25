@@ -46,7 +46,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
                 string template = await mailService.GetForgotPasswordEmailBody($"{checkUser.Name} {checkUser.LastName}", code, cancellationToken);
                 string subject = mailService.GetSubjectTitle(EmailTypeModel.ForgotPassword);
 
-                await mailService.SendMail(checkUser.Email, subject, template);
+                await mailService.SendMail([checkUser.Email], subject, template);
             }
          
             await context.SaveChangesAsync(cancellationToken);

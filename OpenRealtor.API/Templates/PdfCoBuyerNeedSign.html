@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html>
 <head>
     <style>
@@ -28,12 +28,35 @@
 <body>
     <div class="container">
         <div class="box">
-            <h2>Hello {{FullName}},</h2>
-            <p>You have been added as a co-buyer to an offer. Please review and sign the document.</p>
-            <p>You can log in to the system for more details.</p>
+            <h2>Hi {{FullName}},</h2>
             <p>
-                <a class="btn" href="{{link}}">Go to the Dashboard</a>
+                You’ve been added as a <b>co-buyer</b> on the home offer for <b>{{Address}}</b>.
             </p>
+            <br />
+            <p>To move forward, your signature is required.</p>
+            <p>
+                The offer can’t be sent to the seller until both buyers have signed.
+            </p>
+            <br />
+            <p>
+                Please click the link below to securely review and sign the offer:
+            </p>
+            <p>
+                <a href="{{link}}">
+                    🔗 Click Here to Sign the Offer
+                </a>
+            </p>
+            <br />
+            <p>
+                If you have any questions or need help, just reply to this email. We’re here to help.
+            </p>
+            <br />
+            <p>
+                Thanks for using <b>Opentrue</b> — we’re excited to help you take the next step!
+            </p>
+            <br />
+            <p><b>Warmly,</b></p>
+            <p><b>The Opentrue Team</b></p>
             <hr />
             <p style="font-size: 12px; color: gray;">This is an automated email. Please do not reply.</p>
         </div>

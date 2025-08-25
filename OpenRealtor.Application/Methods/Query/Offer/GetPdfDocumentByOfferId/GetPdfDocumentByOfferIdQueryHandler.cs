@@ -34,6 +34,9 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetPdfDocumentByOfferId
 
             var pdf = offerInfo.Documents.Where(a => a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument || a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument).ToList();
 
+            if (pdf.Count == 0)
+                return DefaultResponse<GetPdfDocumentByOfferIdDto>.Failure("PdfIsNotFound");
+
             return DefaultResponse<GetPdfDocumentByOfferIdDto>.Successful(new GetPdfDocumentByOfferIdDto()
             {
                 File = pdf.Count == 2 ? pdf.First(a=>a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument).Document.File : pdf.First().Document.File

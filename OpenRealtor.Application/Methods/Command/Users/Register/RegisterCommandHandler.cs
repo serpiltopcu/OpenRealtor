@@ -13,7 +13,7 @@ using Shared.Interfaces;
 
 namespace OpenRealtor.Application.Methods.Command.Users.Register;
 
-public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService tokenService, IMailService mailService, IConfigSettingService configSettingService) : IRequestHandler<RegisterCommand, DefaultResponse<RegisterDto>>
+public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService tokenService, IMailService mailService) : IRequestHandler<RegisterCommand, DefaultResponse<RegisterDto>>
 {
     public async Task<DefaultResponse<RegisterDto>> Handle(RegisterCommand request, CancellationToken cancellationToken)
     {
@@ -67,7 +67,7 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
             string template = await mailService.GetConfirmEmailBody(request.Name, code, cancellationToken);
             string subject = mailService.GetSubjectTitle(EmailTypeModel.ConfirmEmail);
 
-            await mailService.SendMail(request.Email, subject, template, null, newUser.Id);
+            await mailService.SendMail([request.Email], subject, template, null, null, newUser.Id);
         }
 
         var tokenDto = tokenService.CreateToken(newUser.Id.ToString(), newUser.Name);

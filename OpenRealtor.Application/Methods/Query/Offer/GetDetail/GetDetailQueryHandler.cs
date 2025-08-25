@@ -15,7 +15,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
 {
-    internal class GetDetailQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<GetDetailQuery, DefaultResponse<GetDetailDto>>
+    public class GetDetailQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<GetDetailQuery, DefaultResponse<GetDetailDto>>
     {
         public async Task<DefaultResponse<GetDetailDto>> Handle(GetDetailQuery request, CancellationToken cancellationToken)
         {
@@ -34,12 +34,15 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                 .Include(a => a.CoBuyer)
                 .Include(a => a.Buyer)
                 .Include(a => a.Documents)
-                .ThenInclude(a=>a.Document)
+                .ThenInclude(a => a.Document)
                 .Include(a => a.ReferralSource)
                 .AsSplitQuery()
                 .FirstOrDefaultAsync(a => a.Id == id.Value, cancellationToken);
             if (offerDetail == null)
                 return DefaultResponse<GetDetailDto>.Failure("OfferIsNotFound");
+
+            if (IsCoBuyer(offerDetail.CoBuyer?.Email))
+                return DefaultResponse<GetDetailDto>.Failure("YouAreNotAuthorizedToViewThisOffer");
 
             var dto = new GetDetailDto()
             {
@@ -56,7 +59,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                 PayOptionTypeKey = offerDetail.PayOptionTypeKey,
                 PurchasePrice = offerDetail.PurchasePrice,
                 StatusKey = offerDetail.StatusKey,
-                Buyer = offerDetail.Buyer!= null ? new OfferBuyerModel()
+                Buyer = offerDetail.Buyer != null ? new OfferBuyerModel()
                 {
                     Address = offerDetail.Buyer.Address,
                     Email = offerDetail.Buyer.Email,
@@ -92,6 +95,11 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
             dto = GetDocuments(offerDetail, dto);
 
             return DefaultResponse<GetDetailDto>.Successful(dto);
+        }
+
+        private bool IsCoBuyer(string coBuyerEmail)
+        {
+            return coBuyerEmail == context.Users.FirstOrDefault(a => a.Id == currentUserService.GetUserId())?.Email;
         }
 
         private GetDetailDto GetDocuments(Domain.Entities.Offers.Offer offerDetail, GetDetailDto model)

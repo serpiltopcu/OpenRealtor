@@ -5,12 +5,12 @@ using Shared.Interfaces;
 using System.Net;
 using System.Net.Mail;
 using System.Net.Mime;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Shared.Services
 {
     public class MailService(ICurrentUserService currentUserService, IConfigSettingService configSettingService, IOpenRealtorContext context) : IMailService
     {
-        private DateTime _sysdate;
         private string _error = null;
         public string GenerateOtp(int length = 6)
         {
@@ -18,12 +18,12 @@ namespace Shared.Services
             return string.Concat(Enumerable.Range(0, length).Select(_ => rng.Next(0, 10).ToString()));
         }
 
-        public async Task<DefaultResponse> SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId = null)
+        public async Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, string attachmentName = null, byte[] attachment = null, long? userId = null)
         {
             MailMessage message = new();
             try
             {
-                toEmail = toEmail ?? configSettingService.GetSenderEmail();
+                toEmails = toEmails ?? [configSettingService.GetSenderEmail()];
 
                 message = new MailMessage
                 {
@@ -32,14 +32,18 @@ namespace Shared.Services
                     Body = body,
                     IsBodyHtml = true
                 };
-                message.To.Add(toEmail ?? configSettingService.GetSenderEmail());
 
-                message.CC.Add(new MailAddress(configSettingService.GetSenderEmail()));
+                foreach (var email in toEmails)
+                {
+                    message.To.Add(email);
+                }
+
+                message.Bcc.Add(new MailAddress(configSettingService.GetSenderEmail()));
 
                 if (attachment != null)
                 {
                     var ms = new MemoryStream(attachment);
-                    var newAttachment = new Attachment(ms, $"Offer-{DateTime.Now:MM-dd-yyyy}.pdf", MediaTypeNames.Application.Pdf);
+                    var newAttachment = new Attachment(ms, attachmentName, MediaTypeNames.Application.Pdf);
                     message.Attachments.Add(newAttachment);
                 }
 
@@ -52,8 +56,6 @@ namespace Shared.Services
                     EnableSsl = true
                 };
 
-                _sysdate = DateTime.UtcNow;
-
                 await smtp.SendMailAsync(message);
 
             }
@@ -62,7 +64,7 @@ namespace Shared.Services
                 _error = ex.InnerException?.Message ?? ex.Message;
             }
 
-            AddEmailLog(message, _error == null, toEmail, _error);
+            AddEmailLog(message, _error == null, string.Join(", ", toEmails), _error);
 
             if (_error == null)
                 return DefaultResponse.Successful();
@@ -77,7 +79,7 @@ namespace Shared.Services
                 Body = mail.Body,
                 RecipientEmail = toEmail,
                 SenderEmail = configSettingService.GetSenderEmail(),
-                SentDate = _sysdate,
+                SentDate = DateTime.UtcNow,
                 DmlDate = DateTime.UtcNow,
                 DmlUserId = userId ?? currentUserService.GetUserId(),
                 DmlType = DmlTypeModel.Insert,
@@ -102,17 +104,20 @@ namespace Shared.Services
                 case "ConfirmEmail":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "ConfirmEmailTemplate.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
-                case "PdfSender":
-                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfSender.html");
+                case "ReceivedBuyer":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "ReceivedBuyer.html");
+                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
+                case "CompletedPdfSender":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "CompletedPdfSender.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 case "PdfCoBuyerNeedSign":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfCoBuyerNeedSign.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
-                case "PdfCoBuyerSender":
-                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfCoBuyerSender.html");
-                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 case "PdfReceive":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfReceive.html");
+                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
+                case "WaitingCoBuyerSignReceivedBuyer":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "WaitingCoBuyerSign-ReceivedBuyer.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 case "ForgotPassword":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "ForgotPasswordTemplate.html");
@@ -132,23 +137,7 @@ namespace Shared.Services
             return template;
         }
 
-        public async Task<string> GetPdfSenderEmailBody(string fullName, CancellationToken cancellationToken)
-        {
-            return await GetBasicEmailBody(fullName, EmailTypeModel.PdfSender, cancellationToken);
-        }
 
-        public async Task<string> GetPdfCoBuyerNeedSignEmailBody(string fullName, string offerId, CancellationToken cancellationToken)
-        {
-            string template = await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerNeedSign, cancellationToken);
-            template = template.Replace("{{Link}}", $"{configSettingService.GetBaseUrl()}/dashboard/offers/detail/{offerId}");
-            return template;
-        }
-
-        public async Task<string> GetCompletedPdfSenderEmailBody(string fullName, CancellationToken cancellationToken)
-        {
-            return await GetBasicEmailBody(fullName, EmailTypeModel.CompletedPdfSender, cancellationToken);
-
-        }
 
         private async Task<string> GetBasicEmailBody(string fullName, string type, CancellationToken cancellationToken)
         {
@@ -157,15 +146,33 @@ namespace Shared.Services
             return template;
         }
 
-        public async Task<string> GetPdfCoBuyerEmailBody(string fullName, CancellationToken cancellationToken)
+        // 1) GENEL AMAÇLI TEK METOD
+        public async Task<string> GetEmailBody(
+            string type,
+            CancellationToken ct,
+            IDictionary<string, string> tokens = null)
         {
-            return await GetBasicEmailBody(fullName, EmailTypeModel.PdfCoBuyerSender, cancellationToken);
-        }
+            var template = await GetTemplate(type, ct) ?? string.Empty;
 
-        public async Task<string> GetPdfReceiveEmailBody(string fullName, CancellationToken cancellationToken)
-        {
-            var template = await GetBasicEmailBody(fullName, EmailTypeModel.PdfReceive, cancellationToken);
-            template = template.Replace("{{Date}}", DateTime.Now.ToLongDateString());
+            var bag = new Dictionary<string, string>
+            {
+                ["FullName"] = null,
+                ["CoBuyerFullName"] = null,
+                ["Address"] = null,
+                ["Date"] = DateTime.UtcNow.ToLongDateString(),
+                ["Link"] = null,
+                ["ConfirmLink"] = null,
+                ["ResetLink"] = null,
+                ["OTP_CODE"] = null,
+                ["OfferId"] = null,
+            };
+
+            if (tokens != null)
+                foreach (var kv in tokens) bag[kv.Key] = kv.Value;
+
+            foreach (var kv in bag)
+                template = template.Replace("{{" + kv.Key + "}}", kv.Value ?? string.Empty);
+
             return template;
         }
 
@@ -183,25 +190,36 @@ namespace Shared.Services
             return template;
         }
 
-        public string GetSubjectTitle(string type, DateTime? date = null)
+        public string GetSubjectTitle(string type, string address = null, DateTime? date = null)
         {
+            string addStr = address.Substring(0, 10) ;
             return type switch
             {
-                "Otp" => "Your One-Time Verification Code",
-                "ForgotPassword" => "Forgot your password? Here’s the reset link",
-                "ConfirmEmail" => "Please confirm your email",
-                "PdfCoBuyerNeedSign" => "Please sign your offer document",
-                "PdfSender" => "📤 A New Offer Has Been Created – PDF Attached",
-                "CompletedPdfSender" => "📤 Cobuyer has signed your PDF – PDF Attached",
-                "PdfCoBuyerSender" => "Your Offer PDF Document is Ready – PDF Attached",
-                "PdfReceive" => $"A new Offer created  on {date.Value.ToLongDateString()}",
-                _ => "📧 Notification from Our System"
+                "Otp" => "Opentrue - Your One-Time Verification Code",
+                "ForgotPassword" => "Opentrue - Forgot your password? Here’s the reset link",
+                "ConfirmEmail" => "Opentrue - Please confirm your email",
+                "PdfCoBuyerNeedSign" => $"Opentrue - We Received Your Offer for {addStr}..",
+                "ReceivedBuyer" => $"Opentrue - We Received Your Offer for {addStr}..",
+                "WaitingCoBuyerSign-ReceivedBuyer" => $"Opentrue - Your Signature Is Needed to Complete the Offer for {addStr}..",
+                "CompletedPdfSender" => $"Opentrue - All Signatures Complete for {addStr}..",
+                "PdfReceive" => $"Opentrue - A new Offer created  on {date.Value.ToLongDateString()}",
+                _ => "Notification from Our System"
             };
         }
 
         public string GetConfirmActionLink(string code)
         {
             return $"{configSettingService.GetBaseUrl()}confirmemail?code={code}";
+        }
+
+        public string GetOfferDetailLink(string offerId)
+        {
+            return $"{configSettingService.GetBaseUrl()}/dashboard/offers/detail/{offerId}";
+        }
+
+        public string GetOfferPdfLink(string offerId)
+        {
+            return $"{configSettingService.GetBaseUrl()}/dashboard/offers/pdf/{offerId}";
         }
 
         public string GetResetLink(string code)

@@ -24,10 +24,12 @@ namespace OpenRealtor.Application.Common.Interfaces
         Task AddDocuments(List<string> docIds, string type, long offerId, CancellationToken cancellationToken);
         Task AddPdfMail(SendMailQueryModel data, CancellationToken cancellationToken);
         Task<DefaultResponse> UpdateDocument(Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken);
-        Task<DefaultResponse<long>> AddPdfDocument(byte[] file, string offerId, string typeKey, CancellationToken cancellationToken);
-        Task UpdatePdfAttachment(byte[] pdf, long offerId, CancellationToken cancellationToken);
+
+        Task UpdatePdfAttachment(byte[] pdf, long offerId, string type, string attachmentName, CancellationToken cancellationToken);
         Task<Domain.Entities.Offers.Offer> AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken);
         string GetStatus(string key);
+        string CreateAttachmentName(string firstName, string lastName, string address);
+        Task<DefaultResponse> UpdateUserInfo(dynamic info, CancellationToken ct);
 
     }
 }

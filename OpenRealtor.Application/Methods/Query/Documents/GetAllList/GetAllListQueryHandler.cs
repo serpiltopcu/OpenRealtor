@@ -53,7 +53,7 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetAllList
                 ContentType = a.ContentType,
                 FileName = a.FileName,
                 Type = MapDocumentType(a.DocumentTypeKey),
-                Date = a.CreatedDate.ConvertToSpecialFormat(),
+                Date = a.CreatedDate.ConvertToDateTimeFormat(),
             }).ToList();
 
             return DefaultResponse<List<GetAllListDto>>.Successful(model);

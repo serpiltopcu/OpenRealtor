@@ -34,7 +34,7 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetList
                 ContentType = a.ContentType,
                 FileName = a.FileName,
                 Type = a.DocumentTypeKey == UserDocumentTypeKeyModel.PreApproval ? "Pre-Approval" : "Initial-Deposit",
-                Date = a.CreatedDate.ConvertToSpecialFormat(),
+                Date = a.CreatedDate.ConvertToDateTimeFormat(),
             }).ToListAsync(cancellationToken);
 
             return DefaultResponse<List<GetListDto>>.Successful(model);

@@ -59,7 +59,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
             string template = await mailService.GetConfirmEmailBody($"{userInfo.Name} {userInfo.LastName}", code, cancellationToken);
             string subject = mailService.GetSubjectTitle(EmailTypeModel.ConfirmEmail);
 
-            await mailService.SendMail(userInfo.Email, subject, template);
+            await mailService.SendMail([userInfo.Email], subject, template);
             await context.SaveChangesAsync(cancellationToken);
 
             return DefaultResponse.Successful();

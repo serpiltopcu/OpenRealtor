@@ -43,13 +43,13 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStat
 
             GetDashboardStatsDto dto = new ()
             {
-                UserCount = context.Users.Count(),
-                ReceivedOfferCount = offerCounts.Received,
-                HomePreferenceCount = context.HomeSearchPreferences.Count(),
-                AcceptedOfferCount = offerCounts.Accepted,
-                SubmittedOfferCount = offerCounts.Submitted,
-                RejectOfferCount = offerCounts.Rejected,
-                TotalAcceptedOfferPrice = offerCounts.AcceptedTotalPrice,
+                UserCount = context.Users.Where(a => a.IsActive).Count(),
+                ReceivedOfferCount = offerCounts != null ? offerCounts.Received : 0,
+                HomePreferenceCount = context.HomeSearchPreferences.Where(a=>a.IsActive).Count(),
+                AcceptedOfferCount = offerCounts!= null ? offerCounts.Accepted : 0,
+                SubmittedOfferCount = offerCounts != null ? offerCounts.Submitted : 0,
+                RejectOfferCount = offerCounts != null ? offerCounts.Rejected : 0,
+                TotalAcceptedOfferPrice = offerCounts != null ? offerCounts.AcceptedTotalPrice : 0,
             };
 
             return DefaultResponse<GetDashboardStatsDto>.Successful(dto);

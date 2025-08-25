@@ -30,6 +30,16 @@ namespace Shared.Helper
             return date.ToString("dd MMM, yyyy", CultureInfo.InvariantCulture);
         }
 
+        /// <summary>
+        /// "M/d/yyyy h:mm tt"
+        /// </summary>
+        /// <param name="date"></param>
+        /// <returns></returns>
+        public static string ConvertToDateTimeFormat(this DateTime date)
+        {
+            return date.ToString("M/d/yyyy h:mm tt", CultureInfo.InvariantCulture);
+        }
+
         static string[] formats = { "M/d/yyyy", "MM/dd/yyyy",  "yyyy-MM-ddTHH:mm:ss.fffZ","yyyy-MM-ddTHH:mm:ssZ","yyyy-MM-ddTHH:mm:ss" };
 
         /// <summary>

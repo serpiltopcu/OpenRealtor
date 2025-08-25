@@ -35,10 +35,11 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
                 return DefaultResponse.Failure("Offer not found");
             }
 
-            var data = await offerService.AddPdfDocument(request.File, request.OfferId, DocumentTypeKeyModel.CoBuyerPdfDocument, cancellationToken);
-
-            await AddOfferDocument(data.Result, request.OfferId, request.TypeKey, cancellationToken);
             await UpdateOfferStatus(offer, cancellationToken);
+
+            string attachmentName = offerService.CreateAttachmentName(offer.Buyer.FirstName, offer.Buyer.LastName, offer.PropertyAddress);
+
+            await offerService.UpdatePdfAttachment(request.File, offer.Id, DocumentTypeKeyModel.CoBuyerPdfDocument, attachmentName, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
 
@@ -49,43 +50,22 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
                     Name = $"{offer.Buyer.FirstName} {offer.Buyer.LastName}",
                     Email = offer.Buyer.Email
                 },
-                Pdf = request.File,
-                EmailType = EmailTypeModel.CompletedPdfSender
-            }, cancellationToken);
-
-            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel()
-            {
                 CoBuyer = new Common.Dto.SendMailInfoQueryModel
                 {
                     Name = $"{offer.CoBuyer.FirstName} {offer.CoBuyer.LastName}",
                     Email = offer.CoBuyer.Email
                 },
+                Address = offer.PropertyAddress,
+                AttachmentName = attachmentName,
                 Pdf = request.File,
-                EmailType = EmailTypeModel.PdfCoBuyerSender
+                EmailType = EmailTypeModel.CompletedPdfSender,
+                 OfferId = request.OfferId
             }, cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
             return DefaultResponse.Successful();
         }
 
-        private async Task AddOfferDocument(long userDocId, string offerId, string type, CancellationToken cancellationToken)
-        {
-            var doc = new Domain.Entities.Offers.OfferDocument()
-            {
-                OfferId = EncryptDecryptHelper.Decrypt(offerId).Value,
-                UserDocumentId = userDocId,
-                CreatedByUserId = _userId,
-                CreatedDate = DateTime.Now,
-                DmlType = DmlTypeModel.Insert,
-                TypeKey = type,
-                IsActive = true
-            };
-            await context.OfferDocuments.AddAsync(doc, cancellationToken);
-
-            await context.SaveChangesAsync(cancellationToken);
-            await context.OfferDocumentLogs.AddAsync(OfferDocument.AddLog(doc), cancellationToken);
-        }
-        
         private async Task UpdateOfferStatus(Domain.Entities.Offers.Offer offer, CancellationToken cancellationToken)
         {
             offer.StatusKey = OfferStatusKeyModel.Received;

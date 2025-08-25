@@ -10,15 +10,16 @@ namespace Shared.Interfaces
     public interface IMailService
     {
         string GenerateOtp(int length = 6);
-        Task<DefaultResponse> SendMail(string toEmail, string subject, string body, byte[] attachment = null, long? userId = null);
-        string GetSubjectTitle(string type, DateTime? date = null);
+        Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, string attachmentName = null, byte[] attachment = null, long? userId = null);
+        string GetSubjectTitle(string type, string address = null, DateTime? date = null);
+        Task<string> GetEmailBody(
+            string type,
+            CancellationToken ct,
+            IDictionary<string, string> tokens = null);
         Task<string> GetConfirmEmailBody(string fullName, string code, CancellationToken cancellationToken);
         Task<string> GetOtpEmailBody(string otpCode, CancellationToken cancellationToken);
-        Task<string> GetPdfSenderEmailBody(string fullName, CancellationToken cancellationToken);
-        Task<string> GetPdfReceiveEmailBody(string fullName, CancellationToken cancellationToken);
         Task<string> GetForgotPasswordEmailBody(string fullName, string code, CancellationToken cancellationToken);
-        Task<string> GetPdfCoBuyerNeedSignEmailBody(string fullName, string offerId, CancellationToken cancellationToken);
-        Task<string> GetPdfCoBuyerEmailBody(string fullName, CancellationToken cancellationToken);
-        Task<string> GetCompletedPdfSenderEmailBody(string fullName, CancellationToken cancellationToken);
+        string GetOfferDetailLink(string offerId);
+        string GetOfferPdfLink(string offerId);
     }
 }
