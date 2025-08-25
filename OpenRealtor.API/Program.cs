@@ -175,6 +175,7 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseIpRateLimiting();
 app.MapControllers();
+app.MapFallbackToFile("/index.html");
 app.UseHttpsRedirection();
 
 app.Use(async (context, next) =>
