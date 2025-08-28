@@ -193,11 +193,9 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 OfferValidityTime = request.OfferValidityTime,
                 PayOptionTypeKey = request.PayOptionTypeKey,
                 PurchasePrice = request.PurchasePrice,
-                StatusKey = request.Buyer != null
-                    ? (request.Buyer.WillBuyWithSomeoneElse
+                StatusKey = request.IsDraft ? OfferStatusKeyModel.Draft : (request.Buyer.WillBuyWithSomeoneElse
                         ? OfferStatusKeyModel.WaitingCoBuyerSignature
-                        : OfferStatusKeyModel.Received)
-                    : OfferStatusKeyModel.Draft,
+                        : OfferStatusKeyModel.Received),
                 IsDraft = request.IsDraft,
                 CurrentStep = request.CurrentStep
             };
