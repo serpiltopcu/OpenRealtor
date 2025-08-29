@@ -58,7 +58,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
             if (!request.IsDraft)
             {
-                attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName, request.Buyer.LastName, request.PropertyAddress);
+                attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName+ " "+request.Buyer.LastName, request.PropertyAddress);
 
                 offer.IsDraft = false;
                 offer.StatusKey = upsert.Buyer?.WillBuyWithSomeoneElse == true
@@ -77,12 +77,12 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 {
                     if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
                     {
-                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, attachmentName, offer, request, ct);
+                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, offer, request, ct);
                     }
-                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer, attachmentName, offer, request, ct);
-                    
+                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer,  offer, request, ct);
 
-                    await SendMailInfoQueryModel(EmailTypeModel.PdfReceive, attachmentName, offer, request, ct);
+
+                    await SendMailInfoQueryModel(EmailTypeModel.PdfReceive,  offer, request, ct);
                 }
                 catch
                 {
@@ -93,18 +93,16 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(offer.Id));
         }
 
-        private async Task SendMailInfoQueryModel(string emailType, string attachmentName, Domain.Entities.Offers.Offer offer, AddOfferCommand request, CancellationToken ct)
+        private async Task SendMailInfoQueryModel(string emailType, Domain.Entities.Offers.Offer offer, AddOfferCommand request, CancellationToken ct)
         {
             await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
             {
-                CoBuyer = new Common.Dto.SendMailInfoQueryModel
+                CoBuyer = request.CoBuyer == null ? null : new Common.Dto.SendMailInfoQueryModel
                 {
                     Name = $"{request.CoBuyer?.FirstName} {request.CoBuyer?.LastName}",
                     Email = request.CoBuyer?.Email
-                },
-                AttachmentName = attachmentName,
+                },                
                 Address = offer.PropertyAddress,
-                Pdf = request.PdfAttachment,
                 EmailType = emailType,
                 OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
                 Date = DateTime.UtcNow,

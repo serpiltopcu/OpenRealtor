@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.User.SendSpecialMail
             if (request.Mail.IsNullOrEmpty())
                 request.Mail = userData.Email;
 
-            return await mailService.SendMail([request.Mail], request.Subject, request.Body, null, null, request.UserId);
+            return await mailService.SendMail([request.Mail], request.Subject, request.Body,  null, request.UserId);
         }
     }
 }

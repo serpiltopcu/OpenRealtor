@@ -51,28 +51,14 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.SendOfferEmail
                     Name = $"{offer.CoBuyer?.FirstName} {offer.CoBuyer?.LastName}"
                 },
                 EmailType = request.TypeKey,
-                Pdf = GetPdfByMailType(request.TypeKey, offer),
                 OfferId = EncryptDecryptHelper.Encrypt(request.OfferId),
                 Date = offer.DmlDate ?? offer.CreatedDate,
                 Address = offer.PropertyAddress,
-                AttachmentName = offerService.CreateAttachmentName(offer.Buyer.FirstName, offer.Buyer.LastName, offer.PropertyAddress)
             }, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
 
             return DefaultResponse.Successful();
-        }
-
-        private byte[] GetPdfByMailType(string type, Domain.Entities.Offers.Offer offer)
-        {
-            switch (type)
-            {
-                case EmailTypeModel.CompletedPdfSender:
-                    return offer.Documents.FirstOrDefault(a => a.IsActive && a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument)?.Document?.File;
-                default:
-                    return offer.Documents.FirstOrDefault(a => a.IsActive && a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument)?.Document?.File;
-            }
-
         }
 
     }

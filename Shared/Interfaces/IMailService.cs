@@ -1,4 +1,5 @@
 ﻿using Shared.Dto;
+using Shared.Dto.General;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,7 +11,7 @@ namespace Shared.Interfaces
     public interface IMailService
     {
         string GenerateOtp(int length = 6);
-        Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, string attachmentName = null, byte[] attachment = null, long? userId = null);
+        Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, List<MailAttachmentInfoModel> files = null, long? userId = null);
         string GetSubjectTitle(string type, string address = null, DateTime? date = null);
         Task<string> GetEmailBody(
             string type,

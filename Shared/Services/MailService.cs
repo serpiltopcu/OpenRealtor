@@ -18,7 +18,7 @@ namespace Shared.Services
             return string.Concat(Enumerable.Range(0, length).Select(_ => rng.Next(0, 10).ToString()));
         }
 
-        public async Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, string attachmentName = null, byte[] attachment = null, long? userId = null)
+        public async Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, List<MailAttachmentInfoModel> files = null, long? userId = null)
         {
             MailMessage message = new();
             try
@@ -40,11 +40,14 @@ namespace Shared.Services
 
                 message.Bcc.Add(new MailAddress(configSettingService.GetSenderEmail()));
 
-                if (attachment != null)
+                if (files != null && files.Count>0)
                 {
-                    var ms = new MemoryStream(attachment);
-                    var newAttachment = new Attachment(ms, attachmentName, MediaTypeNames.Application.Pdf);
-                    message.Attachments.Add(newAttachment);
+                    foreach (var item in files)
+                    {
+                        var ms = new MemoryStream(item.File);
+                        var newAttachment = new Attachment(ms, item.Name, MediaTypeNames.Application.Pdf);
+                        message.Attachments.Add(newAttachment);
+                    }
                 }
 
                 using SmtpClient smtp = new("smtp.gmail.com", 587)
@@ -64,7 +67,7 @@ namespace Shared.Services
                 _error = ex.InnerException?.Message ?? ex.Message;
             }
 
-            AddEmailLog(message, _error == null, string.Join(", ", toEmails), _error);
+            AddEmailLog(message, _error == null, string.Join(", ", toEmails), _error, files);
 
             if (_error == null)
                 return DefaultResponse.Successful();
@@ -72,8 +75,14 @@ namespace Shared.Services
                 return DefaultResponse.FailureText(_error);
         }
 
-        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, long? userId = null)
+        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, List<MailAttachmentInfoModel> files, long? userId = null)
         {
+            string fileIds = null;
+
+            if(files != null)
+            {
+                fileIds = string.Join(", ", files.Select(a=>a.Id));
+            }
             context.EmailHistories.Add(new OpenRealtor.Domain.Entities.Users.EmailHistory()
             {
                 Body = mail.Body,
@@ -87,7 +96,8 @@ namespace Shared.Services
                 StatusKey = isSuccess ? "S" : "F",
                 ErrorMessage = exception,
                 Subject = mail.Subject,
-                IsActive = true
+                IsActive = true,
+                AttachmentIds = fileIds
             });
 
             context.SaveChanges();
@@ -192,7 +202,7 @@ namespace Shared.Services
 
         public string GetSubjectTitle(string type, string address = null, DateTime? date = null)
         {
-            string addStr = address.Substring(0, 10) ;
+            string addStr = address!= null ? address.Substring(0, 10)  : null;
             return type switch
             {
                 "Otp" => "Opentrue - Your One-Time Verification Code",

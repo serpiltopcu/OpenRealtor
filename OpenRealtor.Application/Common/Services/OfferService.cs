@@ -331,7 +331,7 @@ namespace OpenRealtor.Application.Common.Services
             return DefaultResponse.Successful();
         }
 
-        public async Task UpdatePdfAttachment(byte[] pdf, long offerId, string type,  string attachmentName, CancellationToken cancellationToken)
+        public async Task UpdatePdfAttachment(byte[] pdf, long offerId, string type, string attachmentName, CancellationToken cancellationToken)
         {
             var now = DateTime.UtcNow;
 
@@ -549,6 +549,27 @@ namespace OpenRealtor.Application.Common.Services
             string template;
             string subject;
 
+            long offerId = EncryptDecryptHelper.Decrypt(data.OfferId) ?? 0;
+            if (offerId == 0) return;
+
+            var attachments = await context.OfferDocuments
+                .Include(a => a.Document)
+                .AsNoTracking()
+                .Where(a => a.OfferId == offerId && a.IsActive && a.Document.IsActive)
+                .ToListAsync(cancellationToken);
+
+            var files = attachments
+                .Select(a => new MailAttachmentInfoModel
+                {
+                    File = a.Document.File,
+                    Name = (a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument || a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument) ? CreateAttachmentName(data.Buyer.Name, data.Address) : a.Document.FileName,
+                    Id = a.UserDocumentId,
+                    TypeKey = a.TypeKey
+                }).ToList();
+
+            if (files.Exists(f => f.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument))
+                files.RemoveAll(f => f.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument);
+
             switch (data.EmailType)
             {
                 case EmailTypeModel.ReceivedBuyer:
@@ -561,7 +582,7 @@ namespace OpenRealtor.Application.Common.Services
                                                ["Link"] = mailService.GetOfferDetailLink(data.OfferId)
                                            });
                     subject = mailService.GetSubjectTitle(EmailTypeModel.ReceivedBuyer, data.Address, data.Date);
-                    await mailService.SendMail([data.Buyer.Email], subject, template, data.AttachmentName, data.Pdf);
+                    await mailService.SendMail([data.Buyer.Email], subject, template, files);
                     break;
 
                 case EmailTypeModel.PdfReceive:
@@ -572,7 +593,7 @@ namespace OpenRealtor.Application.Common.Services
                                                ["FullName"] = data.Buyer.Name,
                                                ["Address"] = data.Address
                                            }); subject = mailService.GetSubjectTitle(EmailTypeModel.PdfReceive, data.Address, data.Date);
-                    await mailService.SendMail(null, subject, template, data.AttachmentName, data.Pdf);
+                    await mailService.SendMail(null, subject, template, files);
                     break;
 
                 case EmailTypeModel.WaitingCoBuyerSignReceivedBuyer:
@@ -585,7 +606,7 @@ namespace OpenRealtor.Application.Common.Services
                                               ["Link"] = mailService.GetOfferPdfLink(data.OfferId)
                                           });
                     subject = mailService.GetSubjectTitle(EmailTypeModel.WaitingCoBuyerSignReceivedBuyer, data.Address, data.Date);
-                    await mailService.SendMail([data.Buyer.Email], subject, template, data.AttachmentName, data.Pdf);
+                    await mailService.SendMail([data.Buyer.Email], subject, template, files);
                     break;
 
                 case EmailTypeModel.PdfCoBuyerNeedSign:
@@ -598,7 +619,7 @@ namespace OpenRealtor.Application.Common.Services
                                               ["Link"] = mailService.GetOfferDetailLink(data.OfferId)
                                           });
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Address, data.Date);
-                    await mailService.SendMail([data.CoBuyer.Email], subject, template, data.AttachmentName, data.Pdf);
+                    await mailService.SendMail([data.CoBuyer.Email], subject, template, files);
                     break;
 
                 case EmailTypeModel.CompletedPdfSender:
@@ -612,17 +633,17 @@ namespace OpenRealtor.Application.Common.Services
                                               ["Link"] = mailService.GetOfferDetailLink(data.OfferId)
                                           });
                     subject = mailService.GetSubjectTitle(EmailTypeModel.CompletedPdfSender, data.Address, data.Date);
-                    await mailService.SendMail([data.Buyer.Email, data.CoBuyer.Email], subject, template, data.AttachmentName, data.Pdf);
+                    await mailService.SendMail([data.Buyer.Email, data.CoBuyer.Email], subject, template, files);
                     break;
                 default:
                     break;
             }
         }
 
-        public string CreateAttachmentName(string firstName, string lastName, string address)
+        public string CreateAttachmentName(string fullName, string address)
         {
-            var namePart = firstName + (lastName != null ? $"_{lastName}" : "");
-            var addrPart = address.Substring(0, 6).Replace(" ", "_");
+            var namePart = fullName.Replace(" ", "_");
+            var addrPart = address[..Math.Min(15, address.Length)].Replace(" ", "_");
             var datePart = DateTime.UtcNow.ToString("yyyyMMdd");
             return $"{namePart}_{addrPart}_{datePart}.pdf";
         }

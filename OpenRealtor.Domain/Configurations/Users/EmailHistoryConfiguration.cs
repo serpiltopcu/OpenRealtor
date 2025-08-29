@@ -40,8 +40,8 @@ public class EmailHistoryConfiguration(string providerName) : BaseDmlEntityConfi
         builder.Property(e => e.SentDate)
              .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
 
-        builder.Property(e => e.AttachmentUrls)
-             .HasColumnType(HelperService.GetColumnType(HelperService.GetLongStringType(), providerName));
+        builder.Property(e => e.AttachmentIds)
+             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
 
 
     }

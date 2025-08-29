@@ -66,7 +66,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
 
             await offerService.UpdateDocument(offer, request, ct);
 
-            string attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName, request.Buyer.LastName, request.PropertyAddress);
+            string attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName + " " + request.Buyer.LastName, request.PropertyAddress);
 
             if (request.PdfAttachment != null && request.PdfAttachment.Length > 0)
                 await offerService.UpdatePdfAttachment(request.PdfAttachment, offer.Id, DocumentTypeKeyModel.BuyerPdfDocument, attachmentName, ct);
@@ -79,12 +79,11 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             {
                 if (request.PdfAttachment != null && request.PdfAttachment.Length > 0)
                 {
-
-                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer, attachmentName, offer, request, ct);
+                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer, offer, request, ct);
 
                     if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
                     {
-                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, attachmentName, offer, request, ct);
+                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, offer, request, ct);
                     }
                 }
             }
@@ -95,7 +94,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             return DefaultResponse.Successful();
         }
 
-        private async Task SendMailInfoQueryModel(string emailType, string attachmentName, Domain.Entities.Offers.Offer offer, UpsertOfferCommand request, CancellationToken ct)
+        private async Task SendMailInfoQueryModel(string emailType, Domain.Entities.Offers.Offer offer, UpsertOfferCommand request, CancellationToken ct)
         {
             await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
             {
@@ -104,9 +103,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
                     Name = $"{request.CoBuyer.FirstName} {request.CoBuyer.LastName}",
                     Email = request.CoBuyer.Email
                 },
-                AttachmentName = attachmentName,
                 Address = offer.PropertyAddress,
-                Pdf = request.PdfAttachment,
                 EmailType = emailType,
                 OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
                 Date = DateTime.UtcNow,

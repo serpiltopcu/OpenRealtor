@@ -37,7 +37,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
 
             await UpdateOfferStatus(offer, cancellationToken);
 
-            string attachmentName = offerService.CreateAttachmentName(offer.Buyer.FirstName, offer.Buyer.LastName, offer.PropertyAddress);
+            string attachmentName = offerService.CreateAttachmentName(offer.Buyer.FirstName + " " + offer.Buyer.LastName, offer.PropertyAddress);
 
             await offerService.UpdatePdfAttachment(request.File, offer.Id, DocumentTypeKeyModel.CoBuyerPdfDocument, attachmentName, cancellationToken);
 
@@ -56,10 +56,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
                     Email = offer.CoBuyer.Email
                 },
                 Address = offer.PropertyAddress,
-                AttachmentName = attachmentName,
-                Pdf = request.File,
                 EmailType = EmailTypeModel.CompletedPdfSender,
-                 OfferId = request.OfferId
+                OfferId = request.OfferId
             }, cancellationToken);
 
             await transaction.CommitAsync(cancellationToken);
@@ -73,7 +71,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
             offer.DmlDate = DateTime.UtcNow;
             offer.DmlUserId = _userId;
 
-           await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(offer), cancellationToken);
+            await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(offer), cancellationToken);
         }
     }
 }

@@ -10,8 +10,6 @@ namespace OpenRealtor.Application.Common.Dto
     {
         public string EmailType { get; set; }
         public string OfferId { get; set; }
-        public byte[] Pdf{ get; set; }
-        public string AttachmentName { get; set; }
         public DateTime Date { get; set; }
         public string Address { get; set; }
         public SendMailInfoQueryModel Buyer { get; set; }
@@ -24,5 +22,7 @@ namespace OpenRealtor.Application.Common.Dto
         public string Email { get; set; }
 
     }
+
+
 
 }

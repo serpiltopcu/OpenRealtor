@@ -2760,8 +2760,8 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<string>("AttachmentUrls")
-                        .HasColumnType("NVARCHAR(MAX)");
+                    b.Property<string>("AttachmentIds")
+                        .HasColumnType("NVARCHAR(300)");
 
                     b.Property<string>("Body")
                         .HasColumnType("NVARCHAR(MAX)");

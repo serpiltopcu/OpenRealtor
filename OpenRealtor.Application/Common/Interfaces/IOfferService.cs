@@ -28,7 +28,7 @@ namespace OpenRealtor.Application.Common.Interfaces
         Task UpdatePdfAttachment(byte[] pdf, long offerId, string type, string attachmentName, CancellationToken cancellationToken);
         Task<Domain.Entities.Offers.Offer> AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken);
         string GetStatus(string key);
-        string CreateAttachmentName(string firstName, string lastName, string address);
+        string CreateAttachmentName(string fullName, string address);
         Task<DefaultResponse> UpdateUserInfo(dynamic info, CancellationToken ct);
 
     }
