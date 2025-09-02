@@ -48,7 +48,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                 {
                     var clientId = configSettingService.GetFacebookClientId();
                     var clientSecret = configSettingService.GetFacebookClientSecret();
-                    var redirectUri = "https://victorious-grass-0ebc3dd0f.1.azurestaticapps.net/facebook-callback";
+                    var redirectUri = configSettingService.GetFacebookRedirectUri();
 
                     var tokenUrl = $"https://graph.facebook.com/v19.0/oauth/access_token" +
                                    $"?client_id={clientId}" +
@@ -61,6 +61,9 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                         Url = tokenUrl,
                     }, cancellationToken);
 
+                    if(tokenResponseModel == null)
+                        return DefaultResponse<LoginWithProviderDto>.Failure("Error");
+
                     var tokenResponse = JsonSerializer.Deserialize<FacebookTokenResponse>(tokenResponseModel);
 
                     if (tokenResponse?.access_token == null)
@@ -71,6 +74,9 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                     {
                         Url = userUrl
                     }, cancellationToken);
+
+                    if (userModel == null)
+                        return DefaultResponse<LoginWithProviderDto>.Failure("Error");
 
                     var user = JsonSerializer.Deserialize<FacebookLoginResponse>(userModel);
 

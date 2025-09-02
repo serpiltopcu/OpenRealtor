@@ -12,5 +12,6 @@ namespace Shared.Dto.General
         public byte[] File { get; set; }
         public string Name { get; set; }
         public string TypeKey { get; set; }
+        public string ContentTypeKey { get; set; }
     }
 }

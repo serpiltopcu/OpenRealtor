@@ -3,9 +3,10 @@ using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Net.Mail;
 using System.Net.Mime;
-using static System.Runtime.InteropServices.JavaScript.JSType;
+using System.Text.RegularExpressions;
 
 namespace Shared.Services
 {
@@ -27,7 +28,7 @@ namespace Shared.Services
 
                 message = new MailMessage
                 {
-                    From = new MailAddress("no-reply@opentrue.com", "Opentrue"),
+                    From = new MailAddress(configSettingService.GetSenderEmail(), "Opentrue"),
                     Subject = subject,
                     Body = body,
                     IsBodyHtml = true
@@ -39,14 +40,31 @@ namespace Shared.Services
                 }
 
                 message.Bcc.Add(new MailAddress(configSettingService.GetSenderEmail()));
-
-                if (files != null && files.Count>0)
+                if (files != null && files.Count > 0)
                 {
                     foreach (var item in files)
                     {
-                        var ms = new MemoryStream(item.File);
-                        var newAttachment = new Attachment(ms, item.Name, MediaTypeNames.Application.Pdf);
-                        message.Attachments.Add(newAttachment);
+                        byte[] bytes = item.File;
+
+                        if (bytes.Length == 0) continue; 
+
+                 
+                        var ext = Path.GetExtension(item.Name);
+                        var mediaType = MediaTypeFromExt(ext);
+
+                        var ms = new MemoryStream(bytes)
+                        {
+                            Position = 0
+                        };
+
+                        var ct = new ContentType(mediaType) { Name = item.Name };
+                        var att = new Attachment(ms, ct) { Name = item.Name };
+
+                        att.ContentDisposition.Inline = false;
+                        att.ContentDisposition.DispositionType = DispositionTypeNames.Attachment;
+                        att.ContentDisposition.FileName = item.Name;
+
+                        message.Attachments.Add(att);
                     }
                 }
 
@@ -73,6 +91,37 @@ namespace Shared.Services
                 return DefaultResponse.Successful();
             else
                 return DefaultResponse.FailureText(_error);
+        }
+
+        private static byte[] DecodeBase64Strict(string b64)
+        {
+            // data:image/png;base64,..... ise prefix’i at
+            var idx = b64.IndexOf(',');
+            if (idx > 0 && b64[..idx].Contains("base64", StringComparison.OrdinalIgnoreCase))
+                b64 = b64[(idx + 1)..];
+
+            // whitespace temizle + url-safe karakterleri düzelt + padding ekle
+            b64 = Regex.Replace(b64, @"\s+", "").Replace('-', '+').Replace('_', '/');
+            var mod = b64.Length % 4;
+            if (mod > 0) b64 = b64.PadRight(b64.Length + (4 - mod), '=');
+
+            return Convert.FromBase64String(b64);
+        }
+
+        private static string MediaTypeFromExt(string ext)
+        {
+            ext = ext?.ToLowerInvariant();
+            return ext switch
+            {
+                ".pdf" => MediaTypeNames.Application.Pdf,
+                ".jpg" or ".jpeg" => MediaTypeNames.Image.Jpeg,
+                ".png" => "image/png",
+                ".gif" => MediaTypeNames.Image.Gif,
+                ".bmp" => "image/bmp",
+                ".webp" => "image/webp",
+                ".tif" or ".tiff" => "image/tiff",
+                _ => "application/octet-stream"
+            };
         }
 
         private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, List<MailAttachmentInfoModel> files, long? userId = null)
@@ -202,7 +251,7 @@ namespace Shared.Services
 
         public string GetSubjectTitle(string type, string address = null, DateTime? date = null)
         {
-            string addStr = address!= null ? address.Substring(0, 10)  : null;
+            string addStr = !string.IsNullOrEmpty(address) ? address.Substring(0, Math.Min(address.Length, 10)) : null;
             return type switch
             {
                 "Otp" => "Opentrue - Your One-Time Verification Code",

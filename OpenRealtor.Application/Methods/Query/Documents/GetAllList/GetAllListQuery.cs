@@ -11,4 +11,5 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetAllList;
 
 public class GetAllListQuery:IRequest<DefaultResponse<List<GetAllListDto>>>
 {
+    public string Type { get; set; }
 }

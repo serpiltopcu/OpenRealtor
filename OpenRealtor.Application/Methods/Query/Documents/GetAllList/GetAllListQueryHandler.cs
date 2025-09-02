@@ -32,9 +32,9 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetAllList
         {
             var data = await context.UserDocuments.AsNoTracking()
                 .Where(a => a.UserId == currentUserService.GetUserId() &&
-                            (a.DocumentTypeKey == UserDocumentTypeKeyModel.InitialDeposit
-                             || a.DocumentTypeKey == UserDocumentTypeKeyModel.PreApproval
-                             || a.DocumentTypeKey == UserDocumentTypeKeyModel.Others))
+                            (request.Type == "all"
+                                ? (a.DocumentTypeKey == UserDocumentTypeKeyModel.InitialDeposit || a.DocumentTypeKey == UserDocumentTypeKeyModel.PreApproval || a.DocumentTypeKey == UserDocumentTypeKeyModel.Others)
+                                : a.DocumentTypeKey == request.Type))
                 .Select(a => new
                 {
                     a.Id,
