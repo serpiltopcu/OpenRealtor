@@ -1,11 +1,12 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
 using OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument;
+using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
 using OpenRealtor.Application.Methods.Command.Offer.AddPreparation;
 using OpenRealtor.Application.Methods.Command.Offer.DeleteOffer;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
 using OpenRealtor.Application.Methods.Command.Users.AddRating;
+using OpenRealtor.Application.Methods.Query.Offer.CheckFirstOffer;
 using OpenRealtor.Application.Methods.Query.Offer.CheckHasOfferPreparation;
 using OpenRealtor.Application.Methods.Query.Offer.GetDetail;
 using OpenRealtor.Application.Methods.Query.Offer.GetList;
@@ -103,5 +104,13 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> GetPdfDocumentByOfferId([FromQuery] GetPdfDocumentByOfferIdQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// CheckFirstOffer for user, it it return true, we show step 9 on offer page
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> CheckFirstOffer([FromQuery] CheckFirstOfferQuery query) => Ok(await Mediator.Send(query));
     }
 }

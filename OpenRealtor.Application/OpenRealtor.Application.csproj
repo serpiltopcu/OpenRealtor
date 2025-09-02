@@ -20,6 +20,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+	  <Folder Include="Methods\Command\ReferAFriend\" />
 	  <Folder Include="Methods\Query\Admin\SendEmail\SendEmail\" />
 	</ItemGroup>
 
