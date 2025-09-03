@@ -93,21 +93,6 @@ namespace Shared.Services
                 return DefaultResponse.FailureText(_error);
         }
 
-        private static byte[] DecodeBase64Strict(string b64)
-        {
-            // data:image/png;base64,..... ise prefix’i at
-            var idx = b64.IndexOf(',');
-            if (idx > 0 && b64[..idx].Contains("base64", StringComparison.OrdinalIgnoreCase))
-                b64 = b64[(idx + 1)..];
-
-            // whitespace temizle + url-safe karakterleri düzelt + padding ekle
-            b64 = Regex.Replace(b64, @"\s+", "").Replace('-', '+').Replace('_', '/');
-            var mod = b64.Length % 4;
-            if (mod > 0) b64 = b64.PadRight(b64.Length + (4 - mod), '=');
-
-            return Convert.FromBase64String(b64);
-        }
-
         private static string MediaTypeFromExt(string ext)
         {
             ext = ext?.ToLowerInvariant();
@@ -273,7 +258,8 @@ namespace Shared.Services
 
         public string GetOfferDetailLink(string offerId)
         {
-            return $"{configSettingService.GetBaseUrl()}/dashboard/offers/detail/{offerId}";
+        //    return $"{configSettingService.GetBaseUrl()}/dashboard/offers/detail/{offerId}";
+            return $"{configSettingService.GetBaseUrl()}/dashboard/offers";
         }
 
         public string GetOfferPdfLink(string offerId)

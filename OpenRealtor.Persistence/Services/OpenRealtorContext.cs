@@ -95,6 +95,10 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<CoBuyerLog> CoBuyerLogs { get; set; }
         public DbSet<OfferDocumentLog> OfferDocumentLogs { get; set; }
         #endregion
+
+        public DbSet<ReferAFriend> ReferAFriends { get; set; }
+
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
 
@@ -161,6 +165,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new UserDocumentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EmailValidationConfirmation(providerName));
             modelBuilder.ApplyConfiguration(new UserRatingConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new ReferAFriendConfiguration(providerName));
 
             #region Logs 
 

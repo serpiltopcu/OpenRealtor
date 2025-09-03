@@ -81,6 +81,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<UserDocumentLog> UserDocumentLogs { get; set; }
         DbSet<EscalationClauseLog> EscalationClauseLogs { get; set; }
         #endregion
+        DbSet<ReferAFriend> ReferAFriends { get; set; }
 
         Task<int> SaveChangesAsync(CancellationToken cancellationToken);
         DatabaseFacade Database { get; }

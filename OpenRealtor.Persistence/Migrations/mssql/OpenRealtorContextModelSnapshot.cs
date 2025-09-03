@@ -1195,6 +1195,45 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.ToTable("ContactRequests", (string)null);
                 });
 
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.General.ReferAFriend", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("CreatedByUserId")
+                        .HasColumnType("INT");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<string>("StatusKey")
+                        .HasColumnType("NVARCHAR(20)");
+
+                    b.Property<string>("TheirEmail")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(250)");
+
+                    b.Property<string>("TheirName")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(200)");
+
+                    b.Property<string>("YourEmail")
+                        .HasColumnType("NVARCHAR(250)");
+
+                    b.Property<string>("YourName")
+                        .IsRequired()
+                        .HasColumnType("NVARCHAR(200)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ReferAFriends", (string)null);
+                });
+
             modelBuilder.Entity("OpenRealtor.Domain.Entities.General.ReferralSource", b =>
                 {
                     b.Property<long>("Id")
