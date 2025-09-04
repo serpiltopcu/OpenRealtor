@@ -15,11 +15,11 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
     public class GetListInfoDto 
     {
         public string Id { get; set; }
-        public string Type { get; set; }
         public string TypeKey { get; set; }
         public string StatusKey { get; set; }
         public string Status { get; set; }
         public DateTime DueDate { get; set; }
         public string OfDays { get; set; }
+        public int Order { get; set; }
     }
 }

@@ -15,13 +15,18 @@ using Shared.Dto.UsertModels;
 using Shared.Helper;
 using Shared.Interfaces;
 using System;
+using System.Globalization;
 using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Services
 {
+
     public class OfferService(ICurrentUserService currentUserService, IOpenRealtorContext context, IMailService mailService) : IOfferService
     {
         private readonly long _userId = currentUserService.GetUserId();
+        string S(bool? b) => b.HasValue ? (b.Value ? "true" : "false") : null;
+        string S(decimal? d) => d.HasValue ? d.Value.ToString(CultureInfo.InvariantCulture) : null;
+
 
         public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken, int? currentStep = null)
         {
@@ -47,164 +52,319 @@ namespace OpenRealtor.Application.Common.Services
             return DefaultResponse.Successful();
         }
 
-        public async Task<DefaultResponse> UpdateContingency(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
+
+        public async Task<DefaultResponse> UpdateContingency(
+            Domain.Entities.Offers.Offer offer,
+            UpsertOfferCommandModel request,
+            CancellationToken cancellationToken)
         {
-            if (request.ContingencyData != null)
+            if (request.ContingencyData is null)
+                return DefaultResponse.Successful();
+
+            var now = DateTime.UtcNow;
+            offer.Contingencies ??= new List<Domain.Entities.Offers.OfferContingency>();
+
+            var touchedContingencies = new List<Domain.Entities.Offers.OfferContingency>();
+            var touchedDetails = new List<Domain.Entities.Offers.OfferContingencyDetail>();
+
+
+            async Task<Domain.Entities.Offers.OfferContingency> GetOrCreateAsync(string typeKey, bool? isSelect)
             {
-                if (offer.Contingencies != null && offer.Contingencies.Count > 0)
+                var oc = offer.Contingencies.FirstOrDefault(x => x.TypeKey == typeKey);
+                if (oc == null)
                 {
-                    foreach (var item in offer.Contingencies)
+                    oc = new Domain.Entities.Offers.OfferContingency
                     {
-                        switch (item.TypeKey)
-                        {
-                            case ContingencyTypeKeyModel.Other:
-                                item.Address = request.ContingencyData.OtherContingency.Address;
-                                item.IsSelect = request.ContingencyData.OtherContingency.IsSelect;
-                                break;
+                        OfferId = offer.Id,
+                        TypeKey = typeKey,
+                        IsSelect = isSelect ?? false,
+                        IsActive = true,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now
+                    };
+                    await context.OfferContingencies.AddAsync(oc, cancellationToken);
+                    await context.SaveChangesAsync(cancellationToken);
 
-                            case ContingencyTypeKeyModel.LeadPaint:
-                                item.IsSelect = request.ContingencyData.LeadPaint.IsSelect;
-                                break;
-
-                            case ContingencyTypeKeyModel.PEST:
-                                item.FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime();
-                                item.ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime();
-                                item.IsSelect = request.ContingencyData.Pest.IsSelect;
-                                break;
-
-                            case ContingencyTypeKeyModel.Radon:
-                                item.FromDate = request.ContingencyData.Radon.FromDate.ConvertStringToDatetime();
-                                item.ToDate = request.ContingencyData.Radon.ToDate.ConvertStringToDatetime();
-                                item.IsSelect = request.ContingencyData.Radon.IsSelect; // düzeltildi
-                                break;
-
-                            case ContingencyTypeKeyModel.Inspection:
-                                item.FromDate = request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime();
-                                item.ToDate = request.ContingencyData.Inspection.ToDate.ConvertStringToDatetime();
-                                item.IsSelect = request.ContingencyData.Inspection.IsSelect;
-                                item.DefectAllowance = request.ContingencyData.Inspection.DefectAllowance;
-                                item.IsDefectAllowance = request.ContingencyData.Inspection.IsDefectAllowance;
-                                break;
-
-                            case ContingencyTypeKeyModel.Mortgage:
-                                item.FromDate = request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime();
-                                item.ToDate = request.ContingencyData.Mortgage.ToDate.ConvertStringToDatetime();
-                                item.IsSelect = request.ContingencyData.Mortgage.IsSelect;
-                                break;
-                        }
-                    }
+                    offer.Contingencies.Add(oc);
                 }
-                else
+                else if (isSelect.HasValue)
                 {
-                    await AddContingency(new AddOfferCommand
+                    oc.IsSelect = isSelect.Value;
+                    oc.DmlUserId = _userId;
+                    oc.DmlDate = now;
+                }
+
+                touchedContingencies.Add(oc);
+                return oc;
+            }
+
+            async Task UpsertDetailAsync(long ocId, string key, string value, int order, DateTime? actionDate = null)
+            {
+                if (string.IsNullOrWhiteSpace(value))
+                    return;
+
+                var existing = await context.OfferContingencyDetails
+                    .Where(d => d.OfferContingencyId == ocId && d.ParameterTypeKey == key && d.IsActive)
+                    .OrderByDescending(d => d.CreatedDate)
+                    .FirstOrDefaultAsync(cancellationToken);
+
+                if (existing == null)
+                {
+                    var d = new Domain.Entities.Offers.OfferContingencyDetail
                     {
-                        ContingencyData = request.ContingencyData
-                    }, offer, cancellationToken);
+                        OfferContingencyId = ocId,
+                        ParameterTypeKey = key,
+                        ParameterValue = value,
+                        CreatedByUserId = _userId,
+                        CreatedDate = now,
+                        IsActive = true,
+                        StatusKey = OfferTaskStatusKeyModel.NotStarted,
+                        DmlType = DmlTypeModel.Insert,
+Order = order,  
+ActionDate = actionDate
+                    };
+                    await context.OfferContingencyDetails.AddAsync(d, cancellationToken);
+                    await context.SaveChangesAsync(cancellationToken);
+                    touchedDetails.Add(d);
+                }
+                else if (!string.Equals(existing.ParameterValue, value, StringComparison.Ordinal))
+                {
+                    existing.ParameterValue = value;
+                    existing.ActionDate = actionDate;
+                    existing.DmlUserId = _userId;
+                    existing.DmlDate = now;
+                    existing.DmlType = DmlTypeModel.Update;
+                    touchedDetails.Add(existing);
                 }
             }
 
-            await context.OfferContingencyLogs.AddRangeAsync(OfferContingency.AddLog(offer.Contingencies), cancellationToken);
+            async Task DeactivateDetailsIfNotSelectedAsync(long ocId, bool isSelect)
+            {
+                if (isSelect) return;
 
-            return DefaultResponse.Successful();
+                var actives = await context.OfferContingencyDetails
+                    .Where(d => d.OfferContingencyId == ocId && d.IsActive)
+                    .ToListAsync(cancellationToken);
+
+                foreach (var d in actives)
+                {
+                    d.IsActive = false;
+                    d.DmlUserId = _userId;
+                    d.DmlDate = now;
+                    d.DmlType = DmlTypeModel.Update;
+                    touchedDetails.Add(d);
+                }
+            }
+
+                if (request.ContingencyData.OtherContingency is not null && request.ContingencyData.OtherContingency.IsSelect)
+            {
+                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Other, request.ContingencyData.OtherContingency.IsSelect);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.Address,
+                        request.ContingencyData.OtherContingency.Address, 0);
+                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+                }
+
+                if (request.ContingencyData.LeadPaint is not null && request.ContingencyData.LeadPaint.IsSelect)
+            {
+                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.LeadPaint, request.ContingencyData.LeadPaint.IsSelect);
+                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+                }
+
+                if (request.ContingencyData.Pest is not null && request.ContingencyData.Pest.IsSelect)
+                {
+                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.PEST, request.ContingencyData.Pest.IsSelect);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Pest.FromDate, 4);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Pest.ToDate, 7, request.ContingencyData.Pest.FromDate.ConvertStringToDatetime());
+                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+                }
+
+                if (request.ContingencyData.Radon is not null && request.ContingencyData.Radon.IsSelect)
+                {
+                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Radon, request.ContingencyData.Radon.IsSelect);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Radon.FromDate, 5);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Radon.ToDate, 8, request.ContingencyData.Radon.FromDate.ConvertStringToDatetime());
+                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+                }
+
+                if (request.ContingencyData.Inspection is not null && request.ContingencyData.Inspection.IsSelect)
+                {
+                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Inspection, request.ContingencyData.Inspection.IsSelect);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Inspection.FromDate, 3);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Inspection.ToDate,6, request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime());
+
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.IsDefectAllowance, S(request.ContingencyData.Inspection.IsDefectAllowance), 0);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.DefectAllowance, S(request.ContingencyData.Inspection.DefectAllowance),0);
+                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+                }
+
+                if (request.ContingencyData.Mortgage is not null && request.ContingencyData.Mortgage.IsSelect)
+                {
+                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Mortgage, request.ContingencyData.Mortgage.IsSelect);
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Mortgage.FromDate, 11, ShiftBusinessDays(request.PSSignDate.ConvertStringToDatetime().Value, 1));
+                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Mortgage.ToDate, 12, ShiftBusinessDays(request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime().Value, 1));
+
+                await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+                }
+
+                await context.SaveChangesAsync(cancellationToken);
+
+                if (touchedContingencies.Count > 0)
+                    await context.OfferContingencyLogs.AddRangeAsync(
+                        OfferContingency.AddLog(touchedContingencies), cancellationToken);
+
+                if (touchedDetails.Count > 0)
+                    await context.OfferContingencyDetailLogs.AddRangeAsync(
+                        OfferContingencyDetail.AddLog(touchedDetails), cancellationToken);
+
+                await context.SaveChangesAsync(cancellationToken);
+
+                return DefaultResponse.Successful();
+         
         }
 
-        public async Task<Domain.Entities.Offers.Offer> AddContingency(AddOfferCommand request, Domain.Entities.Offers.Offer dto, CancellationToken cancellationToken)
+
+        public async Task<Domain.Entities.Offers.Offer> AddContingency(
+        AddOfferCommand request,
+        Domain.Entities.Offers.Offer dto,
+        CancellationToken cancellationToken)
         {
             var now = DateTime.UtcNow;
             dto.Contingencies ??= new List<Domain.Entities.Offers.OfferContingency>();
+            if (request.ContingencyData is null) return dto;
 
-            if (request.ContingencyData != null)
+            var contingenciesToAdd = new List<Domain.Entities.Offers.OfferContingency>();
+            var detailsToAdd = new List<Domain.Entities.Offers.OfferContingencyDetail>();
+
+            Domain.Entities.Offers.OfferContingency NewCont(bool isSelect, string typeKey) => new()
             {
-                if (request.ContingencyData.OtherContingency.IsSelect)
-                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
-                    {
-                        Address = request.ContingencyData.OtherContingency.Address,
-                        IsSelect = request.ContingencyData.OtherContingency.IsSelect,
-                        TypeKey = ContingencyTypeKeyModel.Other,
-                        CreatedByUserId = _userId,
-                        CreatedDate = now,
-                        OfferId = dto.Id,
-                        StatusKey = OfferTaskStatusKeyModel.Pending,
-                        IsActive = true
-                    });
+                IsSelect = isSelect,
+                TypeKey = typeKey,
+                CreatedByUserId = _userId,
+                CreatedDate = now,
+                OfferId = dto.Id,
+                IsActive = true
+            };
 
-                if (request.ContingencyData.LeadPaint.IsSelect)
-                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
-                    {
-                        IsSelect = request.ContingencyData.LeadPaint.IsSelect,
-                        TypeKey = ContingencyTypeKeyModel.LeadPaint,
-                        CreatedByUserId = _userId,
-                        CreatedDate = now,
-                        OfferId = dto.Id,
-                        StatusKey = OfferTaskStatusKeyModel.Pending,
-                        IsActive = true
-                    });
-
-                if (request.ContingencyData.Pest.IsSelect)
-                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
-                    {
-                        IsSelect = request.ContingencyData.Pest.IsSelect,
-                        FromDate = request.ContingencyData.Pest.FromDate.ConvertStringToDatetime(),
-                        ToDate = request.ContingencyData.Pest.ToDate.ConvertStringToDatetime(),
-                        TypeKey = ContingencyTypeKeyModel.PEST,
-                        CreatedByUserId = _userId,
-                        CreatedDate = now,
-                        OfferId = dto.Id,
-                        StatusKey = OfferTaskStatusKeyModel.Pending,
-                        IsActive = true
-                    });
-
-                if (request.ContingencyData.Radon.IsSelect)
-                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
-                    {
-                        IsSelect = request.ContingencyData.Radon.IsSelect,
-                        FromDate = request.ContingencyData.Radon.FromDate.ConvertStringToDatetime(),
-                        ToDate = request.ContingencyData.Radon.ToDate.ConvertStringToDatetime(),
-                        TypeKey = ContingencyTypeKeyModel.Radon,
-                        CreatedByUserId = _userId,
-                        CreatedDate = now,
-                        OfferId = dto.Id,
-                        StatusKey = OfferTaskStatusKeyModel.Pending,
-                        IsActive = true
-                    });
-
-                if (request.ContingencyData.Inspection.IsSelect)
-                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
-                    {
-                        IsSelect = request.ContingencyData.Inspection.IsSelect,
-                        FromDate = request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime(),
-                        ToDate = request.ContingencyData.Inspection.ToDate.ConvertStringToDatetime(),
-                        DefectAllowance = request.ContingencyData.Inspection.DefectAllowance,
-                        IsDefectAllowance = request.ContingencyData.Inspection.IsDefectAllowance,
-                        TypeKey = ContingencyTypeKeyModel.Inspection,
-                        CreatedByUserId = _userId,
-                        CreatedDate = now,
-                        OfferId = dto.Id,
-                        StatusKey = OfferTaskStatusKeyModel.Pending,
-                        IsActive = true
-                    });
-
-                if (request.ContingencyData.Mortgage.IsSelect)
-                    dto.Contingencies.Add(new Domain.Entities.Offers.OfferContingency
-                    {
-                        IsSelect = request.ContingencyData.Mortgage.IsSelect,
-                        FromDate = request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime(),
-                        ToDate = request.ContingencyData.Mortgage.ToDate.ConvertStringToDatetime(),
-                        TypeKey = ContingencyTypeKeyModel.Mortgage,
-                        CreatedByUserId = _userId,
-                        CreatedDate = now,
-                        OfferId = dto.Id,
-                        StatusKey = OfferTaskStatusKeyModel.Pending,
-                        IsActive = true
-                    });
+            void AddDetail(long ocId, string key, string val, int order, DateTime? actionDate = null)
+            {
+                if (string.IsNullOrWhiteSpace(val)) return;
+                detailsToAdd.Add(new Domain.Entities.Offers.OfferContingencyDetail
+                {
+                    OfferContingencyId = ocId,
+                    ParameterTypeKey = key,
+                    ParameterValue = val,
+                    CreatedByUserId = _userId,
+                    CreatedDate = now,
+                    IsActive = true,
+                    StatusKey = OfferTaskStatusKeyModel.NotStarted,
+                    DmlType = DmlTypeModel.Insert,
+                    Order = order,
+                    ActionDate = actionDate
+                });
             }
 
-            await context.OfferContingencies.AddRangeAsync(dto.Contingencies, cancellationToken);
+
+            if (request.ContingencyData.OtherContingency?.IsSelect == true)
+            {
+                var oc = NewCont(true, ContingencyTypeKeyModel.Other);
+                contingenciesToAdd.Add(oc);
+                dto.Contingencies.Add(oc);
+            }
+
+            if (request.ContingencyData.LeadPaint?.IsSelect == true)
+            {
+                var oc = NewCont(true, ContingencyTypeKeyModel.LeadPaint);
+                contingenciesToAdd.Add(oc);
+                dto.Contingencies.Add(oc);
+            }
+
+            if (request.ContingencyData.Pest?.IsSelect == true)
+            {
+                var oc = NewCont(true, ContingencyTypeKeyModel.PEST);
+                contingenciesToAdd.Add(oc);
+                dto.Contingencies.Add(oc);
+            }
+
+            if (request.ContingencyData.Radon?.IsSelect == true)
+            {
+                var oc = NewCont(true, ContingencyTypeKeyModel.Radon);
+                contingenciesToAdd.Add(oc);
+                dto.Contingencies.Add(oc);
+            }
+
+            if (request.ContingencyData.Inspection?.IsSelect == true)
+            {
+                var oc = NewCont(true, ContingencyTypeKeyModel.Inspection);
+                contingenciesToAdd.Add(oc);
+                dto.Contingencies.Add(oc);
+            }
+
+            if (request.ContingencyData.Mortgage?.IsSelect == true)
+            {
+                var oc = NewCont(true, ContingencyTypeKeyModel.Mortgage);
+                contingenciesToAdd.Add(oc);
+                dto.Contingencies.Add(oc);
+            }
+
+            if (contingenciesToAdd.Count > 0)
+            {
+                await context.OfferContingencies.AddRangeAsync(contingenciesToAdd, cancellationToken);
+                await context.SaveChangesAsync(cancellationToken);
+            }
+
+            if (request.ContingencyData.OtherContingency?.IsSelect == true)
+            {
+                var ocId = contingenciesToAdd.First(c => c.TypeKey == ContingencyTypeKeyModel.Other).Id;
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.Address, request.ContingencyData.OtherContingency.Address, 0);
+            }
+
+            if (request.ContingencyData.Pest?.IsSelect == true)
+            {
+                var ocId = contingenciesToAdd.First(c => c.TypeKey == ContingencyTypeKeyModel.PEST).Id;
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Pest.FromDate, 4);
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Pest.ToDate, 7, request.ContingencyData.Pest.FromDate.ConvertStringToDatetime());
+            }
+
+            if (request.ContingencyData.Radon?.IsSelect == true)
+            {
+                var ocId = contingenciesToAdd.First(c => c.TypeKey == ContingencyTypeKeyModel.Radon).Id;
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Radon.FromDate, 5);
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Radon.ToDate, 8, request.ContingencyData.Radon.FromDate.ConvertStringToDatetime());
+            }
+
+            if (request.ContingencyData.Inspection?.IsSelect == true)
+            {
+                var ocId = contingenciesToAdd.First(c => c.TypeKey == ContingencyTypeKeyModel.Inspection).Id;
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Inspection.FromDate, 3);
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Inspection.ToDate, 6, request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime());
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.IsDefectAllowance, S(request.ContingencyData.Inspection.IsDefectAllowance), 0);
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.DefectAllowance, S(request.ContingencyData.Inspection.DefectAllowance), 0);
+            }
+
+            if (request.ContingencyData.Mortgage?.IsSelect == true)
+            {
+                var ocId = contingenciesToAdd.First(c => c.TypeKey == ContingencyTypeKeyModel.Mortgage).Id;
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Mortgage.FromDate, 11, ShiftBusinessDays(request.PSSignDate.ConvertStringToDatetime().Value, 1));
+                AddDetail(ocId, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Mortgage.ToDate, 12, ShiftBusinessDays(request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime().Value, 1));
+            }
+
+            if (detailsToAdd.Count > 0)
+            {
+                await context.OfferContingencyDetails.AddRangeAsync(detailsToAdd, cancellationToken);
+                await context.SaveChangesAsync(cancellationToken);
+            }
+
+            if (contingenciesToAdd.Count > 0)
+                await context.OfferContingencyLogs.AddRangeAsync(OfferContingency.AddLog(contingenciesToAdd), cancellationToken);
+
+            if (detailsToAdd.Count > 0)
+                await context.OfferContingencyDetailLogs.AddRangeAsync(OfferContingencyDetail.AddLog(detailsToAdd), cancellationToken);
+
             await context.SaveChangesAsync(cancellationToken);
 
-            await context.OfferContingencyLogs.AddRangeAsync(OfferContingency.AddLog(dto.Contingencies), cancellationToken);
             return dto;
         }
+
 
         public async Task<DefaultResponse> UpdateEscalationClause(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
@@ -481,7 +641,6 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task DeleteDocuments(List<string> documentIds, long offerId, CancellationToken cancellationToken)
         {
-            // documentIds: OfferDocument.Id (encrypted) listesi – tabloda bunlar dışındaki kayıtları pasifleştir.
             var keepIds = documentIds
                 .Select(EncryptDecryptHelper.Decrypt)
                 .Where(x => x.HasValue)
@@ -671,6 +830,57 @@ namespace OpenRealtor.Application.Common.Services
             user.Name = info.FirstName;
             user.LastName = info.LastName;
             return DefaultResponse.Successful();
+        }
+
+
+        public string GetParam(OfferContingency oc, string key) =>
+     oc?.OfferContingencyDetails?
+       .Where(d => d.IsActive && d.ParameterTypeKey == key)
+       .OrderByDescending(d => d.CreatedDate)
+       .Select(d => d.ParameterValue)
+       .FirstOrDefault();
+
+        public DateTime? GetParamDate(OfferContingency oc, string key)
+        {
+            var s = GetParam(oc, key);
+            if (string.IsNullOrWhiteSpace(s)) return null;
+            if (DateTime.TryParseExact(s, "o", CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind, out var dt))
+                return dt;
+            if (DateTime.TryParse(s, CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeUniversal | DateTimeStyles.AdjustToUniversal, out dt))
+                return dt;
+            return null;
+        }
+
+        public decimal? GetParamDecimal(OfferContingency oc, string key)
+        {
+            var s = GetParam(oc, key);
+            if (string.IsNullOrWhiteSpace(s)) return null;
+            return decimal.TryParse(s, NumberStyles.Any, CultureInfo.InvariantCulture, out var val)
+                ? val : null;
+        }
+
+        public bool? GetParamBool(OfferContingency oc, string key)
+        {
+            var s = GetParam(oc, key);
+            if (string.IsNullOrWhiteSpace(s)) return null;
+            return bool.TryParse(s, out var b) ? b : null;
+        }
+
+        public DateTime ShiftBusinessDays(DateTime start, int deltaBusinessDays)
+        {
+            var date = start;
+            var step = Math.Sign(deltaBusinessDays);
+            var remaining = Math.Abs(deltaBusinessDays);
+
+            while (remaining > 0)
+            {
+                date = date.AddDays(step);
+                if (date.DayOfWeek is not DayOfWeek.Saturday and not DayOfWeek.Sunday)
+                    remaining--;
+            }
+            return date;
         }
     }
 }

@@ -30,6 +30,11 @@ namespace OpenRealtor.Application.Common.Interfaces
         string GetStatus(string key);
         string CreateAttachmentName(string fullName, string address);
         Task<DefaultResponse> UpdateUserInfo(dynamic info, CancellationToken ct);
+        string GetParam(OfferContingency oc, string key);
+        DateTime? GetParamDate(OfferContingency oc, string key);
+        decimal? GetParamDecimal(OfferContingency oc, string key);
+        bool? GetParamBool(OfferContingency oc, string key);
+        DateTime ShiftBusinessDays(DateTime start, int deltaBusinessDays);
 
     }
 }

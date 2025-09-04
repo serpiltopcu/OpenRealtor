@@ -69,6 +69,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<UserTokenLog> UserTokenLogs { get; set; }
         public DbSet<UserDocument> UserDocuments { get; set; }
         public DbSet<UserRating> UserRatings { get; set; }
+        public DbSet<OfferContingencyDetail> OfferContingencyDetails { get; set; }
 
         #region Logs
         // public DbSet<AgentLog> AgentLogs { get; set; }
@@ -94,6 +95,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<EscalationClauseLog> EscalationClauseLogs { get; set; }
         public DbSet<CoBuyerLog> CoBuyerLogs { get; set; }
         public DbSet<OfferDocumentLog> OfferDocumentLogs { get; set; }
+        public DbSet<OfferContingencyDetailLog> OfferContingencyDetailLogs { get; set; }
         #endregion
 
         public DbSet<ReferAFriend> ReferAFriends { get; set; }
@@ -166,6 +168,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new EmailValidationConfirmation(providerName));
             modelBuilder.ApplyConfiguration(new UserRatingConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new ReferAFriendConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferContingencyDetailConfiguration(providerName));
 
             #region Logs 
 
@@ -189,6 +192,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new BuyerLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserDocumentLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferDocumentLogConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new OfferContingencyDetailLogConfiguration(providerName));
             #endregion
 
             #region SeedData

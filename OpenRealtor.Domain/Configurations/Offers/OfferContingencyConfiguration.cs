@@ -22,23 +22,6 @@ namespace OpenRealtor.Domain.Configurations.Offers
 
             builder.Property(oc => oc.IsSelect).IsRequired();
 
-            builder.Property(oc => oc.Address)
-           .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(300), providerName));
-
-            builder.Property(oc => oc.FromDate)
-           .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
-
-            builder.Property(oc => oc.ToDate)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
-
-            builder.Property(oc => oc.DefectAllowance)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18,2), providerName));
-
-            builder.Property(oc => oc.IsDefectAllowance);
-
-            builder.Property(oc => oc.StatusKey)
-          .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));
-
         }
     }
 }

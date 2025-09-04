@@ -8,21 +8,21 @@ namespace Shared.Dto.OfferModel
 {
     public static class OfferTaskStatusKeyModel
     {
-        public const string Pending = "P";
+        public const string NotStarted = "NS";
         public const string InProgress = "IP";
-        public const string OnHold = "OH";
-        public const string Completed = "CMP";
-        public const string Cancelled = "CNC";
+        public const string Done = "D";
+        public const string Blocked = "B";
+        public const string Missed = "M";
 
         public static string GetStatusName(string code)
         {
             return code switch
             {
-                "P" => "Pending",
+                "NS" => "Not Started",
                 "IP" => "In Progress",
-                "OH" => "On Hold",
-                "CMD" => "Completed",
-                "CND" => "Cancelled",
+                "D" => "Done",
+                "B" => "Blocked",
+                "M" => "Missed",
                 _ => "Unknown"
             };
         }

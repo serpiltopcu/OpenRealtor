@@ -1,5 +1,7 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Application.Common.Services;
 using OpenRealtor.Application.Methods.Query.Offer.GetDetail;
 using OpenRealtor.Domain.Entities.Offers;
 using OpenRealtor.Domain.Interfaces;
@@ -15,7 +17,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
 {
-    public class GetDetailQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService) : IRequestHandler<GetDetailQuery, DefaultResponse<GetDetailDto>>
+    public class GetDetailQueryHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService) : IRequestHandler<GetDetailQuery, DefaultResponse<GetDetailDto>>
     {
         public async Task<DefaultResponse<GetDetailDto>> Handle(GetDetailQuery request, CancellationToken cancellationToken)
         {
@@ -30,6 +32,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
 
             var offerDetail = await context.Offers
                 .Include(a => a.Contingencies)
+                .ThenInclude(a => a.OfferContingencyDetails)
                 .Include(a => a.EscalationClause)
                 .Include(a => a.CoBuyer)
                 .Include(a => a.Buyer)
@@ -129,22 +132,22 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
             return model;
         }
 
-        private GetDetailDto GetContingencies(Domain.Entities.Offers.Offer offerDetail, GetDetailDto model)
+        private GetDetailDto GetContingencies(Domain.Entities.Offers.Offer offer, GetDetailDto model)
         {
-            var otherContingency = offerDetail.Contingencies.FirstOrDefault(a => a.TypeKey == ContingencyTypeKeyModel.Other);
-            var pestContingency = offerDetail.Contingencies.FirstOrDefault(a => a.TypeKey == ContingencyTypeKeyModel.PEST);
-            var leadPaintContingency = offerDetail.Contingencies.FirstOrDefault(a => a.TypeKey == ContingencyTypeKeyModel.LeadPaint);
-            var radonContingency = offerDetail.Contingencies.FirstOrDefault(a => a.TypeKey == ContingencyTypeKeyModel.Radon);
-            var inspectionContingency = offerDetail.Contingencies.FirstOrDefault(a => a.TypeKey == ContingencyTypeKeyModel.Inspection);
-            var mortgageContingency = offerDetail.Contingencies.FirstOrDefault(a => a.TypeKey == ContingencyTypeKeyModel.Mortgage);
+            var otherContingency = offer?.Contingencies?.FirstOrDefault(c => c.TypeKey == ContingencyTypeKeyModel.Other);
+            var leadPaintContingency = offer?.Contingencies?.FirstOrDefault(c => c.TypeKey == ContingencyTypeKeyModel.LeadPaint);
+            var pestContingency = offer?.Contingencies?.FirstOrDefault(c => c.TypeKey == ContingencyTypeKeyModel.PEST);
+            var radonContingency = offer?.Contingencies?.FirstOrDefault(c => c.TypeKey == ContingencyTypeKeyModel.Radon);
+            var inspectionContingency = offer?.Contingencies?.FirstOrDefault(c => c.TypeKey == ContingencyTypeKeyModel.Inspection);
+            var mortgageContingency = offer?.Contingencies?.FirstOrDefault(c => c.TypeKey == ContingencyTypeKeyModel.Mortgage);
 
             model.ContingencyData = new OfferContingencyModel();
 
             if (otherContingency != null)
-                model.ContingencyData.CustomContingency = new OfferOtherContingency()
+                model.ContingencyData.CustomContingency = new OfferOtherContingency
                 {
-                    Address = otherContingency.Address,
                     IsSelect = otherContingency.IsSelect,
+                    Address = offerService.GetParam(otherContingency, OfferContingencyParameterTypeKeyModel.Address)
                 };
 
             if (leadPaintContingency != null)
@@ -153,30 +156,30 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                     IsSelect = leadPaintContingency.IsSelect
                 };
 
-            if (radonContingency != null)
-                model.ContingencyData.Radon = new OfferContingencyInfoModel()
+            if (pestContingency != null)
+                model.ContingencyData.Pest = new OfferContingencyInfoModel
                 {
-                    IsSelect = radonContingency.IsSelect,
-                    FromDate = radonContingency.FromDate,
-                    ToDate = radonContingency.ToDate
+                    IsSelect = pestContingency.IsSelect,
+                    FromDate = offerService.GetParamDate(pestContingency, OfferContingencyParameterTypeKeyModel.FromDate),
+                    ToDate = offerService.GetParamDate(pestContingency, OfferContingencyParameterTypeKeyModel.ToDate)
                 };
 
             if (inspectionContingency != null)
-                model.ContingencyData.Inspection = new OfferInspectionContingency()
+                model.ContingencyData.Inspection = new OfferInspectionContingency
                 {
-                    ToDate = inspectionContingency.ToDate,
-                    IsDefectAllowance = inspectionContingency.IsDefectAllowance,
-                    DefectAllowance = inspectionContingency?.DefectAllowance,
-                    FromDate = inspectionContingency?.FromDate,
-                    IsSelect = inspectionContingency.IsSelect
+                    IsSelect = inspectionContingency.IsSelect,
+                    FromDate = offerService.GetParamDate(inspectionContingency, OfferContingencyParameterTypeKeyModel.FromDate),
+                    ToDate = offerService.GetParamDate(inspectionContingency, OfferContingencyParameterTypeKeyModel.ToDate),
+                    IsDefectAllowance = offerService.GetParamBool(inspectionContingency, OfferContingencyParameterTypeKeyModel.IsDefectAllowance),
+                    DefectAllowance = offerService.GetParamDecimal(inspectionContingency, OfferContingencyParameterTypeKeyModel.DefectAllowance)
                 };
 
             if (mortgageContingency != null)
-                model.ContingencyData.Mortgage = new OfferContingencyInfoModel()
+                model.ContingencyData.Mortgage = new OfferContingencyInfoModel
                 {
-                    FromDate = mortgageContingency.FromDate,
                     IsSelect = mortgageContingency.IsSelect,
-                    ToDate = mortgageContingency.ToDate
+                    FromDate = offerService.GetParamDate(mortgageContingency, OfferContingencyParameterTypeKeyModel.FromDate),
+                    ToDate = offerService.GetParamDate(mortgageContingency, OfferContingencyParameterTypeKeyModel.ToDate)
                 };
 
             return model;

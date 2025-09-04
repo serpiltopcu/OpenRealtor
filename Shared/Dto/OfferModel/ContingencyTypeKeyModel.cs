@@ -14,5 +14,6 @@ namespace Shared.Dto.OfferModel
         public const string PEST = "PEST";
         public const string Mortgage = "Mortgage";
         public const string Inspection = "Inspection";
+        public const string OtherData = "OtherData";
     }
 }

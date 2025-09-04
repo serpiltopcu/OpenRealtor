@@ -47,7 +47,33 @@ namespace Shared.Helper
         /// </summary>
         /// <param name="input"></param>
         /// <returns></returns>
-        public static DateTime? ConvertStringToDatetime(this string input) =>
-            DateTime.TryParseExact(input, formats, CultureInfo.InvariantCulture, DateTimeStyles.None,out DateTime dt) ? dt : null;
+        public static DateTime? ConvertStringToDatetime(this string? input)
+        {
+            if (string.IsNullOrWhiteSpace(input)) return null;
+
+            // 'o' → ISO 8601 round-trip (Z/+03:00 vs.), 0–7 kesir hanesi
+            if (DateTimeOffset.TryParseExact(
+                    input,
+                    new[] { "o", "yyyy-MM-dd'T'HH:mm:ss.FFFFFFFK" },
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.RoundtripKind,
+                    out var dto))
+            {
+                return dto.UtcDateTime; // UTC'ye normalize
+            }
+
+            // Tarih-only fallback’lar
+            if (DateTime.TryParseExact(
+                    input,
+                    new[] { "M/d/yyyy", "MM/dd/yyyy", "yyyy-MM-dd" },
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeLocal,
+                    out var d))
+            {
+                return d;
+            }
+
+            return null;
+        }
     }
 }

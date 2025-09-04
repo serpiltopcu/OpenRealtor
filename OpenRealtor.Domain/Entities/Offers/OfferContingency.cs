@@ -13,27 +13,21 @@ namespace OpenRealtor.Domain.Entities.Offers
         public Offer Offer { get; set; }
         public string TypeKey { get; set; }
         public bool IsSelect { get; set; }
-        public string Address { get; set; }
-        public DateTime? FromDate { get; set; }
-        public DateTime? ToDate { get; set; }
-        public decimal? DefectAllowance { get; set; }
-        public bool? IsDefectAllowance { get; set; }
-        public string StatusKey { get; set; }
+        public OfferContingency()
+        {
+            OfferContingencyDetails = new HashSet<OfferContingencyDetail>();
+        }
+
+        public ICollection<OfferContingencyDetail> OfferContingencyDetails { get; set; }
 
         public static OfferContingencyLog AddLog(OfferContingency arg) => new()
         {
-            StatusKey = arg.StatusKey,
-            Address = arg.Address,
-            FromDate = arg.FromDate,
-            ToDate = arg.ToDate,
             CreatedByUserId = arg.CreatedByUserId,
             CreatedDate = arg.CreatedDate,
-            DefectAllowance = arg.DefectAllowance,
             DmlDate = arg.DmlDate,
             DmlType = arg.DmlType,
             DmlUserId = arg.DmlUserId,
             IsActive = arg.IsActive,
-            IsDefectAllowance = arg.IsDefectAllowance,
             IsSelect = arg.IsSelect,
             LogDate = DateTime.UtcNow,
             OfferId = arg.OfferId,

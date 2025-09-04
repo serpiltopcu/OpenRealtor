@@ -55,6 +55,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<Message> Messages { get; set; }
         DbSet<MessageDetail> MessageDetails { get; set; }
         DbSet<UserTokenLog> UserTokenLogs { get; set; }
+        DbSet<OfferContingencyDetail> OfferContingencyDetails { get; set; }
 
         #region Logs
         //DbSet<AgentLog> AgentLogs { get; set; }
@@ -80,6 +81,7 @@ namespace OpenRealtor.Domain.Interfaces
         DbSet<HomeSearchPreferenceLog> HomeSearchPreferenceLogs { get; set; }
         DbSet<UserDocumentLog> UserDocumentLogs { get; set; }
         DbSet<EscalationClauseLog> EscalationClauseLogs { get; set; }
+        DbSet<OfferContingencyDetailLog> OfferContingencyDetailLogs { get; set; }
         #endregion
         DbSet<ReferAFriend> ReferAFriends { get; set; }
 

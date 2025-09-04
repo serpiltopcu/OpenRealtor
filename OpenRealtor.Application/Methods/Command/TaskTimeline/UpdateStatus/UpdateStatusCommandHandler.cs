@@ -20,7 +20,7 @@ namespace OpenRealtor.Application.Methods.Command.TaskTimeline.UpdateStatus
             if (id == null)
                 return DefaultResponse.Failure("TaskIsNotFound");
 
-            var task = await context.OfferContingencies.FindAsync([id], cancellationToken: cancellationToken);
+            var task = await context.OfferContingencyDetails.FindAsync([id], cancellationToken: cancellationToken);
 
             if (task == null) return DefaultResponse.Failure("TaskIsNotFound");
 
@@ -29,7 +29,7 @@ namespace OpenRealtor.Application.Methods.Command.TaskTimeline.UpdateStatus
             task.DmlType = DmlTypeModel.Update;
             task.DmlUserId = currentUserService.GetUserId();
 
-            await context.OfferContingencyLogs.AddAsync(Domain.Entities.Offers.OfferContingency.AddLog(task), cancellationToken);
+            await context.OfferContingencyDetailLogs.AddAsync(Domain.Entities.Offers.OfferContingencyDetail.AddLog(task), cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);
 

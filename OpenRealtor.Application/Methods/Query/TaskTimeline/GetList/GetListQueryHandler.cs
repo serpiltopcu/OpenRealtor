@@ -21,9 +21,10 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
             var userData = await context.Users.FirstOrDefaultAsync(a => a.Id == currentUserService.GetUserId(), cancellationToken);
 
             var dto = await context.OfferContingencies
+                .Include(a => a.OfferContingencyDetails)
                 .Include(a => a.Offer)
                 .AsNoTracking()
-                .Where(a =>( a.IsSelect && a.Offer.CreatedByUserId == currentUserService.GetUserId()  || (a.Offer.CoBuyer != null && a.Offer.CoBuyer.Email == userData.Email))&& (a.Offer.StatusKey == OfferStatusKeyModel.Accepted  ||  a.Offer.StatusKey == OfferStatusKeyModel.Submitted))
+                .Where(a => (a.IsSelect && a.Offer.CreatedByUserId == currentUserService.GetUserId() || (a.Offer.CoBuyer != null && a.Offer.CoBuyer.Email == userData.Email)) && (a.Offer.StatusKey == OfferStatusKeyModel.Accepted || a.Offer.StatusKey == OfferStatusKeyModel.Submitted))
                 .ToListAsync(cancellationToken);
 
             var groupList = dto.GroupBy(
@@ -39,9 +40,8 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
                     c.Id,
                     c.TypeKey,
                     c.OfferId,
-                    c.ToDate,
                     c.Offer,
-                    c.StatusKey
+                    c.OfferContingencyDetails
                 })
                 .ToList()
                  }).ToList();
@@ -50,17 +50,72 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
             {
                 Address = a.Contingencies.First().Offer.PropertyAddress,
                 OfferId = EncryptDecryptHelper.Encrypt(a.OfferId),
-                List = a.Contingencies.Where(x => x.ToDate != null).Select(x => new GetListInfoDto()
+                List = a.Contingencies
+        .SelectMany(c =>
+        {
+            if (c.TypeKey == ContingencyTypeKeyModel.OtherData)
+            {
+                return c.OfferContingencyDetails.Select(a => new GetListInfoDto
                 {
-                    Id = EncryptDecryptHelper.Encrypt(x.Id),
-                    DueDate = x.ToDate.Value,
-                    TypeKey = x.TypeKey,
-                    Type = x.TypeKey,
-                    OfDays = GetOfDays(x.ToDate.Value),
-                    StatusKey = x.StatusKey,
-                    Status = OfferTaskStatusKeyModel.GetStatusName(x.StatusKey)
-                }).ToList()
+                    Id = EncryptDecryptHelper.Encrypt(a.Id),
+                    TypeKey = a.ParameterTypeKey,
+                    StatusKey = a.StatusKey,
+                    Status = OfferTaskStatusKeyModel.GetStatusName(a.StatusKey),
+                    DueDate = a.ParameterValue.ConvertStringToDatetime().Value,
+                    OfDays = GetOfDays(a.ParameterValue.ConvertStringToDatetime().Value),
+                    Order = a.Order
+                });
+            }
+            else
+            {
 
+
+                var fromDetail = c.OfferContingencyDetails?
+                    .Where(d => d.IsActive && d.ParameterTypeKey == OfferContingencyParameterTypeKeyModel.FromDate)
+                    .OrderByDescending(d => d.CreatedDate)
+                    .FirstOrDefault();
+
+                var toDetail = c.OfferContingencyDetails?
+                    .Where(d => d.IsActive && d.ParameterTypeKey == OfferContingencyParameterTypeKeyModel.ToDate)
+                    .OrderByDescending(d => d.CreatedDate)
+                    .FirstOrDefault();
+
+                var items = new List<GetListInfoDto>();
+
+                if (fromDetail != null)
+                {
+                    var due = fromDetail.ParameterValue.ConvertStringToDatetime().Value;
+                    items.Add(new GetListInfoDto
+                    {
+                        Id = EncryptDecryptHelper.Encrypt(fromDetail.Id),
+                        DueDate = due,
+                        TypeKey = $"{c.TypeKey}FromDate",
+                        StatusKey = fromDetail.StatusKey,
+                        Status = OfferTaskStatusKeyModel.GetStatusName(fromDetail.StatusKey),
+                        OfDays = GetOfDays(due),
+                        Order = fromDetail.Order
+                    });
+                }
+
+                if (toDetail != null)
+                {
+                    var due = toDetail.ParameterValue.ConvertStringToDatetime().Value;
+                    items.Add(new GetListInfoDto
+                    {
+                        Id = EncryptDecryptHelper.Encrypt(toDetail.Id),
+                        DueDate = due,
+                        TypeKey = $"{c.TypeKey}ToDate",
+                        StatusKey = toDetail.StatusKey,
+                        Status = OfferTaskStatusKeyModel.GetStatusName(toDetail.StatusKey),
+                        OfDays = GetOfDays(due),
+                        Order = toDetail.Order
+                    });
+                }
+
+                return items;
+            }
+        }).OrderBy(a => a.Order)
+        .ToList()
             }).ToList();
 
             return DefaultResponse<List<GetListDto>>.Successful(model);
