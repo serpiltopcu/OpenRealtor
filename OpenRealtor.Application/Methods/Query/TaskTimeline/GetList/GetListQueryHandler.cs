@@ -60,10 +60,10 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
                     Id = EncryptDecryptHelper.Encrypt(a.Id),
                     TypeKey = a.ParameterTypeKey,
                     StatusKey = a.StatusKey,
-                    Status = OfferTaskStatusKeyModel.GetStatusName(a.StatusKey),
                     DueDate = a.ParameterValue.ConvertStringToDatetime().Value,
                     OfDays = GetOfDays(a.ParameterValue.ConvertStringToDatetime().Value),
-                    Order = a.Order
+                    Order = a.Order,
+                    ActionDate = a.ActionDate.Value
                 });
             }
             else
@@ -91,9 +91,9 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
                         DueDate = due,
                         TypeKey = $"{c.TypeKey}FromDate",
                         StatusKey = fromDetail.StatusKey,
-                        Status = OfferTaskStatusKeyModel.GetStatusName(fromDetail.StatusKey),
                         OfDays = GetOfDays(due),
-                        Order = fromDetail.Order
+                        Order = fromDetail.Order,
+                        ActionDate = fromDetail.ActionDate.Value
                     });
                 }
 
@@ -106,9 +106,9 @@ namespace OpenRealtor.Application.Methods.Query.TaskTimeline.GetList
                         DueDate = due,
                         TypeKey = $"{c.TypeKey}ToDate",
                         StatusKey = toDetail.StatusKey,
-                        Status = OfferTaskStatusKeyModel.GetStatusName(toDetail.StatusKey),
                         OfDays = GetOfDays(due),
-                        Order = toDetail.Order
+                        Order = toDetail.Order,
+                        ActionDate = toDetail.ActionDate.Value
                     });
                 }
 
