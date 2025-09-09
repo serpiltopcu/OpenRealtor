@@ -7,6 +7,7 @@ using OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus;
 using OpenRealtor.Application.Methods.Command.Admin.User.SendSpecialMail;
 using OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStats;
 using OpenRealtor.Application.Methods.Query.Admin.HomePreference.GetHomePreferenceList;
+using OpenRealtor.Application.Methods.Query.Admin.Offer.GetDocumentListByOfferId;
 using OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList;
 using OpenRealtor.Application.Methods.Query.Admin.Offer.GetPdfData;
 using OpenRealtor.Application.Methods.Query.Admin.User.GetUserList;
@@ -30,6 +31,14 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> GetOfferList([FromQuery] GetOfferListQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// GetDocumentListByOfferId and userId
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetDocumentListByOfferId([FromQuery] GetDocumentListByOfferIdQuery query) => Ok(await Mediator.Send(query));
 
         /// <summary>
         /// Retrieves a list of home preferences based on the specified query parameters.

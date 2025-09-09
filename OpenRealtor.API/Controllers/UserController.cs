@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using OpenRealtor.Application.Methods.Command.ReferAFriend;
 using OpenRealtor.Application.Methods.Command.Users.Email.ConfirmEmail;
 using OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail;
 using OpenRealtor.Application.Methods.Command.Users.Login;
@@ -63,5 +64,13 @@ namespace OpenRealtor.API.Controllers
 
         [HttpPost]
         public async Task<IActionResult> LoginWithProvider([FromBody] LoginWithProviderCommand command) => Ok(await Mediator.Send(command));
+
+        /// <summary>
+        /// ReferAFriend
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        [HttpPost]
+        public async Task<IActionResult> ReferAFriend([FromBody] ReferAFriendCommand command) => Ok(await Mediator.Send(command));
     }
 }
