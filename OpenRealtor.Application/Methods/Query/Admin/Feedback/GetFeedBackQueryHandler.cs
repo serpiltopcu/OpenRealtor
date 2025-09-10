@@ -1,0 +1,48 @@
+﻿using MediatR;
+using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Application.Methods.Query.Admin.ReferAFriend;
+using OpenRealtor.Domain.Interfaces;
+using Shared.Dto;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace OpenRealtor.Application.Methods.Query.Admin.Feedback
+{
+    internal class GetFeedBackQueryHandler(IOpenRealtorContext context) : IRequestHandler<GetFeedBackQuery, DefaultResponse<List<GetFeedBackDto>>>
+    {
+        public async Task<DefaultResponse<List<GetFeedBackDto>>> Handle(GetFeedBackQuery request, CancellationToken cancellationToken)
+        {
+            return await GetFeedBackList(request, cancellationToken);
+        }
+
+        private async Task<DefaultResponse<List<GetFeedBackDto>>> GetFeedBackList(GetFeedBackQuery request, CancellationToken cancellationToken)
+        {
+            var list = await context.FeedBacks.AsNoTracking()
+                .Select(a => new GetFeedBackDto()
+                {
+                    Id = a.Id,
+                    Message = a.Comment,
+                    UserId = a.UserId,
+                    Rate = a.Rating,
+                    CreatedDate = a.CreatedDate,
+                }).ToListAsync(cancellationToken);
+
+
+            var user = context.Users.Where(a => list.Any(b => b.UserId == a.Id)).Select(a => new {a.Id, a.Name, a.LastName}) ;
+
+            list.ForEach(a =>
+            {
+                var u = user.FirstOrDefault(b => b.Id == a.UserId);
+                if (u != null)
+                {
+                    a.Name = u.Name + " " + u.LastName;
+                }
+            });
+
+            return DefaultResponse<List<GetFeedBackDto>>.Successful(list);
+        }
+    }
+}

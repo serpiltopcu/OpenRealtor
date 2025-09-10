@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Domain.Entities.General
 {
-    public class UserRating
+    public class FeedBack
     {
         [Key]
         [DatabaseGenerated(DatabaseGeneratedOption.Identity)]
@@ -19,7 +19,6 @@ namespace OpenRealtor.Domain.Entities.General
         public User User { get; set; }
         public int Rating { get; set; }
         public string Comment { get; set; }
-
         public DateTime CreatedDate { get; set; }
     }
 }

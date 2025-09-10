@@ -17,7 +17,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.AddRating
 
         private async Task<DefaultResponse> AddRatingHandle(AddRatingCommand request, CancellationToken cancellationToken)
         {
-            await context.UserRatings.AddAsync(new Domain.Entities.General.UserRating()
+            await context.FeedBacks.AddAsync(new Domain.Entities.General.FeedBack()
             {
                 UserId = currentUserService.GetUserId(),
                 Rating = request.Rating,

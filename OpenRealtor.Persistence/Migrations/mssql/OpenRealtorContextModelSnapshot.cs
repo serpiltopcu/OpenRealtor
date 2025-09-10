@@ -1195,6 +1195,35 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.ToTable("ContactRequests", (string)null);
                 });
 
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.General.FeedBack", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Comment")
+                        .HasColumnType("NVARCHAR(2000)");
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("DATETIME2(0)")
+                        .HasDefaultValueSql("GETDATE()");
+
+                    b.Property<int>("Rating")
+                        .HasColumnType("int");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("FeedBacks", (string)null);
+                });
+
             modelBuilder.Entity("OpenRealtor.Domain.Entities.General.ReferAFriend", b =>
                 {
                     b.Property<long>("Id")
@@ -1290,35 +1319,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                         .HasFilter("[OfferId] IS NOT NULL");
 
                     b.ToTable("ReferralSources", (string)null);
-                });
-
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.General.UserRating", b =>
-                {
-                    b.Property<long>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
-
-                    b.Property<string>("Comment")
-                        .HasColumnType("NVARCHAR(2000)");
-
-                    b.Property<DateTime>("CreatedDate")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("DATETIME2(0)")
-                        .HasDefaultValueSql("GETDATE()");
-
-                    b.Property<int>("Rating")
-                        .HasColumnType("int");
-
-                    b.Property<long>("UserId")
-                        .HasColumnType("bigint");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UserId");
-
-                    b.ToTable("UserRatings", (string)null);
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.HomeSearchPreferences.HomeSearchPreference", b =>
@@ -3243,6 +3243,17 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Navigation("Definition");
                 });
 
+            modelBuilder.Entity("OpenRealtor.Domain.Entities.General.FeedBack", b =>
+                {
+                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
             modelBuilder.Entity("OpenRealtor.Domain.Entities.General.ReferralSource", b =>
                 {
                     b.HasOne("OpenRealtor.Domain.Entities.HomeSearchPreferences.HomeSearchPreference", "HomeSearchPreference")
@@ -3256,17 +3267,6 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Navigation("HomeSearchPreference");
 
                     b.Navigation("Offer");
-                });
-
-            modelBuilder.Entity("OpenRealtor.Domain.Entities.General.UserRating", b =>
-                {
-                    b.HasOne("OpenRealtor.Domain.Entities.Users.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Messages.Message", b =>

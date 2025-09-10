@@ -6,10 +6,12 @@ using OpenRealtor.Application.Methods.Command.Admin.Offer.SendOfferEmail;
 using OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus;
 using OpenRealtor.Application.Methods.Command.Admin.User.SendSpecialMail;
 using OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStats;
+using OpenRealtor.Application.Methods.Query.Admin.Feedback;
 using OpenRealtor.Application.Methods.Query.Admin.HomePreference.GetHomePreferenceList;
 using OpenRealtor.Application.Methods.Query.Admin.Offer.GetDocumentListByOfferId;
 using OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList;
 using OpenRealtor.Application.Methods.Query.Admin.Offer.GetPdfData;
+using OpenRealtor.Application.Methods.Query.Admin.ReferAFriend;
 using OpenRealtor.Application.Methods.Query.Admin.User.GetUserList;
 
 namespace OpenRealtor.API.Controllers
@@ -99,6 +101,24 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpPost]
         public async Task<IActionResult> DeleteHomePreference([FromBody] DeleteHomePreferenceCommand query) => Ok(await Mediator.Send(query));
+
+        #region Other
+        /// <summary>
+        /// return refer a friend list
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetReferAFriendList([FromQuery] GetReferAFriendQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// return feedback list
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetFeedBackList([FromQuery] GetFeedBackQuery query) => Ok(await Mediator.Send(query));
+        #endregion
 
 
     }

@@ -5,12 +5,12 @@ using OpenRealtor.Domain.Helpers;
 
 namespace OpenRealtor.Domain.Configurations.General
 {
-    public class UserRatingConfiguration(string providerName) : IEntityTypeConfiguration<UserRating>
+    public class FeedBackConfiguration(string providerName) : IEntityTypeConfiguration<FeedBack>
     {
-        public void Configure(EntityTypeBuilder<UserRating> builder)
+        public void Configure(EntityTypeBuilder<FeedBack> builder)
         {
 
-            builder.ToTable("UserRatings");
+            builder.ToTable("FeedBacks");
 
             builder.HasKey(e => e.Id);
 

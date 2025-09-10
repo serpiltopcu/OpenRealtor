@@ -68,7 +68,7 @@ namespace OpenRealtor.Persistence.Services
         public DbSet<MessageDetail> MessageDetails { get; set; }
         public DbSet<UserTokenLog> UserTokenLogs { get; set; }
         public DbSet<UserDocument> UserDocuments { get; set; }
-        public DbSet<UserRating> UserRatings { get; set; }
+        public DbSet<FeedBack> FeedBacks { get; set; }
         public DbSet<OfferContingencyDetail> OfferContingencyDetails { get; set; }
 
         #region Logs
@@ -166,7 +166,7 @@ namespace OpenRealtor.Persistence.Services
             modelBuilder.ApplyConfiguration(new OfferDocumentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new UserDocumentConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new EmailValidationConfirmation(providerName));
-            modelBuilder.ApplyConfiguration(new UserRatingConfiguration(providerName));
+            modelBuilder.ApplyConfiguration(new FeedBackConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new ReferAFriendConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new OfferContingencyDetailConfiguration(providerName));
 
