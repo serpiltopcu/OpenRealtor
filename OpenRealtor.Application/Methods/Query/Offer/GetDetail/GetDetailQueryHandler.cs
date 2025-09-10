@@ -115,6 +115,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                     FileName = a.Document.FileName,
                     DocumentId = EncryptDecryptHelper.Encrypt(a.UserDocumentId),
                     Id = EncryptDecryptHelper.Encrypt(a.Id),
+                    File = a.Document.File
                 }).ToList();
             }
 
@@ -126,6 +127,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                     FileName = a.Document.FileName,
                     DocumentId = EncryptDecryptHelper.Encrypt(a.UserDocumentId),
                     Id = EncryptDecryptHelper.Encrypt(a.Id),
+                    File = a.Document.File
                 }).ToList();
             }
 

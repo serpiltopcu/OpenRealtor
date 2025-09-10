@@ -58,7 +58,9 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
             if (request.Buyer != null)
             {
                 await offerService.UpdateBuyer(offer, request, ct);
-                await offerService.UpdateUserInfo(request.Buyer, ct);
+
+                if(offer.CreatedByUserId  == currentUserService.GetUserId())
+                    await offerService.UpdateUserInfo(request.Buyer, ct);
             }
 
             if (request.CoBuyer != null)

@@ -9,6 +9,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList
     public class GetOfferListDto
     {
         public long Id { get; set; }
+        public string IdStr { get; set; }
         public long UserId { get; set; }
         public string UserName { get; set; }
         public decimal? PurchasePrice { get; set; }

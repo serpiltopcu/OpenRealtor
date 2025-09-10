@@ -1,5 +1,8 @@
 ﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
+using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Application.Common.Services;
+using OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList;
 using OpenRealtor.Application.Methods.Query.Admin.ReferAFriend;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
@@ -11,7 +14,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Query.Admin.Feedback
 {
-    internal class GetFeedBackQueryHandler(IOpenRealtorContext context) : IRequestHandler<GetFeedBackQuery, DefaultResponse<List<GetFeedBackDto>>>
+    internal class GetFeedBackQueryHandler(IOpenRealtorContext context, IAdminService adminService) : IRequestHandler<GetFeedBackQuery, DefaultResponse<List<GetFeedBackDto>>>
     {
         public async Task<DefaultResponse<List<GetFeedBackDto>>> Handle(GetFeedBackQuery request, CancellationToken cancellationToken)
         {
@@ -20,6 +23,9 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Feedback
 
         private async Task<DefaultResponse<List<GetFeedBackDto>>> GetFeedBackList(GetFeedBackQuery request, CancellationToken cancellationToken)
         {
+            if (!adminService.IsAdmin())
+                return DefaultResponse<List<GetFeedBackDto>>.Failure("YouAreNotAdmin");
+
             var list = await context.FeedBacks.AsNoTracking()
                 .Select(a => new GetFeedBackDto()
                 {
