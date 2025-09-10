@@ -42,6 +42,7 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
             {
                 Email = user.Email,
                 Name = user.Name,
+                SurName = user.LastName,
                 Id = user.Id,
                 PhoneNumber = user.PhoneNumber,
                 RoleType = user.RoleTypeKey
