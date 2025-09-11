@@ -9,16 +9,13 @@
     {
         public void Configure(EntityTypeBuilder<Definition> builder)
         {
-
             builder.ToTable("Definitions");
 
-            builder.HasKey(d => d.Id);
-
-            builder.Property(d => d.Id).ValueGeneratedNever();
+            builder.Property(d => d.Id).HasColumnType(HelperService.GetColumnType(HelperService.GetLongType(), providerName));
 
             builder.Property(d => d.Value)
-                   .IsRequired()
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
+               .IsRequired()
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
 
             builder.Property(d => d.Description)
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(250), providerName));
@@ -28,6 +25,7 @@
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
+                     .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                   .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)

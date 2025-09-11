@@ -38,7 +38,7 @@ namespace OpenRealtor.Domain.Configurations.General
 
             builder.Property(f => f.CreatedByUserId)
                  .IsRequired()
-                 .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+                 .HasColumnType(HelperService.GetColumnType(HelperService.GetLongType(), providerName));
            
             builder.Property(f => f.StatusKey)
                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));

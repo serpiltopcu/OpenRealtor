@@ -9,7 +9,7 @@ namespace Shared.Interfaces
 {
     public interface IDefinitionService
     {
-        Task<List<GetDefinitionKeyModel>> GetDefinitionDetails(Guid?[] definitionIds, CancellationToken cancellationToken);
-        string GetDefinitionValue(List<GetDefinitionKeyModel> definitionKeyModels, Guid? definitionId, string key);
+        Task<List<GetDefinitionKeyModel>> GetDefinitionDetails(long[] definitionIds, CancellationToken cancellationToken);
+        string GetDefinitionValue(List<GetDefinitionKeyModel> definitionKeyModels, long? definitionId, string key);
     }
 }

@@ -1,5 +1,4 @@
-﻿using Humanizer;
-using MediatR;
+﻿using MediatR;
 using Microsoft.EntityFrameworkCore;
 using OpenRealtor.Application.Common.Interfaces;
 using OpenRealtor.Domain.Entities.Offers;
@@ -7,7 +6,6 @@ using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Dto.OfferModel;
-using Shared.Helper;
 using Shared.Interfaces;
 using System.Globalization;
 

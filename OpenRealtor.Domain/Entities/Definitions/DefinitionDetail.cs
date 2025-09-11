@@ -4,9 +4,9 @@ namespace OpenRealtor.Domain.Entities.Definitions;
 
 public class DefinitionDetail
 {
-    public Guid Id { get; set; }
+    public long Id { get; set; }
 
-    public Guid DefinitionId { get; set; }
+    public long DefinitionId { get; set; }
     [ForeignKey("DefinitionId")]
     public Definition Definition { get; set; }
     public string Key { get; set; }

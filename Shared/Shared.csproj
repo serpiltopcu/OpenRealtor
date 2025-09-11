@@ -19,7 +19,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\OpenRealtor.Domain\OpenRealtor.Domain.csproj" />
+	  <ProjectReference Include="..\OpenRealtor.Domain\OpenRealtor.Domain.csproj" />
 	</ItemGroup>
 
 </Project>

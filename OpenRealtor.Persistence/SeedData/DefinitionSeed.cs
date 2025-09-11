@@ -17,11 +17,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 IsActive = true,
                 DmlType = "I",
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -31,11 +27,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                     DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -45,11 +37,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -59,11 +47,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -73,11 +57,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -87,11 +67,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -101,11 +77,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
              new Definition()
             {
@@ -115,11 +87,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -129,11 +97,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -143,11 +107,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -157,11 +117,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                   DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -171,11 +127,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                       DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -185,11 +137,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -199,11 +147,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             },
             new Definition()
             {
@@ -213,11 +157,7 @@ public static class DefinitionSeed
                 DmlUserId = 1,
                 DmlType = "I",
                 IsActive = true,
-                DmlDate = DateTime.Parse(
-                    "01.02.2025 09:00:00",
-                    new CultureInfo("tr-TR"),
-                    DateTimeStyles.None
-                    )
+                      DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, DateTimeKind.Unspecified)
             }
         ];
     }

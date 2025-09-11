@@ -9,6 +9,7 @@ using OpenRealtor.Application.Methods.Command.Users.AddRating;
 using OpenRealtor.Application.Methods.Query.Offer.CheckFirstOffer;
 using OpenRealtor.Application.Methods.Query.Offer.CheckHasOfferPreparation;
 using OpenRealtor.Application.Methods.Query.Offer.GetDetail;
+using OpenRealtor.Application.Methods.Query.Offer.GetDocumentListByOfferId;
 using OpenRealtor.Application.Methods.Query.Offer.GetList;
 using OpenRealtor.Application.Methods.Query.Offer.GetPdfDocumentByOfferId;
 
@@ -112,5 +113,13 @@ namespace OpenRealtor.API.Controllers
         /// <returns></returns>
         [HttpGet]
         public async Task<IActionResult> CheckFirstOffer([FromQuery] CheckFirstOfferQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// GetDocumentListByOfferId and userId
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> GetDocumentListByOfferId([FromQuery] GetDocumentListByOfferIdQuery query) => Ok(await Mediator.Send(query));
     }
 }
