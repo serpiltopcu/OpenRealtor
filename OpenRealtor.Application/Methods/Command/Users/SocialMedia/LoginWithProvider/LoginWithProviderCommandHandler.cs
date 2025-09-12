@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Application.Methods.Command.Users.Login;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
@@ -152,11 +153,15 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
             var loginDto = new LoginWithProviderDto
             {
                 Token = tokenDto.Token,
+                RefreshToken = tokenDto.RefreshToken,
                 User = new LoginWithProviderUserInfo()
                 {
                     Email = user.Email,
                     Name = user.Name,
-                    Id = user.Id
+                    SurName = user.LastName,
+                    Id = user.Id,
+                    PhoneNumber = user.PhoneNumber,
+                    RoleType = user.RoleTypeKey
                 },
             };
 
