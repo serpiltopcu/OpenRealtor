@@ -17,10 +17,10 @@ namespace OpenRealtor.Application.Methods.Query.User.CheckResetPasswordToken
         {
             var checkToken = await context.EmailValidations.FirstOrDefaultAsync(x => x.Code == request.Token && !x.IsUsed && x.ExpireDate >= DateTime.Now, cancellationToken);
 
-            //if (checkToken == null)
-            //{
-            //    return DefaultResponse.Failure("TokenIsNotValid");
-            //}
+            if (checkToken == null)
+            {
+                return DefaultResponse.Failure("TokenIsNotValid");
+            }
 
             return DefaultResponse.Successful();
         }
