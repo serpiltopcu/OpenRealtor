@@ -146,7 +146,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                 user = newUser;
             }
 
-            var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name);
+            var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name, user.RoleTypeKey);
 
             tokenService.CreateUserTokenLog(user.Id, tokenDto);
 
