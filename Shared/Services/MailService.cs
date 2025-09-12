@@ -223,7 +223,7 @@ namespace Shared.Services
         public async Task<string> GetForgotPasswordEmailBody(string fullName, string code, CancellationToken cancellationToken)
         {
             var template = await GetBasicEmailBody(fullName, EmailTypeModel.ForgotPassword, cancellationToken);
-            template = template.Replace("{{ResetLink}}", GetResetLink(code));
+            template = template.Replace("{{resetUrl}}", GetResetLink(code));
             return template;
         }
 
@@ -269,7 +269,7 @@ namespace Shared.Services
 
         public string GetResetLink(string code)
         {
-            return $"{configSettingService.GetBaseUrl()}reset-password?token={code}";
+            return $"{configSettingService.GetBaseUrl()}/reset-password?token={code}";
         }
     }
 }
