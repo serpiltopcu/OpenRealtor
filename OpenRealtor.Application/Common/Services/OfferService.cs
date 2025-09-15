@@ -781,6 +781,19 @@ ActionDate = actionDate
                     await mailService.SendMail([data.CoBuyer.Email], subject, template, files);
                     break;
 
+                case EmailTypeModel.PdfBuyerNeedSign:
+                    template = await mailService.GetEmailBody(
+                                          EmailTypeModel.PdfBuyerNeedSign, cancellationToken,
+                                          new Dictionary<string, string>
+                                          {
+                                              ["FullName"] = data.CoBuyer.Name,
+                                              ["Address"] = data.Address,
+                                              ["Link"] = mailService.GetOfferDetailLink(data.OfferId)
+                                          });
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Address, data.Date);
+                    await mailService.SendMail([data.CoBuyer.Email], subject, template, files);
+                    break;
+
                 case EmailTypeModel.CompletedPdfSender:
                     template = await mailService.GetEmailBody(
                                           EmailTypeModel.CompletedPdfSender, cancellationToken,

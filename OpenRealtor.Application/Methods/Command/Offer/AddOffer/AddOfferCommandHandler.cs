@@ -18,7 +18,7 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 {
-    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService)
+    public class AddOfferCommandHandler(IOpenRealtorContext context, ICurrentUserService currentUserService, IOfferService offerService, IAdminService adminService)
         : IRequestHandler<AddOfferCommand, DefaultResponse<string>>
     {
         private readonly long _userId = currentUserService.GetUserId();
@@ -75,14 +75,22 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             {
                 try
                 {
+                    if (adminService.IsAdmin())
+                    {
+                        await SendMailInfoQueryModel(EmailTypeModel.PdfBuyerNeedSign, offer, request, ct);
+
+                    }
+                    else { 
+
                     if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
                     {
                         await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, offer, request, ct);
                     }
-                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer,  offer, request, ct);
+                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer, offer, request, ct);
 
 
-                    await SendMailInfoQueryModel(EmailTypeModel.PdfReceive,  offer, request, ct);
+                    await SendMailInfoQueryModel(EmailTypeModel.PdfReceive, offer, request, ct);
+                    }
                 }
                 catch
                 {

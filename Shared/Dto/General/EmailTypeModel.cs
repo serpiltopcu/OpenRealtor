@@ -16,5 +16,6 @@ namespace Shared.Dto.General
         public const string ForgotPassword = "ForgotPassword";
         public const string CompletedPdfSender = "CompletedPdfSender";
         public const string PdfCoBuyerNeedSign = "PdfCoBuyerNeedSign";
+        public const string PdfBuyerNeedSign = "PdfBuyerNeedSign";
     }
 }
