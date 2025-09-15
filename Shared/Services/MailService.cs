@@ -236,16 +236,16 @@ namespace Shared.Services
 
         public string GetSubjectTitle(string type, string address = null, DateTime? date = null)
         {
-            string addStr = !string.IsNullOrEmpty(address) ? address.Substring(0, Math.Min(address.Length, 10)) : null;
+            string addStr = !string.IsNullOrEmpty(address) ? address.Split(',')[0] : null;
             return type switch
             {
                 "Otp" => "Opentrue - Your One-Time Verification Code",
                 "ForgotPassword" => "Opentrue - Forgot your password? Here’s the reset link",
                 "ConfirmEmail" => "Opentrue - Please confirm your email",
-                "PdfCoBuyerNeedSign" => $"Opentrue - We Received Your Offer for {addStr}..",
-                "ReceivedBuyer" => $"Opentrue - We Received Your Offer for {addStr}..",
-                "WaitingCoBuyerSign-ReceivedBuyer" => $"Opentrue - Your Signature Is Needed to Complete the Offer for {addStr}..",
-                "CompletedPdfSender" => $"Opentrue - All Signatures Complete for {addStr}..",
+                "PdfCoBuyerNeedSign" => $"Opentrue - We Received Your Offer for {addStr}",
+                "ReceivedBuyer" => $"Opentrue - We Received Your Offer for {addStr}",
+                "WaitingCoBuyerSign-ReceivedBuyer" => $"Opentrue - Your Signature Is Needed to Complete the Offer for {addStr}",
+                "CompletedPdfSender" => $"Opentrue - All Signatures Complete for {addStr}",
                 "PdfReceive" => $"Opentrue - A new Offer created  on {date.Value.ToLongDateString()}",
                 _ => "Notification from Our System"
             };
