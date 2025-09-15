@@ -253,7 +253,7 @@ namespace Shared.Services
 
         public string GetConfirmActionLink(string code)
         {
-            return $"{configSettingService.GetBaseUrl()}confirmemail?code={code}";
+            return $"{configSettingService.GetBaseUrl()}/confirm-email?code={code}";
         }
 
         public string GetOfferDetailLink(string offerId)

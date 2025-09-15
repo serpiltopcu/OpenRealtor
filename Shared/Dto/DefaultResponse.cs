@@ -37,3 +37,16 @@ public class DefaultResponseBase
     public bool Success { get; set; }
     public string ResultText { get; set; }
 }
+
+
+public class DefaultResponseWithTotalCount<T> : DefaultResponseBase
+{
+    public T Result { get; set; }
+    public int? TotalCount { get; set; }
+    public static DefaultResponseWithTotalCount<T> Successful() => new() { Success = true, ResultText = _loc.GetStringJson("Success") };
+    public static DefaultResponseWithTotalCount<T> Successful(T data) => new() { Success = true, ResultText = _loc.GetStringJson("Success"), Result = data };
+    public static DefaultResponseWithTotalCount<T> Successful(T data, int? recordCount) => new() { Success = true, ResultText = _loc.GetStringJson("Success"), Result = data, TotalCount = recordCount };
+    public static DefaultResponseWithTotalCount<T> Successful(T data, string resultText, int? recordCount) => new() { Success = true, ResultText = _loc.GetStringJson(resultText), Result = data, TotalCount = recordCount };
+    public static DefaultResponseWithTotalCount<T> Failure(string resultMessage) => new() { Success = false, ResultText = resultMessage };
+    public static DefaultResponseWithTotalCount<T> Failure(string resultMessage, T data) => new() { Success = false, ResultText = _loc.GetStringJson(resultMessage), Result = data };
+}
