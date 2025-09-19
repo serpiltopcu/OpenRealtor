@@ -16,6 +16,7 @@ namespace OpenRealtor.Application.Common.Dto
         public decimal? PurchasePrice { get; set; }
         public string OfferValidityDate { get; set; }
         public string OfferValidityTime { get; set; }
+        public string BuyerCommissionRate { get; set; }
         public string PayOptionTypeKey { get; set; }
         public int? DownPayment { get; set; }
         public decimal? InitialDeposit { get; set; }

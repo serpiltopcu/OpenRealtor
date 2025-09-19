@@ -2003,6 +2003,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("NVARCHAR(10)");
+
                     b.Property<DateTime?>("ClosingDate")
                         .HasColumnType("DATETIME2(0)");
 
@@ -2522,6 +2525,9 @@ namespace OpenRealtor.Persistence.Migrations.mssql
 
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
+
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("NVARCHAR(10)");
 
                     b.Property<DateTime?>("ClosingDate")
                         .HasColumnType("DATETIME2(0)");

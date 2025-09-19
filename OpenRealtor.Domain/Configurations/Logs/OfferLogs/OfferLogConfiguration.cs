@@ -68,6 +68,9 @@ public class OfferLogConfiguration(string providerName) : BaseLogEntityConfigura
 
         builder.Property(o => o.IsDraft)
            .IsRequired();
+
+        builder.Property(o => o.BuyerCommissionRate)
+     .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
     }
 }
 

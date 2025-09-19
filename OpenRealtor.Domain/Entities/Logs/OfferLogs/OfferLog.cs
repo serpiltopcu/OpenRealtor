@@ -26,4 +26,5 @@ public class OfferLog : BaseLogEntity
     public bool IsDraft { get; set; }
     public int CurrentStep { get; set; }
     public string StatusReason { get; set; }
+    public string BuyerCommissionRate { get; set; }
 }

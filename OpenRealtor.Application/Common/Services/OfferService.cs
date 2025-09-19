@@ -32,6 +32,7 @@ namespace OpenRealtor.Application.Common.Services
         {
             var now = DateTime.UtcNow;
 
+            offer.BuyerCommissionRate  = request.BuyerCommissionRate;
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
             offer.PurchasePrice = request.PurchasePrice;

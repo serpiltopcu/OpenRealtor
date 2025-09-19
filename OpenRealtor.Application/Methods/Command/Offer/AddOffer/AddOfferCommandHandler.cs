@@ -141,7 +141,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 ClosingDate = req.ClosingDate,
                 ClosingTime = req.ClosingTime,
                 OfferValidityTime = req.OfferValidityTime,
-
+                BuyerCommissionRate = req.BuyerCommissionRate,
                 Buyer = req.Buyer,
                 CoBuyer = req.CoBuyer,
                 ContingencyData = req.ContingencyData,
@@ -203,7 +203,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         ? OfferStatusKeyModel.WaitingCoBuyerSignature
                         : OfferStatusKeyModel.Received),
                 IsDraft = request.IsDraft,
-                CurrentStep = request.CurrentStep
+                CurrentStep = request.CurrentStep,
+                BuyerCommissionRate = request.BuyerCommissionRate,
             };
 
             await context.Offers.AddAsync(dto, ct);
