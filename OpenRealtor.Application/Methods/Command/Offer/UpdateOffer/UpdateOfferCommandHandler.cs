@@ -32,7 +32,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
         {
             var offerId = EncryptDecryptHelper.Decrypt(request.Id);
             if (offerId is null)
-                return DefaultResponse.Failure("Invalid offer id.");
+                return DefaultResponse.Failure("InvalidOfferId");
 
             await using var tx = await context.Database.BeginTransactionAsync(ct);
 
@@ -45,7 +45,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
                 .FirstOrDefaultAsync(a => a.Id == offerId.Value, ct);
 
             if (offer == null)
-                return DefaultResponse.Failure("Offer not found");
+                return DefaultResponse.Failure("OfferIsNotFound");
 
             await offerService.UpdateOffer(offer, request, ct);
 

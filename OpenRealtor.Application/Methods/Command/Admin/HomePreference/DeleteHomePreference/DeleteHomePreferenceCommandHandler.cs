@@ -17,7 +17,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.HomePreference.DeleteHom
         private async Task<DefaultResponse> DeleteHomePreference(DeleteHomePreferenceCommand request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse.Failure("YouAreNotAdmin");
+                return DefaultResponse.Failure("Admin:YouAreNotAdmin");
 
             var homePreference = await context.HomeSearchPreferences.FindAsync([request.Id], cancellationToken: cancellationToken);
 

@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.SendOfferEmail
         private async Task<DefaultResponse> SendOfferEmail(SendOfferEmailCommand request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse.Failure("YouAreNotAdmin");
+                return DefaultResponse.Failure("Admin:YouAreNotAdmin");
 
             var offer = await context.Offers
                 .Include(a => a.Buyer)

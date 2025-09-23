@@ -21,7 +21,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetPdfData
         private async Task<DefaultResponse<GetPdfDataDto>> GetPdf(GetPdfDataQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<GetPdfDataDto>.Failure("YouAreNotAdmin");
+                return DefaultResponse<GetPdfDataDto>.Failure("Admin:YouAreNotAdmin");
 
             var offerInfo = await context.Offers
                 .Include(a => a.Documents)

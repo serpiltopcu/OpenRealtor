@@ -34,7 +34,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Logout
 
                 return DefaultResponse.Successful();
             }
-            return DefaultResponse.Failure("UserIsNotFound");
+            return DefaultResponse.Failure("UserNotFound");
         }
     }
 }

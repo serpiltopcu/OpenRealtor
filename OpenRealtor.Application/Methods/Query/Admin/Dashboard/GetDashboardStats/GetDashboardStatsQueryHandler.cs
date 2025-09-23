@@ -18,7 +18,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStat
         private async Task<DefaultResponse<GetDashboardStatsDto>> GetDashboardStats(GetDashboardStatsQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<GetDashboardStatsDto>.Failure("YouAreNotAdmin");
+                return DefaultResponse<GetDashboardStatsDto>.Failure("Admin:YouAreNotAdmin");
 
             var offers = context.Offers.AsQueryable();
 

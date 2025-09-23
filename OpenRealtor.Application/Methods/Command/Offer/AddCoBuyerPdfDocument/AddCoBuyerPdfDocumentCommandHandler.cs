@@ -32,7 +32,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument
 
             if (offer == null)
             {
-                return DefaultResponse.Failure("Offer not found");
+                return DefaultResponse.Failure("OfferIsNotFound");
             }
 
             await UpdateOfferStatus(offer, cancellationToken);

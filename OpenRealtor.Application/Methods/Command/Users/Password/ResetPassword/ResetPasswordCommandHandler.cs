@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ResetPassword
 
             if (checkToken == null)
             {
-                return DefaultResponse.Failure("TokenIsNotValid");
+                return DefaultResponse.Failure("User:TokenIsNotValid");
             }
             using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
             var checkUser = await context.Users.FirstOrDefaultAsync(x => x.Email == checkToken.Email, cancellationToken);

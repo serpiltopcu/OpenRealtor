@@ -22,7 +22,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.HomePreference.GetHomePref
         public async Task<DefaultResponse<List<GetHomePreferenceListDto>>> GetHomePreferenceList(GetHomePreferenceListQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<List<GetHomePreferenceListDto>>.Failure("YouAreNotAdmin");
+                return DefaultResponse<List<GetHomePreferenceListDto>>.Failure("Admin:YouAreNotAdmin");
 
             var query = context.HomeSearchPreferences
                 .Where(a => a.IsActive);

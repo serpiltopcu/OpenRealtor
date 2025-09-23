@@ -17,7 +17,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.User.SendSpecialMail
         private async Task<DefaultResponse> SendSpecialMail(SendSpecialMailCommand request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse.Failure("YouAreNotAdmin");
+                return DefaultResponse.Failure("Admin:YouAreNotAdmin");
 
             var userData = await context.Users.FindAsync([request.UserId], cancellationToken: cancellationToken);
 

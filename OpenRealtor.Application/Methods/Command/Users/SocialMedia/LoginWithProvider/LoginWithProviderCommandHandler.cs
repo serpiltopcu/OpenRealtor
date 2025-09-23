@@ -68,7 +68,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                     var tokenResponse = JsonSerializer.Deserialize<FacebookTokenResponse>(tokenResponseModel);
 
                     if (tokenResponse?.access_token == null)
-                        return DefaultResponse<LoginWithProviderDto>.Failure("TokenIsNotFound");
+                        return DefaultResponse<LoginWithProviderDto>.Failure("User:TokenIsNotFound");
 
                     var userUrl = $"https://graph.facebook.com/me?fields=id,name,email,first_name,last_name&access_token={tokenResponse.access_token}";
                     var userModel = await streamRequestService.GET(new Shared.Dto.General.StreamRequestModel()
@@ -83,7 +83,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
 
                     if (user.email.IsNullOrEmpty())
                     {
-                        return DefaultResponse<LoginWithProviderDto>.Failure("EmailIsRequired");
+                        return DefaultResponse<LoginWithProviderDto>.Failure("User:EmailIsRequired");
                     }
 
                     userData = new LoginData()

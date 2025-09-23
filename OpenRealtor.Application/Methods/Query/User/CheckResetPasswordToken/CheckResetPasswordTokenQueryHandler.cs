@@ -19,7 +19,7 @@ namespace OpenRealtor.Application.Methods.Query.User.CheckResetPasswordToken
 
             if (checkToken == null)
             {
-                return DefaultResponse.Failure("TokenIsNotValid");
+                return DefaultResponse.Failure("User:TokenIsNotValid");
             }
 
             return DefaultResponse.Successful();

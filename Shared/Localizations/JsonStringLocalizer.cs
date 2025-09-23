@@ -125,6 +125,8 @@ public class JsonStringLocalizer : IStringLocalizer
             return null;
         }
 
+        propertyName = propertyName.Replace(":", ".");
+
         using FileStream stream = new(filePath, FileMode.Open, FileAccess.Read, FileShare.Read);
         using StreamReader reader = new(stream);
 

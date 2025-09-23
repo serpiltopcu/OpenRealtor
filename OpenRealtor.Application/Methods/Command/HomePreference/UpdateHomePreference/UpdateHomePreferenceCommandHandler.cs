@@ -24,7 +24,7 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.UpdateHomePrefe
                 .FirstOrDefaultAsync(x => x.Id == id, cancellationToken);
 
             if (entity == null)
-                return DefaultResponse.Failure("PreferenceIsNotFound!");
+                return DefaultResponse.Failure("HomePreferenceIsNotFound");
 
             var transaction = await context.Database.BeginTransactionAsync(cancellationToken);
             try

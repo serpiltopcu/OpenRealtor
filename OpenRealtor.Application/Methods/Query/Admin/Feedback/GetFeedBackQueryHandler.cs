@@ -24,7 +24,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Feedback
         private async Task<DefaultResponse<List<GetFeedBackDto>>> GetFeedBackList(GetFeedBackQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<List<GetFeedBackDto>>.Failure("YouAreNotAdmin");
+                return DefaultResponse<List<GetFeedBackDto>>.Failure("Admin:YouAreNotAdmin");
 
             var list = await context.FeedBacks.AsNoTracking()
                 .Select(a => new GetFeedBackDto()
