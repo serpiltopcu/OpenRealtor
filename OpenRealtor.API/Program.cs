@@ -3,6 +3,7 @@ using FirebaseAdmin;
 using FluentValidation.AspNetCore;
 using Google.Apis.Auth.OAuth2;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Http.Features;
 using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.IdentityModel.JsonWebTokens;
@@ -25,7 +26,12 @@ IConfiguration configuration = new ConfigurationBuilder()
 Console.WriteLine($"ASPNETCORE_ENVIRONMENT:${Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT")}");
 
 builder.Configuration.AddConfiguration(configuration);
-builder.WebHost.ConfigureKestrel(serverOptions => { serverOptions.Limits.MaxRequestBodySize = 10 * 1024 * 1024; });
+builder.WebHost.ConfigureKestrel(serverOptions => { serverOptions.Limits.MaxRequestBodySize = 50 * 1024 * 1024; });
+
+builder.Services.Configure<FormOptions>(o =>
+{
+    o.MultipartBodyLengthLimit = 50 * 1024 * 1024;  // form-data için
+});
 
 //FirebaseApp.Create(new AppOptions()
 //{

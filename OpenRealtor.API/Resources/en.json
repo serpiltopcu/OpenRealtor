@@ -10,7 +10,7 @@
   "TaskIsNotFound": "Task could not be found.",
   "FailureRequest": "The request has failed.",
   "User": {
-    "EmailHasBeenSaved": "The email has been successfully saved.",
+    "EmailHasBeenSaved": "This email is already in use. Please sign in or use a different email.",
     "TokenInvalidOrExpire": "The token is invalid or has expired.",
     "EmailNotFound": "The email address could not be found.",
     "PasswordIsWrong": "The password entered is incorrect.",
