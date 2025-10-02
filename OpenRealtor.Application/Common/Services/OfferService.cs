@@ -792,7 +792,7 @@ ActionDate = actionDate
                                               ["Link"] = mailService.GetOfferDetailLink(data.OfferId)
                                           });
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Address, data.Date);
-                    await mailService.SendMail([data.CoBuyer.Email], subject, template, files);
+                    await mailService.SendMail([data.Buyer.Email], subject, template, files);
                     break;
 
                 case EmailTypeModel.CompletedPdfSender:

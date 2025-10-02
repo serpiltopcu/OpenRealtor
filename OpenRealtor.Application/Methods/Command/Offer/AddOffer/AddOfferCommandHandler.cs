@@ -58,7 +58,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
             if (!request.IsDraft)
             {
-                attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName+ " "+request.Buyer.LastName, request.PropertyAddress);
+                attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName + " " + request.Buyer.LastName, request.PropertyAddress);
 
                 offer.IsDraft = false;
                 offer.StatusKey = upsert.Buyer?.WillBuyWithSomeoneElse == true
@@ -75,12 +75,12 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             {
                 try
                 {
-                    if (adminService.IsAdmin())
-                    {
-                        await SendMailInfoQueryModel(EmailTypeModel.PdfBuyerNeedSign, offer, request, ct);
+                    //if (adminService.IsAdmin())
+                    //{
+                    //    await SendMailInfoQueryModel(EmailTypeModel.PdfBuyerNeedSign, offer, request, ct);
 
-                    }
-                    else { 
+                    //}
+                    //else { 
 
                     if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
                     {
@@ -90,7 +90,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
 
                     await SendMailInfoQueryModel(EmailTypeModel.PdfReceive, offer, request, ct);
-                    }
+                    // }
                 }
                 catch
                 {
@@ -109,7 +109,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 {
                     Name = $"{request.CoBuyer?.FirstName} {request.CoBuyer?.LastName}",
                     Email = request.CoBuyer?.Email
-                },                
+                },
                 Address = offer.PropertyAddress,
                 EmailType = emailType,
                 OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
