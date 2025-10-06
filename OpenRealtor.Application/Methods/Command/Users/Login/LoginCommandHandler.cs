@@ -23,12 +23,12 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
             return DefaultResponse<LoginDto>.Failure("User:EmailNotFound");
         }
 
-        //bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.Password);
+        bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.Password);
 
-        //if (!isPasswordValid)
-        //{
-        //    return DefaultResponse<LoginDto>.Failure("User:PasswordIsWrong");
-        //}
+        if (!isPasswordValid)
+        {
+            return DefaultResponse<LoginDto>.Failure("User:PasswordIsWrong");
+        }
 
         var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name, user.RoleTypeKey);
 
