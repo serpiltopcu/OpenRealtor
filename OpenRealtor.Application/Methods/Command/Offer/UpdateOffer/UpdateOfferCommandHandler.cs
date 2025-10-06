@@ -68,53 +68,12 @@ namespace OpenRealtor.Application.Methods.Command.Offer.UpdateOffer
 
             await offerService.UpdateDocument(offer, request, ct);
 
-            string attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName + " " + request.Buyer.LastName, request.PropertyAddress);
-
-            if (request.PdfAttachment != null && request.PdfAttachment.Length > 0)
-                await offerService.UpdatePdfAttachment(request.PdfAttachment, offer.Id, DocumentTypeKeyModel.BuyerPdfDocument, attachmentName, ct);
-
-
             await context.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
 
-            try
-            {
-                if (request.PdfAttachment != null && request.PdfAttachment.Length > 0)
-                {
-                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer, offer, request, ct);
-
-                    if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
-                    {
-                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, offer, request, ct);
-                    }
-                }
-            }
-            catch
-            {
-
-            }
+           
             return DefaultResponse.Successful();
         }
 
-        private async Task SendMailInfoQueryModel(string emailType, Domain.Entities.Offers.Offer offer, UpsertOfferCommand request, CancellationToken ct)
-        {
-            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
-            {
-                CoBuyer = new Common.Dto.SendMailInfoQueryModel
-                {
-                    Name = $"{request.CoBuyer.FirstName} {request.CoBuyer.LastName}",
-                    Email = request.CoBuyer.Email
-                },
-                Address = offer.PropertyAddress,
-                EmailType = emailType,
-                OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
-                Date = DateTime.UtcNow,
-                Buyer = new Common.Dto.SendMailInfoQueryModel
-                {
-                    Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}",
-                    Email = request.Buyer.Email
-                }
-            }, ct);
-        }
     }
 }

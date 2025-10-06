@@ -30,7 +30,6 @@ namespace OpenRealtor.Application.Common.Dto
         public UpdateOfferEscalationClauseModel EscalationClause { get; set; }
         public UpdateOfferCoBuyerModel CoBuyer { get; set; }
         public UpdateOfferBuyerModel Buyer { get; set; }
-        public byte[] PdfAttachment { get; set; }
     }
 
     public class UpdateOfferBuyerModel : UpdateOfferBuyerInfo

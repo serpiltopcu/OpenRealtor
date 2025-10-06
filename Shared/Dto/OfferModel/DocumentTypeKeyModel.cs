@@ -12,5 +12,6 @@ namespace Shared.Dto.OfferModel
         public const string CheckDocument = "Check";
         public const string CoBuyerPdfDocument = "CoPdf";
         public const string BuyerPdfDocument = "BuPdf";
+        public const string MADocument = "MADocument";
     }
 }

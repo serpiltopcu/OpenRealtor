@@ -36,8 +36,11 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Feedback
                     CreatedDate = a.CreatedDate,
                 }).ToListAsync(cancellationToken);
 
+            if(list.Count == 0)
+                return DefaultResponse<List<GetFeedBackDto>>.Successful(list);
 
-            var user = context.Users.Where(a => list.Any(b => b.UserId == a.Id)).Select(a => new {a.Id, a.Name, a.LastName}) ;
+            var userIds = list.Select(a => a.UserId).ToList();
+            var user = await context.Users.Where(a => userIds.Any(b => b == a.Id)).Select(a => new {a.Id, a.Name, a.LastName}).ToListAsync(cancellationToken) ;
 
             list.ForEach(a =>
             {

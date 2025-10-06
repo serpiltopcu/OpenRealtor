@@ -1,7 +1,8 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using OpenRealtor.Application.Methods.Command.Offer.AddCoBuyerPdfDocument;
 using OpenRealtor.Application.Methods.Command.Offer.AddOffer;
+using OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocument;
+using OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromForm;
 using OpenRealtor.Application.Methods.Command.Offer.AddPreparation;
 using OpenRealtor.Application.Methods.Command.Offer.DeleteOffer;
 using OpenRealtor.Application.Methods.Command.Offer.UpdateOffer;
@@ -95,7 +96,17 @@ namespace OpenRealtor.API.Controllers
         /// <param name="command"></param>
         /// <returns></returns>
         [HttpPost]
-        public async Task<IActionResult> AddCoBuyerPdfDocument([FromBody] AddCoBuyerPdfDocumentCommand command) => Ok(await Mediator.Send(command));
+        public async Task<IActionResult> AddOfferPdfDocument([FromBody] AddOfferPdfDocumentCommand command) => Ok(await Mediator.Send(command));
+
+        /// <summary>
+        /// multipart/form-data
+        /// </summary>
+        /// <param name="command"></param>
+        /// <returns></returns>
+        [HttpPost]
+        [Consumes("multipart/form-data")]
+        public async Task<IActionResult> AddOfferPdfDocumentFromForm([FromForm] AddOfferPdfDocumentFromFormCommand command) => Ok(await Mediator.Send(command));
+
 
         /// <summary>
         /// return pdf 
