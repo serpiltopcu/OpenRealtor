@@ -1,6 +1,7 @@
 ﻿using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
@@ -21,7 +22,7 @@ using System.Threading.Tasks;
 namespace OpenRealtor.Application.Common.Services
 {
 
-    public class OfferService(ICurrentUserService currentUserService, IOpenRealtorContext context, IMailService mailService) : IOfferService
+    public class OfferService(ICurrentUserService currentUserService, IServiceProvider serviceProvider, IOpenRealtorContext context, IMailService mailService) : IOfferService
     {
         private readonly long _userId = currentUserService.GetUserId();
         string S(bool? b) => b.HasValue ? (b.Value ? "true" : "false") : null;
@@ -712,7 +713,12 @@ ActionDate = actionDate
             long offerId = EncryptDecryptHelper.Decrypt(data.OfferId) ?? 0;
             if (offerId == 0) return;
 
-            var attachments = await context.OfferDocuments
+         
+                using var scope = serviceProvider.CreateScope();
+               var dbContext = scope.ServiceProvider.GetRequiredService<IOpenRealtorContext>();
+            
+
+            var attachments = await dbContext.OfferDocuments
                 .Include(a => a.Document)
                 .AsNoTracking()
                 .Where(a => a.OfferId == offerId && a.IsActive && a.Document.IsActive)

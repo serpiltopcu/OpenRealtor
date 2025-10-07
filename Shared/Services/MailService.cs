@@ -1,4 +1,5 @@
-﻿using OpenRealtor.Domain.Interfaces;
+﻿using Microsoft.Extensions.DependencyInjection;
+using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
@@ -10,7 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace Shared.Services
 {
-    public class MailService(ICurrentUserService currentUserService, IConfigSettingService configSettingService, IOpenRealtorContext context) : IMailService
+    public class MailService(ICurrentUserService currentUserService, IConfigSettingService configSettingService, IServiceProvider serviceProvider) : IMailService
     {
         private string _error = null;
         public string GenerateOtp(int length = 6)
@@ -117,6 +118,9 @@ namespace Shared.Services
             {
                 fileIds = string.Join(", ", files.Select(a=>a.Id));
             }
+            using var scope = serviceProvider.CreateScope();
+          var  context = scope.ServiceProvider.GetRequiredService<IOpenRealtorContext>();
+
             context.EmailHistories.Add(new OpenRealtor.Domain.Entities.Users.EmailHistory()
             {
                 Body = mail.Body,
