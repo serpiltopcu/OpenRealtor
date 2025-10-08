@@ -45,6 +45,8 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetAllList
             else
             {
                 query = query.Where(a => a.DocumentTypeKey == request.Type);
+                request.Skip = 0;
+                request.Take = 5;
             }
 
             var totalCount = await query.CountAsync(cancellationToken);
@@ -71,7 +73,7 @@ namespace OpenRealtor.Application.Methods.Query.Documents.GetAllList
 
             var data = await baseQuery.ToListAsync(cancellationToken);
 
-            var model = data.Select(a => new GetAllListDto
+            var model = data.OrderByDescending(a=>a.Id).Select(a => new GetAllListDto
             {
                 Id = EncryptDecryptHelper.Encrypt(a.Id),
                 File = a.File,
