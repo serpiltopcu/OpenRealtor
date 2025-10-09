@@ -51,6 +51,11 @@
     };
         }
 
+        public static string[] GetLongType()
+        {
+            // Oracle, MSSQL, MySQL, PostgreSQL
+            return ["NUMBER(19)", "BIGINT", "BIGINT", "BIGINT"];
+        }
 
         public static string[] GetLongStringType()
         {
@@ -64,12 +69,12 @@
 
         public static string[] GetDatetimeType()
         {
-            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "DATETIME"];
+            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "TIMESTAMP(0)"];
         }
 
         public static string[] GetTimestampType()
         {
-            return ["TIMESTAMP(7)", "DATETIME2(7)", "DATETIME(6)", "TIMESTAMPTZ"];
+            return ["TIMESTAMP(7)", "DATETIME2(7)", "DATETIME(6)", "TIMESTAMP"];
         }
 
         public static string[] GetVarBinaryType()

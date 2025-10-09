@@ -1,8 +1,8 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata;
 using OpenRealtor.Domain.Configurations.Definitions;
 using OpenRealtor.Domain.Configurations.General;
 using OpenRealtor.Domain.Configurations.HomeSearchPreferences;
-using OpenRealtor.Domain.Configurations.Log.DefinitionLogs;
 using OpenRealtor.Domain.Configurations.Logs.HomeSearchPreferenceLogs;
 using OpenRealtor.Domain.Configurations.Logs.OfferLogs;
 using OpenRealtor.Domain.Configurations.Logs.UserLogs;
@@ -12,7 +12,6 @@ using OpenRealtor.Domain.Configurations.Users;
 using OpenRealtor.Domain.Entities.Definitions;
 using OpenRealtor.Domain.Entities.General;
 using OpenRealtor.Domain.Entities.HomeSearchPreferences;
-using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
 using OpenRealtor.Domain.Entities.Logs.HomeSearchPreferenceLogs;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
 using OpenRealtor.Domain.Entities.Logs.UserLogss;
@@ -80,8 +79,6 @@ namespace OpenRealtor.Persistence.Services
         //public DbSet<GuideLog> GuideLogs { get; set; }
         //public DbSet<GuideDetailLog> GuideDetailLogs { get; set; }
         //public DbSet<GuideDetailAttachmentLog> GuideDetailAttachmentLogs { get; set; }
-        public DbSet<DefinitionLog> DefinitionLogs { get; set; }
-        public DbSet<DefinitionDetailLog> DefinitionDetailLogs { get; set; }
         //public DbSet<PropertiesLog> PropertyLogs { get; set; }
         //public DbSet<PropertyDetailLog> PropertyDetailLogs { get; set; }
         //public DbSet<PropertyFeatureLog> PropertyFeatureLogs { get; set; }
@@ -103,7 +100,6 @@ namespace OpenRealtor.Persistence.Services
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
-
             modelBuilder.Entity<Message>()
                 .HasOne(m => m.Receiver)
                 .WithMany()
@@ -178,8 +174,6 @@ namespace OpenRealtor.Persistence.Services
             //modelBuilder.ApplyConfiguration(new FavouriteLogConfiguration(providerName));
             //modelBuilder.ApplyConfiguration(new FavouriteDetailLogConfiguration(providerName));
             modelBuilder.ApplyConfiguration(new HomeSearchPreferenceLogConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new DefinitionLogConfiguration(providerName));
-            modelBuilder.ApplyConfiguration(new DefinitionDetailLogConfiguration(providerName));
             //modelBuilder.ApplyConfiguration(new PropertiesLogConfiguration(providerName));
             //modelBuilder.ApplyConfiguration(new PropertyDetailLogConfiguration(providerName));
             //modelBuilder.ApplyConfiguration(new PropertyFeatureLogConfiguration(providerName));
@@ -197,10 +191,12 @@ namespace OpenRealtor.Persistence.Services
 
             #region SeedData
             modelBuilder.Entity<Definition>().HasData(SeedData.DefinitionSeed.Data());
-            modelBuilder.Entity<DefinitionDetail>().HasData(SeedData.DefinitionDetailSeed.Data());
+           modelBuilder.Entity<DefinitionDetail>().HasData(SeedData.DefinitionDetailSeed.Data());
             #endregion
 
             base.OnModelCreating(modelBuilder);
+
+           
         }
     }
 }

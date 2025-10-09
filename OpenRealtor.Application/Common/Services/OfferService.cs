@@ -1,6 +1,4 @@
-﻿using Microsoft.CodeAnalysis;
-using Microsoft.CodeAnalysis.CSharp.Syntax;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
@@ -15,9 +13,7 @@ using Shared.Dto.OfferModel;
 using Shared.Dto.UsertModels;
 using Shared.Helper;
 using Shared.Interfaces;
-using System;
 using System.Globalization;
-using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Common.Services
 {

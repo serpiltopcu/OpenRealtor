@@ -13,7 +13,7 @@ namespace Shared.Services
 {
     public class DefinitionService(IOpenRealtorContext context): IDefinitionService
     {
-        public async Task<List<GetDefinitionKeyModel>> GetDefinitionDetails(Guid?[] definitionIds, CancellationToken cancellationToken)
+        public async Task<List<GetDefinitionKeyModel>> GetDefinitionDetails(long[] definitionIds, CancellationToken cancellationToken)
         {
             var dto = await context.DefinitionDetails
                   .Include(y => y.Definition)
@@ -30,7 +30,7 @@ namespace Shared.Services
             return dto;
         }
 
-        public string GetDefinitionValue(List<GetDefinitionKeyModel> definitionKeyModels, Guid? definitionId, string key) { return definitionKeyModels
+        public string GetDefinitionValue(List<GetDefinitionKeyModel> definitionKeyModels, long? definitionId, string key) { return definitionKeyModels
                 .Find(a=> (a.DefinitionId == definitionId || definitionId == null) && a.Key == key)?.Value; }  
     }
 }

@@ -13,11 +13,10 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.ToTable("DefinitionDetails");
 
-            builder.HasKey(dd => dd.Id);
+            builder.HasKey(dd =>  dd.Id );
+            builder.Property(dd => dd.Id).HasColumnType(HelperService.GetColumnType(HelperService.GetLongType(), providerName));
 
-            builder.Property(dd => dd.Id).ValueGeneratedNever();
-
-            builder.Property(dd => dd.DefinitionId).IsRequired();
+            builder.Property(dd => dd.DefinitionId).IsRequired().HasColumnType(HelperService.GetColumnType(HelperService.GetLongType(), providerName));
 
             builder.Property(dd => dd.Key)
             .IsRequired()
@@ -37,6 +36,7 @@ namespace OpenRealtor.Domain.Configurations.Definitions
 
             builder.Property(e => e.DmlDate)
                     .IsRequired()
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId)

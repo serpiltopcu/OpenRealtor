@@ -18,7 +18,7 @@ public class OfferLogConfiguration(string providerName) : BaseLogEntityConfigura
 
         builder.Property(o => o.OfferId)
        .IsRequired()
-         .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+         .HasColumnType(HelperService.GetColumnType(HelperService.GetLongType(), providerName));
 
 
         builder.Property(o => o.PropertyAddress)

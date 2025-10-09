@@ -151,8 +151,7 @@ namespace OpenRealtor.Test
                     OtherContingency = new Application.Common.Dto.UpdateOfferOtherContingency() { IsSelect = false, },
                     Pest = new Application.Common.Dto.UpdateOfferContingencyInfoModel() { IsSelect = false },
                     Radon = new Application.Common.Dto.UpdateOfferContingencyInfoModel() { IsSelect = false },
-                },
-                PdfAttachment = System.Text.Encoding.UTF8.GetBytes("Bu bir test dosyası içeriğidir.")
+                }
 
             };
 

@@ -8,7 +8,7 @@ namespace Shared.Dto.DefinitionModels
 {
     public class GetDefinitionKeyModel
     {
-        public Guid DefinitionId{ get; set; }
+        public long DefinitionId{ get; set; }
         public string Key { get; set; }
         public string Value { get; set; }
     }

@@ -21,7 +21,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.HomeSearchPreferenceLogs
 
             builder.Property(o => o.HomeSearchPreferenceId)
             .IsRequired()
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetIntType(), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetLongType(), providerName));
 
             builder.Property(oc => oc.MinPrice)
                        .IsRequired()

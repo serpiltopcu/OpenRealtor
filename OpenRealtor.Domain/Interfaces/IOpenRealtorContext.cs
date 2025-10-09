@@ -3,17 +3,12 @@ using Microsoft.EntityFrameworkCore.ChangeTracking;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using OpenRealtor.Domain.Entities.Definitions;
 using OpenRealtor.Domain.Entities.General;
-using OpenRealtor.Domain.Entities.Guides;
 using OpenRealtor.Domain.Entities.HomeSearchPreferences;
-using OpenRealtor.Domain.Entities.Logs.DefinitionLogs;
-using OpenRealtor.Domain.Entities.Logs.GuideLogs;
 using OpenRealtor.Domain.Entities.Logs.HomeSearchPreferenceLogs;
 using OpenRealtor.Domain.Entities.Logs.OfferLogs;
-using OpenRealtor.Domain.Entities.Logs.PropertyLogs;
 using OpenRealtor.Domain.Entities.Logs.UserLogss;
 using OpenRealtor.Domain.Entities.Messages;
 using OpenRealtor.Domain.Entities.Offers;
-using OpenRealtor.Domain.Entities.Property;
 using OpenRealtor.Domain.Entities.Users;
 
 namespace OpenRealtor.Domain.Interfaces
@@ -67,8 +62,6 @@ namespace OpenRealtor.Domain.Interfaces
         //DbSet<GuideLog> GuideLogs { get; set; }
         //DbSet<GuideDetailLog> GuideDetailLogs { get; set; }
         //DbSet<GuideDetailAttachmentLog> GuideDetailAttachmentLogs { get; set; }
-        DbSet<DefinitionLog> DefinitionLogs { get; set; }
-        DbSet<DefinitionDetailLog> DefinitionDetailLogs { get; set; }
         //DbSet<PropertiesLog> PropertyLogs { get; set; }
         //DbSet<PropertyDetailLog> PropertyDetailLogs { get; set; }
         //DbSet<PropertyFeatureLog> PropertyFeatureLogs { get; set; }
