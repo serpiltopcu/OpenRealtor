@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Offer.GetOfferList
         private async Task<DefaultResponse<List<GetOfferListDto>>> GetOfferList(GetOfferListQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<List<GetOfferListDto>>.Failure("YouAreNotAdmin");
+                return DefaultResponse<List<GetOfferListDto>>.Failure("Admin:YouAreNotAdmin");
 
             var query = context.Offers
                 .Include(a => a.Buyer)

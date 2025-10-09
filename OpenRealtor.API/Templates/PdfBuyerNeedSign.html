@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        .container {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f6f6f6;
+            color: #333;
+        }
+
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .btn {
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            padding: 10px 15px;
+            display: inline-block;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="box">
+            <p>Hi {{FullName}},</p>
+            <p>
+                You're offer's updated  for <b>{{Address}}</b>.
+            </p>
+
+            <p>To move forward, your signature is required.</p>
+            <p>
+                The offer can’t be sent to the seller until both buyers have signed.
+            </p>
+
+            <p>
+                Please click the link below to securely review and sign the offer:
+            </p>
+            <p>
+                <a href="{{link}}">
+                    🔗 Click Here to Sign the Offer
+                </a>
+            </p>
+
+            <p>
+                If you have any questions or need help, just reply to this email. We’re here to help.
+            </p>
+
+            <p>
+                Thanks for using <b>Opentrue</b> — we’re excited to help you take the next step!
+            </p>
+
+            <p><b>Warmly,</b></p>
+            <p><b>The Opentrue Team</b></p>
+            <hr />
+            <p style="font-size: 12px; color: gray;">This is an automated email. Please do not reply.</p>
+        </div>
+    </div>
+</body>
+</html>

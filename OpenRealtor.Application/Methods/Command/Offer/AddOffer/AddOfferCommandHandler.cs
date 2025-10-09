@@ -33,8 +33,6 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             if (offer == null)
                 offer = await AddOffer(request, ct);
 
-            string attachmentName = null;
-
             var upsert = MapToUpsert(request);
 
             await offerService.UpdateOffer(offer, upsert, ct, request.IsDraft ? request.CurrentStep : 0);
@@ -58,62 +56,20 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
             if (!request.IsDraft)
             {
-                attachmentName = offerService.CreateAttachmentName(request.Buyer.FirstName+ " "+request.Buyer.LastName, request.PropertyAddress);
 
                 offer.IsDraft = false;
                 offer.StatusKey = upsert.Buyer?.WillBuyWithSomeoneElse == true
                     ? OfferStatusKeyModel.WaitingCoBuyerSignature
                     : OfferStatusKeyModel.Received;
-
-                await offerService.UpdatePdfAttachment(request.PdfAttachment, offer.Id, DocumentTypeKeyModel.BuyerPdfDocument, attachmentName, ct);
             }
 
             await context.SaveChangesAsync(ct);
             await tx.CommitAsync(ct);
 
-            if (!request.IsDraft)
-            {
-                try
-                {
-                    if (request.Buyer?.WillBuyWithSomeoneElse == true && request.CoBuyer != null)
-                    {
-                        await SendMailInfoQueryModel(EmailTypeModel.PdfCoBuyerNeedSign, offer, request, ct);
-                    }
-                    await SendMailInfoQueryModel(EmailTypeModel.ReceivedBuyer,  offer, request, ct);
-
-
-                    await SendMailInfoQueryModel(EmailTypeModel.PdfReceive,  offer, request, ct);
-                }
-                catch
-                {
-
-                }
-            }
-
             return DefaultResponse<string>.Successful(EncryptDecryptHelper.Encrypt(offer.Id));
         }
 
-        private async Task SendMailInfoQueryModel(string emailType, Domain.Entities.Offers.Offer offer, AddOfferCommand request, CancellationToken ct)
-        {
-            await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
-            {
-                CoBuyer = request.CoBuyer == null ? null : new Common.Dto.SendMailInfoQueryModel
-                {
-                    Name = $"{request.CoBuyer?.FirstName} {request.CoBuyer?.LastName}",
-                    Email = request.CoBuyer?.Email
-                },                
-                Address = offer.PropertyAddress,
-                EmailType = emailType,
-                OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
-                Date = DateTime.UtcNow,
-                Buyer = new Common.Dto.SendMailInfoQueryModel
-                {
-                    Name = $"{request.Buyer.FirstName} {request.Buyer.LastName}",
-                    Email = request.Buyer.Email
-                },
-            }, ct);
-        }
-
+       
         /// <summary>
         /// AddOfferCommand → UpsertOfferCommandModel map. OfferService.Update* metodlarıyla uyum için.
         /// </summary>
@@ -133,7 +89,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 ClosingDate = req.ClosingDate,
                 ClosingTime = req.ClosingTime,
                 OfferValidityTime = req.OfferValidityTime,
-
+                BuyerCommissionRate = req.BuyerCommissionRate,
                 Buyer = req.Buyer,
                 CoBuyer = req.CoBuyer,
                 ContingencyData = req.ContingencyData,
@@ -195,7 +151,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                         ? OfferStatusKeyModel.WaitingCoBuyerSignature
                         : OfferStatusKeyModel.Received),
                 IsDraft = request.IsDraft,
-                CurrentStep = request.CurrentStep
+                CurrentStep = request.CurrentStep,
+                BuyerCommissionRate = request.BuyerCommissionRate,
             };
 
             await context.Offers.AddAsync(dto, ct);

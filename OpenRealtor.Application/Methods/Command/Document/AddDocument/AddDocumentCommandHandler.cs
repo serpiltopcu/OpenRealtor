@@ -18,6 +18,10 @@ namespace OpenRealtor.Application.Methods.Command.Document.AddDocument
 
         private async Task<DefaultResponse<string>> AddDocumentHandle(AddDocumentCommand request, CancellationToken cancellationToken)
         {
+
+            if (request.File == null || request.File.Length == 0)
+                return DefaultResponse<string>.Failure("");
+
             var newDoc = new UserDocument()
             {
                 ContentType = request.ContentType,

@@ -22,7 +22,7 @@ namespace OpenRealtor.Application.Methods.Query.HomePreference.GetDetail
             var data = await context.HomeSearchPreferences.AsNoTracking().FirstOrDefaultAsync(a => a.Id == id , cancellationToken);
 
             if (data == null)
-                return DefaultResponse<GetDetailDto>.Failure("HomePreerenceIsNotFound!");
+                return DefaultResponse<GetDetailDto>.Failure("HomePreferenceIsNotFound");
 
             var model = new GetDetailDto()
             {

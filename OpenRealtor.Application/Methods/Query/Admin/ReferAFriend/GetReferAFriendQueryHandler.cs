@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.ReferAFriend
         private async Task<DefaultResponse<List<GetReferAFriendDto>>> GetReferAFriendList(GetReferAFriendQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<List<GetReferAFriendDto>>.Failure("YouAreNotAdmin");
+                return DefaultResponse<List<GetReferAFriendDto>>.Failure("Admin:YouAreNotAdmin");
 
             var list = await context.ReferAFriends.AsNoTracking()
                 .Select(a => new GetReferAFriendDto()

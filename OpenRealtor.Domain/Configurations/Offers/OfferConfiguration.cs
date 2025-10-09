@@ -66,6 +66,9 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
            .IsRequired();
 
         builder.Property(o => o.CurrentStep);
+
+        builder.Property(o => o.BuyerCommissionRate)
+   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
     }
 }
 

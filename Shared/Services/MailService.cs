@@ -1,4 +1,5 @@
-﻿using OpenRealtor.Domain.Interfaces;
+﻿using Microsoft.Extensions.DependencyInjection;
+using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Interfaces;
@@ -10,7 +11,7 @@ using System.Text.RegularExpressions;
 
 namespace Shared.Services
 {
-    public class MailService(ICurrentUserService currentUserService, IConfigSettingService configSettingService, IOpenRealtorContext context) : IMailService
+    public class MailService(ICurrentUserService currentUserService, IConfigSettingService configSettingService, IServiceProvider serviceProvider) : IMailService
     {
         private string _error = null;
         public string GenerateOtp(int length = 6)
@@ -117,6 +118,9 @@ namespace Shared.Services
             {
                 fileIds = string.Join(", ", files.Select(a=>a.Id));
             }
+            using var scope = serviceProvider.CreateScope();
+          var  context = scope.ServiceProvider.GetRequiredService<IOpenRealtorContext>();
+
             context.EmailHistories.Add(new OpenRealtor.Domain.Entities.Users.EmailHistory()
             {
                 Body = mail.Body,
@@ -157,6 +161,9 @@ namespace Shared.Services
                 case "PdfCoBuyerNeedSign":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfCoBuyerNeedSign.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
+                case "PdfBuyerNeedSign":
+                    templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfBuyerNeedSign.html");
+                    return await File.ReadAllTextAsync(templatePath, cancellationToken);
                 case "PdfReceive":
                     templatePath = Path.Combine(Directory.GetCurrentDirectory(), "Templates", "PdfReceive.html");
                     return await File.ReadAllTextAsync(templatePath, cancellationToken);
@@ -190,7 +197,6 @@ namespace Shared.Services
             return template;
         }
 
-        // 1) GENEL AMAÇLI TEK METOD
         public async Task<string> GetEmailBody(
             string type,
             CancellationToken ct,
@@ -223,7 +229,7 @@ namespace Shared.Services
         public async Task<string> GetForgotPasswordEmailBody(string fullName, string code, CancellationToken cancellationToken)
         {
             var template = await GetBasicEmailBody(fullName, EmailTypeModel.ForgotPassword, cancellationToken);
-            template = template.Replace("{{ResetLink}}", GetResetLink(code));
+            template = template.Replace("{{resetUrl}}", GetResetLink(code));
             return template;
         }
 
@@ -236,16 +242,17 @@ namespace Shared.Services
 
         public string GetSubjectTitle(string type, string address = null, DateTime? date = null)
         {
-            string addStr = !string.IsNullOrEmpty(address) ? address.Substring(0, Math.Min(address.Length, 10)) : null;
+            string addStr = !string.IsNullOrEmpty(address) ? address.Split(',')[0] : null;
             return type switch
             {
                 "Otp" => "Opentrue - Your One-Time Verification Code",
                 "ForgotPassword" => "Opentrue - Forgot your password? Here’s the reset link",
                 "ConfirmEmail" => "Opentrue - Please confirm your email",
-                "PdfCoBuyerNeedSign" => $"Opentrue - We Received Your Offer for {addStr}..",
-                "ReceivedBuyer" => $"Opentrue - We Received Your Offer for {addStr}..",
-                "WaitingCoBuyerSign-ReceivedBuyer" => $"Opentrue - Your Signature Is Needed to Complete the Offer for {addStr}..",
-                "CompletedPdfSender" => $"Opentrue - All Signatures Complete for {addStr}..",
+                "PdfCoBuyerNeedSign" => $"Opentrue - We Received Your Offer for {addStr}",
+                "PdfBuyerNeedSign" => $"Opentrue - We Updated Your Offer for {addStr}",
+                "ReceivedBuyer" => $"Opentrue - We Received Your Offer for {addStr}",
+                "WaitingCoBuyerSign-ReceivedBuyer" => $"Opentrue - Your Signature Is Needed to Complete the Offer for {addStr}",
+                "CompletedPdfSender" => $"Opentrue - All Signatures Complete for {addStr}",
                 "PdfReceive" => $"Opentrue - A new Offer created  on {date.Value.ToLongDateString()}",
                 _ => "Notification from Our System"
             };
@@ -253,7 +260,7 @@ namespace Shared.Services
 
         public string GetConfirmActionLink(string code)
         {
-            return $"{configSettingService.GetBaseUrl()}confirmemail?code={code}";
+            return $"{configSettingService.GetBaseUrl()}/confirm-email?code={code}";
         }
 
         public string GetOfferDetailLink(string offerId)
@@ -269,7 +276,7 @@ namespace Shared.Services
 
         public string GetResetLink(string code)
         {
-            return $"{configSettingService.GetBaseUrl()}reset-password?token={code}";
+            return $"{configSettingService.GetBaseUrl()}/reset-password?token={code}";
         }
     }
 }

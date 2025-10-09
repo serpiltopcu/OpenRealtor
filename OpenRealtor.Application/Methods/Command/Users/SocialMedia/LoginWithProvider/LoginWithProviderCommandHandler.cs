@@ -3,6 +3,7 @@ using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Interfaces;
+using OpenRealtor.Application.Methods.Command.Users.Login;
 using OpenRealtor.Domain.Entities.Users;
 using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
@@ -67,7 +68,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                     var tokenResponse = JsonSerializer.Deserialize<FacebookTokenResponse>(tokenResponseModel);
 
                     if (tokenResponse?.access_token == null)
-                        return DefaultResponse<LoginWithProviderDto>.Failure("TokenIsNotFound");
+                        return DefaultResponse<LoginWithProviderDto>.Failure("User:TokenIsNotFound");
 
                     var userUrl = $"https://graph.facebook.com/me?fields=id,name,email,first_name,last_name&access_token={tokenResponse.access_token}";
                     var userModel = await streamRequestService.GET(new Shared.Dto.General.StreamRequestModel()
@@ -82,7 +83,7 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
 
                     if (user.email.IsNullOrEmpty())
                     {
-                        return DefaultResponse<LoginWithProviderDto>.Failure("EmailIsRequired");
+                        return DefaultResponse<LoginWithProviderDto>.Failure("User:EmailIsRequired");
                     }
 
                     userData = new LoginData()
@@ -145,18 +146,22 @@ configSettingService) : IRequestHandler<LoginWithProviderCommand, DefaultRespons
                 user = newUser;
             }
 
-            var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name);
+            var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name, user.RoleTypeKey);
 
             tokenService.CreateUserTokenLog(user.Id, tokenDto);
 
             var loginDto = new LoginWithProviderDto
             {
                 Token = tokenDto.Token,
+                RefreshToken = tokenDto.RefreshToken,
                 User = new LoginWithProviderUserInfo()
                 {
                     Email = user.Email,
                     Name = user.Name,
-                    Id = user.Id
+                    SurName = user.LastName,
+                    Id = user.Id,
+                    PhoneNumber = user.PhoneNumber,
+                    RoleType = user.RoleTypeKey
                 },
             };
 

@@ -26,7 +26,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
         private async Task<DefaultResponse> UpdateOfferStatus(UpdateOfferStatusCommand request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse.Failure("YouAreNotAdmin");
+                return DefaultResponse.Failure("Admin:YouAreNotAdmin");
 
             var offer = await context.Offers
                 .FindAsync(new object[] { request.Id }, cancellationToken);

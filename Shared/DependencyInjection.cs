@@ -14,6 +14,9 @@ public static class DependencyInjection
         services.AddTransient<ICurrentUserService, CurrentUserService>();
         services.AddScoped<IDefinitionService, DefinitionService>();
         services.AddScoped<IMailService, MailService>();
+        services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
+        services.AddHostedService<QueuedHostedService>();
+
         return services;
     }
 }

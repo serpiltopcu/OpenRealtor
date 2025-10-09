@@ -18,7 +18,7 @@ namespace OpenRealtor.Application.Methods.Query.User.GetProfile
 
             if (user == null)
             {
-                return DefaultResponse<GetProfileDto>.Failure("User not found");
+                return DefaultResponse<GetProfileDto>.Failure("UserNotFound");
             }
 
             return DefaultResponse<GetProfileDto>.Successful(new GetProfileDto

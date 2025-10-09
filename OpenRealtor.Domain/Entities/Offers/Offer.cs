@@ -29,6 +29,7 @@ public class Offer : BaseEntity
     public bool IsDraft { get; set; }
     public int CurrentStep { get; set; }
     public string StatusReason { get; set; }
+    public string BuyerCommissionRate { get; set; }
 
     public Offer()
     {
@@ -67,6 +68,7 @@ public class Offer : BaseEntity
         PSSignDate = arg.PSSignDate,
         PurchasePrice = arg.PurchasePrice,
         StatusKey = arg.StatusKey,
-        LogDate = DateTime.UtcNow
+        LogDate = DateTime.UtcNow,
+        BuyerCommissionRate = arg.BuyerCommissionRate,
     };
 }

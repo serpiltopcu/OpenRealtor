@@ -20,15 +20,15 @@ public class LoginCommandHandler(IOpenRealtorContext context, ITokenService toke
 
         if (user == null)
         {
-            return DefaultResponse<LoginDto>.Failure("EmailNotFound!");
+            return DefaultResponse<LoginDto>.Failure("User:EmailNotFound");
         }
 
-        //bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.Password);
+        bool isPasswordValid = BCrypt.Net.BCrypt.Verify(request.Password, user.Password);
 
-        //if (!isPasswordValid )
-        //{
-        //    return DefaultResponse<LoginDto>.Failure("PasswordIsWrong!");
-        //}
+        if (!isPasswordValid)
+        {
+            return DefaultResponse<LoginDto>.Failure("User:PasswordIsWrong");
+        }
 
         var tokenDto = tokenService.CreateToken(user.Id.ToString(), user.Name, user.RoleTypeKey);
 

@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.IdentityModel.Tokens;
 using OpenRealtor.Application.Common.Dto;
 using OpenRealtor.Application.Common.Interfaces;
@@ -17,7 +18,7 @@ using System.Globalization;
 namespace OpenRealtor.Application.Common.Services
 {
 
-    public class OfferService(ICurrentUserService currentUserService, IOpenRealtorContext context, IMailService mailService) : IOfferService
+    public class OfferService(ICurrentUserService currentUserService, IServiceProvider serviceProvider, IOpenRealtorContext context, IMailService mailService) : IOfferService
     {
         private readonly long _userId = currentUserService.GetUserId();
         string S(bool? b) => b.HasValue ? (b.Value ? "true" : "false") : null;
@@ -28,6 +29,7 @@ namespace OpenRealtor.Application.Common.Services
         {
             var now = DateTime.UtcNow;
 
+            offer.BuyerCommissionRate  = request.BuyerCommissionRate;
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
             offer.PurchasePrice = request.PurchasePrice;
@@ -707,7 +709,12 @@ ActionDate = actionDate
             long offerId = EncryptDecryptHelper.Decrypt(data.OfferId) ?? 0;
             if (offerId == 0) return;
 
-            var attachments = await context.OfferDocuments
+         
+                using var scope = serviceProvider.CreateScope();
+               var dbContext = scope.ServiceProvider.GetRequiredService<IOpenRealtorContext>();
+            
+
+            var attachments = await dbContext.OfferDocuments
                 .Include(a => a.Document)
                 .AsNoTracking()
                 .Where(a => a.OfferId == offerId && a.IsActive && a.Document.IsActive)
@@ -775,6 +782,19 @@ ActionDate = actionDate
                                           });
                     subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Address, data.Date);
                     await mailService.SendMail([data.CoBuyer.Email], subject, template, files);
+                    break;
+
+                case EmailTypeModel.PdfBuyerNeedSign:
+                    template = await mailService.GetEmailBody(
+                                          EmailTypeModel.PdfBuyerNeedSign, cancellationToken,
+                                          new Dictionary<string, string>
+                                          {
+                                              ["FullName"] = data.CoBuyer.Name,
+                                              ["Address"] = data.Address,
+                                              ["Link"] = mailService.GetOfferDetailLink(data.OfferId)
+                                          });
+                    subject = mailService.GetSubjectTitle(EmailTypeModel.PdfCoBuyerNeedSign, data.Address, data.Date);
+                    await mailService.SendMail([data.Buyer.Email], subject, template, files);
                     break;
 
                 case EmailTypeModel.CompletedPdfSender:

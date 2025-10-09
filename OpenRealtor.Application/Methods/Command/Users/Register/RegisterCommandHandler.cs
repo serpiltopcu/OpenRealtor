@@ -26,7 +26,7 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
 
         if (user!= null)
         {
-            return DefaultResponse<RegisterDto>.Failure("EmailHasBeenSaved");
+            return DefaultResponse<RegisterDto>.Failure("User:EmailHasBeenSaved");
         }
 
         using var transaction = await context.Database.BeginTransactionAsync(cancellationToken);

@@ -1,3 +1,24 @@
 {
-
+  "Admin": {
+    "YouAreNotAdmin": "You are not an administrator."
+  },
+  "HomePreferenceIsNotFound": "Home preference could not be found.",
+  "OfferIsNotFound": "Offer could not be found.",
+  "UserNotFound": "User could not be found.",
+  "DocumentIsNotFound": "Document could not be found.",
+  "InvalidOfferId": "The provided offer ID is invalid.",
+  "TaskIsNotFound": "Task could not be found.",
+  "FailureRequest": "The request has failed.",
+  "User": {
+    "EmailHasBeenSaved": "This email is already in use. Please sign in or use a different email.",
+    "TokenInvalidOrExpire": "The token is invalid or has expired.",
+    "EmailNotFound": "The email address could not be found.",
+    "PasswordIsWrong": "The password entered is incorrect.",
+    "TokenIsNotValid": "The token is not valid.",
+    "TokenIsNotFound": "The token could not be found.",
+    "EmailIsRequired": "An email address is required."
+  },
+  "Error": "An unexpected error has occurred.",
+  "YouAreNotAuthorizedToViewThisOffer": "You are not authorized to view this offer.",
+  "PdfIsNotFound": "The PDF file could not be found."
 }

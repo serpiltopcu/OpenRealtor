@@ -12,6 +12,7 @@ using OpenRealtor.Application.Methods.Command.Users.Sms.AddPhoneVerification;
 using OpenRealtor.Application.Methods.Command.Users.SocialMedia.LoginWithProvider;
 using OpenRealtor.Application.Methods.Command.Users.Token.RefreshToken;
 using OpenRealtor.Application.Methods.Command.Users.UpdateProfile;
+using OpenRealtor.Application.Methods.Query.User.CheckResetPasswordToken;
 using OpenRealtor.Application.Methods.Query.User.GetProfile;
 using OpenRealtor.Application.Methods.Query.User.Sms.CheckPhoneVerification;
 
@@ -36,6 +37,14 @@ namespace OpenRealtor.API.Controllers
         [Authorize]
         [HttpGet]
         public async Task<IActionResult> CheckPhoneVerification([FromQuery] CheckPhoneVerificationQuery query) => Ok(await Mediator.Send(query));
+
+        /// <summary>
+        /// check reset password token
+        /// </summary>
+        /// <param name="query"></param>
+        /// <returns></returns>
+        [HttpGet]
+        public async Task<IActionResult> CheckResetPasswordToken([FromQuery] CheckResetPasswordTokenQuery query) => Ok(await Mediator.Send(query));
 
         [Authorize]
         [HttpPost]

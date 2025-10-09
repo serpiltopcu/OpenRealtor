@@ -9,7 +9,9 @@ using System.Threading.Tasks;
 
 namespace OpenRealtor.Application.Methods.Query.Documents.GetAllList;
 
-public class GetAllListQuery:IRequest<DefaultResponse<List<GetAllListDto>>>
+public class GetAllListQuery:IRequest<DefaultResponseWithTotalCount<List<GetAllListDto>>>
 {
     public string Type { get; set; }
+    public int? Skip { get; set; }
+    public int? Take { get; set; }
 }

@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Methods.Query.Admin.User.GetUserList
         private async Task<DefaultResponse<List<GetUserListDto>>> GetUserList(GetUserListQuery request, CancellationToken cancellationToken)
         {
             if (!adminService.IsAdmin())
-                return DefaultResponse<List<GetUserListDto>>.Failure("YouAreNotAdmin");
+                return DefaultResponse<List<GetUserListDto>>.Failure("Admin:YouAreNotAdmin");
 
             var data = await context.Users
                 .AsNoTracking()
