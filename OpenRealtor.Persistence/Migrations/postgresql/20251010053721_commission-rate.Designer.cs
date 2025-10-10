@@ -12,8 +12,8 @@ using OpenRealtor.Persistence.Services;
 namespace OpenRealtor.Persistence.Migrations.postgresql
 {
     [DbContext(typeof(OpenRealtorPostgreSqlContext))]
-    [Migration("20250911124607_postgre")]
-    partial class postgre
+    [Migration("20251010053721_commission-rate")]
+    partial class commissionrate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,7 +38,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("TIMESTAMP(0)")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -60,6 +60,158 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.HasKey("Id");
 
                     b.ToTable("Definitions", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Description = "Role of users",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "User_Role"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Description = "Status of users",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "User_Status"
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            Description = "Property status",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "Property_Status_Key"
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            Description = "Property type",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "Property_Type_Key"
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            Description = "Property listening type",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "Property_Listening_Type_Key"
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            Description = "Property listening status",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "Property_Listening_Status_Key"
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            Description = "Feature Parameter",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "Feature_Parameter_Key"
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            Description = "OfferStatusKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "OfferStatusKey"
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            Description = "DownPaymentTypeKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "DownPaymentTypeKey"
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            Description = "ContingencyTypeKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "ContingencyTypeKey"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Description = "MessageStatusKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "MessageStatusKey"
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            Description = "HomePreferenceHomeTypeKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "HomePreferenceHomeTypeKey"
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            Description = "HomePreferenceOptionKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "HomePreferenceOptionKey"
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            Description = "HomePreferenceStatusKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "HomePreferenceStatusKey"
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            Description = "HomePreferenceBuyingTimeFrameKey",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Value = "HomePreferenceBuyingTimeFrameKey"
+                        });
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Definitions.DefinitionDetail", b =>
@@ -78,7 +230,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("TIMESTAMP(0)")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -109,6 +261,892 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.HasIndex("DefinitionId");
 
                     b.ToTable("DefinitionDetails", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            DefinitionId = 1L,
+                            Description = "Admin",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "Admin",
+                            Order = (short)0,
+                            Value = "Admin"
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            DefinitionId = 1L,
+                            Description = "Agent",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "Ag",
+                            Order = (short)0,
+                            Value = "Agent"
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            DefinitionId = 1L,
+                            Description = "Customer",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "C",
+                            Order = (short)0,
+                            Value = "Customer"
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            DefinitionId = 2L,
+                            Description = "Active",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "A",
+                            Order = (short)0,
+                            Value = "Active"
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            DefinitionId = 2L,
+                            Description = "pending",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "P",
+                            Order = (short)0,
+                            Value = "pending"
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            DefinitionId = 2L,
+                            Description = "banned",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "B",
+                            Order = (short)0,
+                            Value = "banned"
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            DefinitionId = 2L,
+                            Description = "inactive",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "IA",
+                            Order = (short)0,
+                            Value = "InActive"
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            DefinitionId = 7L,
+                            Description = "Home",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "1",
+                            Order = (short)0,
+                            Value = "Home"
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            DefinitionId = 7L,
+                            Description = "Apartment",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "2",
+                            Order = (short)0,
+                            Value = "Apartment"
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            DefinitionId = 7L,
+                            Description = "Town House",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "3",
+                            Order = (short)0,
+                            Value = "TownHouse"
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            DefinitionId = 7L,
+                            Description = "Agent",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "1",
+                            Order = (short)0,
+                            Value = "Agent"
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            DefinitionId = 7L,
+                            Description = "Owner",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "2",
+                            Order = (short)0,
+                            Value = "Owner"
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            DefinitionId = 5L,
+                            Description = "active",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "A",
+                            Order = (short)0,
+                            Value = "Active"
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            DefinitionId = 5L,
+                            Description = "inactive",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "IA",
+                            Order = (short)0,
+                            Value = "InActive"
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            DefinitionId = 4L,
+                            Description = "For Sale",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "1",
+                            Order = (short)0,
+                            Value = "For_Sale"
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            DefinitionId = 4L,
+                            Description = "Sold",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "2",
+                            Order = (short)0,
+                            Value = "Sold"
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            DefinitionId = 8L,
+                            Description = "Garage Spaces",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "GarageSpaces",
+                            Order = (short)0,
+                            Value = "GarageSpaces"
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            DefinitionId = 8L,
+                            Description = "Has Pool",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "HasPool",
+                            Order = (short)0,
+                            Value = "HasPool"
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            DefinitionId = 8L,
+                            Description = "Has Fireplace",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "HasFireplace",
+                            Order = (short)0,
+                            Value = "HasFireplace"
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            DefinitionId = 8L,
+                            Description = "Has Basement",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "HasBasement",
+                            Order = (short)0,
+                            Value = "HasBasement"
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            DefinitionId = 8L,
+                            Description = "Air Conditioning Type",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "AirConditioningType",
+                            Order = (short)0,
+                            Value = "AirConditioningType"
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            DefinitionId = 8L,
+                            Description = "Heating Type",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "HeatingType",
+                            Order = (short)0,
+                            Value = "HeatingType"
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            DefinitionId = 10L,
+                            Description = "%",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "%",
+                            Order = (short)0,
+                            Value = "%"
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            DefinitionId = 10L,
+                            Description = "$",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "$",
+                            Order = (short)0,
+                            Value = "$"
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            DefinitionId = 9L,
+                            Description = "Received",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "RC",
+                            Order = (short)0,
+                            Value = "Received"
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            DefinitionId = 9L,
+                            Description = "Submitted",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "S",
+                            Order = (short)0,
+                            Value = "Submitted"
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            DefinitionId = 9L,
+                            Description = "Accepted",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "A",
+                            Order = (short)0,
+                            Value = "Accepted"
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            DefinitionId = 9L,
+                            Description = "AcceptedAsBackup",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "AB",
+                            Order = (short)0,
+                            Value = "AcceptedAsBackup"
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            DefinitionId = 9L,
+                            Description = "Rejected",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "RJ",
+                            Order = (short)0,
+                            Value = "Rejected"
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            DefinitionId = 9L,
+                            Description = "CounterOffer",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "CO",
+                            Order = (short)0,
+                            Value = "CounterOffer"
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            DefinitionId = 9L,
+                            Description = "Draft",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "D",
+                            Order = (short)0,
+                            Value = "Draft"
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            DefinitionId = 9L,
+                            Description = "Waiting for Co-buyer’s Signature",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "WCS",
+                            Order = (short)0,
+                            Value = "Waiting for Co-buyer’s Signature"
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            DefinitionId = 11L,
+                            Description = "Mortgage",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "M",
+                            Order = (short)0,
+                            Value = "Mortgage"
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            DefinitionId = 11L,
+                            Description = "Inspection",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "I",
+                            Order = (short)0,
+                            Value = "Inspection"
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            DefinitionId = 11L,
+                            Description = "Pest Inspection",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "PI",
+                            Order = (short)0,
+                            Value = "Pest Inspection"
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            DefinitionId = 11L,
+                            Description = "Radon",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "R",
+                            Order = (short)0,
+                            Value = "Radon"
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            DefinitionId = 11L,
+                            Description = "Delivered",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "D",
+                            Order = (short)0,
+                            Value = "Delivered"
+                        },
+                        new
+                        {
+                            Id = 38L,
+                            DefinitionId = 11L,
+                            Description = "Read",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "R",
+                            Order = (short)0,
+                            Value = "Read"
+                        },
+                        new
+                        {
+                            Id = 39L,
+                            DefinitionId = 3L,
+                            Description = "Send",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "S",
+                            Order = (short)0,
+                            Value = "Send"
+                        },
+                        new
+                        {
+                            Id = 40L,
+                            DefinitionId = 13L,
+                            Description = "Garage",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "01",
+                            Order = (short)0,
+                            Value = "Garage"
+                        },
+                        new
+                        {
+                            Id = 41L,
+                            DefinitionId = 13L,
+                            Description = "Pool",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "02",
+                            Order = (short)0,
+                            Value = "Pool"
+                        },
+                        new
+                        {
+                            Id = 42L,
+                            DefinitionId = 13L,
+                            Description = "Outdoor Space",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "03",
+                            Order = (short)0,
+                            Value = "Outdoor Space"
+                        },
+                        new
+                        {
+                            Id = 43L,
+                            DefinitionId = 13L,
+                            Description = "View",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "04",
+                            Order = (short)0,
+                            Value = "View"
+                        },
+                        new
+                        {
+                            Id = 44L,
+                            DefinitionId = 13L,
+                            Description = "Central Air",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "05",
+                            Order = (short)0,
+                            Value = "Central Air"
+                        },
+                        new
+                        {
+                            Id = 45L,
+                            DefinitionId = 13L,
+                            Description = "Finished Basement",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "06",
+                            Order = (short)0,
+                            Value = "Finished Basement"
+                        },
+                        new
+                        {
+                            Id = 46L,
+                            DefinitionId = 13L,
+                            Description = "Open Floor Plan",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "07",
+                            Order = (short)0,
+                            Value = "Open Floor Plan"
+                        },
+                        new
+                        {
+                            Id = 47L,
+                            DefinitionId = 13L,
+                            Description = "Patio/Porch",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "08",
+                            Order = (short)0,
+                            Value = "Patio/Porch"
+                        },
+                        new
+                        {
+                            Id = 48L,
+                            DefinitionId = 13L,
+                            Description = "Large Kitchen",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "09",
+                            Order = (short)0,
+                            Value = "Large Kitchen"
+                        },
+                        new
+                        {
+                            Id = 49L,
+                            DefinitionId = 13L,
+                            Description = "Hardwood Floor",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "010",
+                            Order = (short)0,
+                            Value = "Hardwood Floor"
+                        },
+                        new
+                        {
+                            Id = 50L,
+                            DefinitionId = 13L,
+                            Description = "Good School District",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "011",
+                            Order = (short)0,
+                            Value = "Good School District"
+                        },
+                        new
+                        {
+                            Id = 51L,
+                            DefinitionId = 13L,
+                            Description = "Home Office",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "012",
+                            Order = (short)0,
+                            Value = "Home Office"
+                        },
+                        new
+                        {
+                            Id = 52L,
+                            DefinitionId = 13L,
+                            Description = "Fenced Backyard",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "013",
+                            Order = (short)0,
+                            Value = "Fenced Backyard"
+                        },
+                        new
+                        {
+                            Id = 53L,
+                            DefinitionId = 13L,
+                            Description = "Fireplace",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "014",
+                            Order = (short)0,
+                            Value = "Fireplace"
+                        },
+                        new
+                        {
+                            Id = 54L,
+                            DefinitionId = 13L,
+                            Description = "Recently Built",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "015",
+                            Order = (short)0,
+                            Value = "Recently Built"
+                        },
+                        new
+                        {
+                            Id = 55L,
+                            DefinitionId = 13L,
+                            Description = "No HOA",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "016",
+                            Order = (short)0,
+                            Value = "No HOA"
+                        },
+                        new
+                        {
+                            Id = 56L,
+                            DefinitionId = 14L,
+                            Description = "I'm just exploring",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "0",
+                            Order = (short)0,
+                            Value = "I'm just exploring"
+                        },
+                        new
+                        {
+                            Id = 57L,
+                            DefinitionId = 14L,
+                            Description = "Within a month",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "01",
+                            Order = (short)0,
+                            Value = "Within a month"
+                        },
+                        new
+                        {
+                            Id = 58L,
+                            DefinitionId = 14L,
+                            Description = "1-3 months",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "02",
+                            Order = (short)0,
+                            Value = "1-3 months"
+                        },
+                        new
+                        {
+                            Id = 59L,
+                            DefinitionId = 14L,
+                            Description = "3-6 months",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "03",
+                            Order = (short)0,
+                            Value = "3-6 months"
+                        },
+                        new
+                        {
+                            Id = 60L,
+                            DefinitionId = 14L,
+                            Description = "6-12 months",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "04",
+                            Order = (short)0,
+                            Value = "6-12 months"
+                        },
+                        new
+                        {
+                            Id = 61L,
+                            DefinitionId = 14L,
+                            Description = "12+ months",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "05",
+                            Order = (short)0,
+                            Value = "12+ months"
+                        },
+                        new
+                        {
+                            Id = 62L,
+                            DefinitionId = 15L,
+                            Description = "House",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "1",
+                            Order = (short)0,
+                            Value = "House"
+                        },
+                        new
+                        {
+                            Id = 63L,
+                            DefinitionId = 15L,
+                            Description = "Condo/Co-op",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "2",
+                            Order = (short)0,
+                            Value = "Condo/Co-op"
+                        },
+                        new
+                        {
+                            Id = 64L,
+                            DefinitionId = 15L,
+                            Description = "Townhome",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "3",
+                            Order = (short)0,
+                            Value = "Townhome"
+                        },
+                        new
+                        {
+                            Id = 65L,
+                            DefinitionId = 15L,
+                            Description = "Lot/Land",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "4",
+                            Order = (short)0,
+                            Value = "Lot/Land"
+                        },
+                        new
+                        {
+                            Id = 66L,
+                            DefinitionId = 15L,
+                            Description = "Multi-family",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "5",
+                            Order = (short)0,
+                            Value = "Multi-family"
+                        },
+                        new
+                        {
+                            Id = 67L,
+                            DefinitionId = 15L,
+                            Description = "Manufactured",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "5",
+                            Order = (short)0,
+                            Value = "Manufactured"
+                        },
+                        new
+                        {
+                            Id = 68L,
+                            DefinitionId = 16L,
+                            Description = "New",
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
+                            DmlType = "I",
+                            DmlUserId = 1L,
+                            IsActive = true,
+                            Key = "1",
+                            Order = (short)0,
+                            Value = "New"
+                        });
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.General.ContactRequest", b =>
@@ -874,6 +1912,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("VARCHAR(10)");
+
                     b.Property<DateTime?>("ClosingDate")
                         .HasColumnType("TIMESTAMP(0)");
 
@@ -1394,6 +2435,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
+
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("VARCHAR(10)");
 
                     b.Property<DateTime?>("ClosingDate")
                         .HasColumnType("TIMESTAMP(0)");

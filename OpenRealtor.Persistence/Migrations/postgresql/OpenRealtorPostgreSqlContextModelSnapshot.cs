@@ -17,24 +17,25 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn)
                 .HasAnnotation("ProductVersion", "8.0.11")
                 .HasAnnotation("Relational:MaxIdentifierLength", 63);
+
+            NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Definitions.Definition", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Description")
                         .HasColumnType("VARCHAR(250)");
 
-                    b.Property<byte[]>("DmlDate")
-                        .IsRequired()
+                    b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -62,7 +63,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 1L,
                             Description = "Role of users",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -72,7 +73,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 2L,
                             Description = "Status of users",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -82,7 +83,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 4L,
                             Description = "Property status",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -92,7 +93,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 7L,
                             Description = "Property type",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -102,7 +103,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 6L,
                             Description = "Property listening type",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -112,7 +113,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 5L,
                             Description = "Property listening status",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -122,7 +123,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 8L,
                             Description = "Feature Parameter",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -132,7 +133,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 9L,
                             Description = "OfferStatusKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -142,7 +143,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 10L,
                             Description = "DownPaymentTypeKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -152,7 +153,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 11L,
                             Description = "ContingencyTypeKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -162,7 +163,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 3L,
                             Description = "MessageStatusKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -172,7 +173,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 15L,
                             Description = "HomePreferenceHomeTypeKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -182,7 +183,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 13L,
                             Description = "HomePreferenceOptionKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -192,7 +193,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 16L,
                             Description = "HomePreferenceStatusKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -202,7 +203,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         {
                             Id = 14L,
                             Description = "HomePreferenceBuyingTimeFrameKey",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -214,8 +215,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("DefinitionId")
                         .HasColumnType("BIGINT");
@@ -223,10 +225,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("Description")
                         .HasColumnType("VARCHAR(250)");
 
-                    b.Property<byte[]>("DmlDate")
-                        .IsRequired()
+                    b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -264,7 +265,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 1L,
                             DefinitionId = 1L,
                             Description = "Admin",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -277,7 +278,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 2L,
                             DefinitionId = 1L,
                             Description = "Agent",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -290,7 +291,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 3L,
                             DefinitionId = 1L,
                             Description = "Customer",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -303,7 +304,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 4L,
                             DefinitionId = 2L,
                             Description = "Active",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -316,7 +317,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 5L,
                             DefinitionId = 2L,
                             Description = "pending",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -329,7 +330,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 6L,
                             DefinitionId = 2L,
                             Description = "banned",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -342,7 +343,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 7L,
                             DefinitionId = 2L,
                             Description = "inactive",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -355,7 +356,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 8L,
                             DefinitionId = 7L,
                             Description = "Home",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -368,7 +369,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 9L,
                             DefinitionId = 7L,
                             Description = "Apartment",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -381,7 +382,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 10L,
                             DefinitionId = 7L,
                             Description = "Town House",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -394,7 +395,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 11L,
                             DefinitionId = 7L,
                             Description = "Agent",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -407,7 +408,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 12L,
                             DefinitionId = 7L,
                             Description = "Owner",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -420,7 +421,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 13L,
                             DefinitionId = 5L,
                             Description = "active",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -433,7 +434,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 14L,
                             DefinitionId = 5L,
                             Description = "inactive",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -446,7 +447,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 15L,
                             DefinitionId = 4L,
                             Description = "For Sale",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -459,7 +460,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 16L,
                             DefinitionId = 4L,
                             Description = "Sold",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -472,7 +473,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 17L,
                             DefinitionId = 8L,
                             Description = "Garage Spaces",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -485,7 +486,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 18L,
                             DefinitionId = 8L,
                             Description = "Has Pool",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -498,7 +499,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 19L,
                             DefinitionId = 8L,
                             Description = "Has Fireplace",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -511,7 +512,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 20L,
                             DefinitionId = 8L,
                             Description = "Has Basement",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -524,7 +525,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 21L,
                             DefinitionId = 8L,
                             Description = "Air Conditioning Type",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -537,7 +538,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 22L,
                             DefinitionId = 8L,
                             Description = "Heating Type",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -550,7 +551,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 23L,
                             DefinitionId = 10L,
                             Description = "%",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -563,7 +564,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 24L,
                             DefinitionId = 10L,
                             Description = "$",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -576,7 +577,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 25L,
                             DefinitionId = 9L,
                             Description = "Received",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -589,7 +590,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 26L,
                             DefinitionId = 9L,
                             Description = "Submitted",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -602,7 +603,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 27L,
                             DefinitionId = 9L,
                             Description = "Accepted",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -615,7 +616,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 28L,
                             DefinitionId = 9L,
                             Description = "AcceptedAsBackup",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -628,7 +629,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 29L,
                             DefinitionId = 9L,
                             Description = "Rejected",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -641,7 +642,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 30L,
                             DefinitionId = 9L,
                             Description = "CounterOffer",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -654,7 +655,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 31L,
                             DefinitionId = 9L,
                             Description = "Draft",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -667,7 +668,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 32L,
                             DefinitionId = 9L,
                             Description = "Waiting for Co-buyer’s Signature",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -680,7 +681,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 33L,
                             DefinitionId = 11L,
                             Description = "Mortgage",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -693,7 +694,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 34L,
                             DefinitionId = 11L,
                             Description = "Inspection",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -706,7 +707,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 35L,
                             DefinitionId = 11L,
                             Description = "Pest Inspection",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -719,7 +720,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 36L,
                             DefinitionId = 11L,
                             Description = "Radon",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -732,7 +733,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 37L,
                             DefinitionId = 11L,
                             Description = "Delivered",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -745,7 +746,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 38L,
                             DefinitionId = 11L,
                             Description = "Read",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -758,7 +759,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 39L,
                             DefinitionId = 3L,
                             Description = "Send",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -771,7 +772,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 40L,
                             DefinitionId = 13L,
                             Description = "Garage",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -784,7 +785,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 41L,
                             DefinitionId = 13L,
                             Description = "Pool",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -797,7 +798,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 42L,
                             DefinitionId = 13L,
                             Description = "Outdoor Space",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -810,7 +811,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 43L,
                             DefinitionId = 13L,
                             Description = "View",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -823,7 +824,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 44L,
                             DefinitionId = 13L,
                             Description = "Central Air",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -836,7 +837,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 45L,
                             DefinitionId = 13L,
                             Description = "Finished Basement",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -849,7 +850,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 46L,
                             DefinitionId = 13L,
                             Description = "Open Floor Plan",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -862,7 +863,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 47L,
                             DefinitionId = 13L,
                             Description = "Patio/Porch",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -875,7 +876,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 48L,
                             DefinitionId = 13L,
                             Description = "Large Kitchen",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -888,7 +889,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 49L,
                             DefinitionId = 13L,
                             Description = "Hardwood Floor",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -901,7 +902,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 50L,
                             DefinitionId = 13L,
                             Description = "Good School District",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -914,7 +915,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 51L,
                             DefinitionId = 13L,
                             Description = "Home Office",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -927,7 +928,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 52L,
                             DefinitionId = 13L,
                             Description = "Fenced Backyard",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -940,7 +941,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 53L,
                             DefinitionId = 13L,
                             Description = "Fireplace",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -953,7 +954,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 54L,
                             DefinitionId = 13L,
                             Description = "Recently Built",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -966,7 +967,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 55L,
                             DefinitionId = 13L,
                             Description = "No HOA",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -979,7 +980,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 56L,
                             DefinitionId = 14L,
                             Description = "I'm just exploring",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -992,7 +993,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 57L,
                             DefinitionId = 14L,
                             Description = "Within a month",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1005,7 +1006,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 58L,
                             DefinitionId = 14L,
                             Description = "1-3 months",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1018,7 +1019,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 59L,
                             DefinitionId = 14L,
                             Description = "3-6 months",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1031,7 +1032,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 60L,
                             DefinitionId = 14L,
                             Description = "6-12 months",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1044,7 +1045,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 61L,
                             DefinitionId = 14L,
                             Description = "12+ months",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1057,7 +1058,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 62L,
                             DefinitionId = 15L,
                             Description = "House",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1070,7 +1071,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 63L,
                             DefinitionId = 15L,
                             Description = "Condo/Co-op",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1083,7 +1084,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 64L,
                             DefinitionId = 15L,
                             Description = "Townhome",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1096,7 +1097,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 65L,
                             DefinitionId = 15L,
                             Description = "Lot/Land",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1109,7 +1110,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 66L,
                             DefinitionId = 15L,
                             Description = "Multi-family",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1122,7 +1123,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 67L,
                             DefinitionId = 15L,
                             Description = "Manufactured",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1135,7 +1136,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                             Id = 68L,
                             DefinitionId = 16L,
                             Description = "New",
-                            DmlDate = new byte[] { 8, 221, 66, 158, 206, 231, 40, 0 },
+                            DmlDate = new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified),
                             DmlType = "I",
                             DmlUserId = 1L,
                             IsActive = true,
@@ -1149,22 +1150,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1204,16 +1205,16 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Comment")
                         .HasColumnType("VARCHAR(2000)");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("Rating")
@@ -1233,8 +1234,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long?>("CreatedByUserId")
                         .IsRequired()
@@ -1272,22 +1274,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1329,8 +1331,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("BathroomCountKey")
                         .IsRequired()
@@ -1347,16 +1350,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1429,8 +1431,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("BathroomCountKey")
                         .IsRequired()
@@ -1447,16 +1450,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1487,10 +1489,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsProvidedRegister")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<decimal>("MaxPrice")
@@ -1538,8 +1539,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("VARCHAR(300)");
@@ -1550,16 +1552,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1583,10 +1584,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("LastName")
                         .HasColumnType("VARCHAR(50)");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferId")
@@ -1598,8 +1598,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("SignatureBase64")
                         .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("SignatureDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("SignatureDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.HasKey("Id");
 
@@ -1610,8 +1610,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("text");
@@ -1666,29 +1667,29 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.HasKey("Id");
 
-                    b.ToTable("CoBuyerLogs", (string)null);
+                    b.ToTable("CoBuyerLogs");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Logs.OfferLogs.EscalationClauseLog", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1709,10 +1710,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<decimal?>("MaximumOfferPrice")
@@ -1730,25 +1730,25 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
 
-                    b.Property<byte[]>("ActionDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActionDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1763,10 +1763,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferContingencyDetailId")
@@ -1791,22 +1790,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1824,10 +1823,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsSelect")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferContingencyId")
@@ -1848,22 +1846,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1878,10 +1876,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferDocumentId")
@@ -1905,14 +1902,18 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
-                    b.Property<byte[]>("ClosingDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("VARCHAR(10)");
+
+                    b.Property<DateTime?>("ClosingDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("ClosingTime")
                         .HasColumnType("VARCHAR(50)");
@@ -1920,19 +1921,18 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("CurrentStep")
                         .HasColumnType("integer");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1959,24 +1959,23 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsDraft")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long?>("OfferId")
                         .IsRequired()
                         .HasColumnType("BIGINT");
 
-                    b.Property<byte[]>("OfferValidityDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("OfferValidityDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("OfferValidityTime")
                         .HasColumnType("VARCHAR(30)");
 
-                    b.Property<byte[]>("PSSignDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("PSSignDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("PayOptionTypeKey")
                         .HasColumnType("VARCHAR(30)");
@@ -2008,8 +2007,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("ContentType")
                         .IsRequired()
@@ -2018,16 +2018,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2053,10 +2052,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("UserDocumentId")
@@ -2074,8 +2072,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("VARCHAR(300)");
@@ -2083,16 +2082,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2124,10 +2122,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("LastName")
                         .HasColumnType("VARCHAR(100)");
 
-                    b.Property<byte[]>("LogDate")
-                        .IsRequired()
+                    b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("Name")
@@ -2162,13 +2159,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("PropertyId")
@@ -2195,17 +2192,17 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP")
+                        .HasColumnType("TIMESTAMP with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
-                        .HasColumnType("TIMESTAMP");
+                    b.Property<DateTime?>("DmlDate")
+                        .HasColumnType("TIMESTAMP with time zone");
 
                     b.Property<long>("FromUserId")
                         .HasColumnType("BIGINT");
@@ -2239,8 +2236,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("VARCHAR(300)");
@@ -2248,16 +2246,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2293,8 +2290,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("SignatureBase64")
                         .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("SignatureDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("SignatureDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.HasKey("Id");
 
@@ -2308,8 +2305,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("VARCHAR(300)");
@@ -2317,16 +2315,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2363,8 +2360,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("SignatureBase64")
                         .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("SignatureDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("SignatureDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.HasKey("Id");
 
@@ -2378,22 +2375,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2429,14 +2426,18 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
-                    b.Property<byte[]>("ClosingDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("VARCHAR(10)");
+
+                    b.Property<DateTime?>("ClosingDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("ClosingTime")
                         .HasColumnType("VARCHAR(50)");
@@ -2444,19 +2445,18 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("CurrentStep")
                         .HasColumnType("integer");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2483,14 +2483,14 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<bool>("IsDraft")
                         .HasColumnType("boolean");
 
-                    b.Property<byte[]>("OfferValidityDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("OfferValidityDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("OfferValidityTime")
                         .HasColumnType("VARCHAR(30)");
 
-                    b.Property<byte[]>("PSSignDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime?>("PSSignDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("PayOptionTypeKey")
                         .HasColumnType("VARCHAR(30)");
@@ -2525,22 +2525,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2576,25 +2576,25 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
 
-                    b.Property<byte[]>("ActionDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("ActionDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2636,22 +2636,22 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2689,13 +2689,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
 
-                    b.Property<byte[]>("DmlDate")
-                        .IsRequired()
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2724,15 +2724,16 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.HasIndex("UserId")
                         .IsUnique();
 
-                    b.ToTable("OfferPreparationStatuses", (string)null);
+                    b.ToTable("OfferPreparationStatuses");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Property.Properties", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long?>("AgentId")
                         .HasColumnType("BIGINT");
@@ -2783,15 +2784,16 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.HasIndex("AgentId");
 
-                    b.ToTable("Properties", (string)null);
+                    b.ToTable("Properties");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.EmailHistory", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("AttachmentIds")
                         .HasColumnType("VARCHAR(300)");
@@ -2799,10 +2801,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("Body")
                         .HasColumnType("TEXT");
 
-                    b.Property<byte[]>("DmlDate")
-                        .IsRequired()
+                    b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2828,9 +2829,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .IsRequired()
                         .HasColumnType("VARCHAR(100)");
 
-                    b.Property<byte[]>("SentDate")
-                        .IsRequired()
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime>("SentDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<string>("StatusKey")
                         .IsRequired()
@@ -2853,17 +2853,17 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Code")
                         .IsRequired()
                         .HasColumnType("VARCHAR(100)");
 
-                    b.Property<byte[]>("DmlDate")
-                        .IsRequired()
+                    b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2879,9 +2879,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .IsRequired()
                         .HasColumnType("VARCHAR(100)");
 
-                    b.Property<byte[]>("ExpireDate")
-                        .IsRequired()
-                        .HasColumnType("TIMESTAMP(0)");
+                    b.Property<DateTime>("ExpireDate")
+                        .HasColumnType("timestamp(0) with time zone");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -2908,8 +2907,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("bigint")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
@@ -2939,15 +2939,16 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.HasIndex("UserId");
 
-                    b.ToTable("Favourite", (string)null);
+                    b.ToTable("Favourite");
                 });
 
             modelBuilder.Entity("OpenRealtor.Domain.Entities.Users.User", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("Address")
                         .HasColumnType("VARCHAR(300)");
@@ -2955,16 +2956,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -3025,8 +3025,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("ContentType")
                         .IsRequired()
@@ -3035,16 +3036,15 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -3084,8 +3084,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("BIGINT")
-                        .HasAnnotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn);
+                        .HasColumnType("BIGINT");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<string>("ClientIp")
                         .HasColumnType("VARCHAR(100)");
@@ -3093,19 +3094,18 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("CreatedDate")
-                        .IsRequired()
+                    b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DeviceId")
                         .HasColumnType("VARCHAR(150)");
 
-                    b.Property<byte[]>("DmlDate")
+                    b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) with time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -3117,9 +3117,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<long?>("DmlUserId")
                         .HasColumnType("bigint");
 
-                    b.Property<byte[]>("ExpireDate")
-                        .IsRequired()
-                        .HasColumnType("TIMESTAMP");
+                    b.Property<DateTime>("ExpireDate")
+                        .HasColumnType("TIMESTAMP with time zone");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -3127,9 +3126,8 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("Language")
                         .HasColumnType("VARCHAR(50)");
 
-                    b.Property<byte[]>("LoginDate")
-                        .IsRequired()
-                        .HasColumnType("TIMESTAMP");
+                    b.Property<DateTime>("LoginDate")
+                        .HasColumnType("TIMESTAMP with time zone");
 
                     b.Property<string>("TokenCode")
                         .IsRequired()

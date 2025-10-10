@@ -4,10 +4,12 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace OpenRealtor.Persistence.Migrations.postgresql
 {
     /// <inheritdoc />
-    public partial class postgre : Migration
+    public partial class commissionrate : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -194,6 +196,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     IsDraft = table.Column<bool>(type: "boolean", nullable: false),
                     CurrentStep = table.Column<int>(type: "integer", nullable: false),
                     StatusReason = table.Column<string>(type: "VARCHAR(2000)", nullable: true),
+                    BuyerCommissionRate = table.Column<string>(type: "VARCHAR(10)", nullable: true),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "TIMESTAMP(0)", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
@@ -323,7 +326,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     Value = table.Column<string>(type: "VARCHAR(250)", nullable: false),
                     Description = table.Column<string>(type: "VARCHAR(250)", nullable: true),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
+                    DmlDate = table.Column<DateTime>(type: "TIMESTAMP(0)", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
                     DmlType = table.Column<string>(type: "VARCHAR(10)", nullable: false, defaultValue: "I"),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false)
                 },
@@ -426,7 +429,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     Description = table.Column<string>(type: "VARCHAR(250)", nullable: true),
                     Order = table.Column<short>(type: "smallint", nullable: false),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
-                    DmlDate = table.Column<DateTime>(type: "timestamp with time zone", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
+                    DmlDate = table.Column<DateTime>(type: "TIMESTAMP(0)", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
                     DmlType = table.Column<string>(type: "VARCHAR(10)", nullable: false, defaultValue: "I"),
                     DmlUserId = table.Column<long>(type: "bigint", nullable: false)
                 },
@@ -719,6 +722,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     IsDraft = table.Column<bool>(type: "boolean", nullable: false),
                     CurrentStep = table.Column<int>(type: "integer", nullable: false),
                     StatusReason = table.Column<string>(type: "VARCHAR(2000)", nullable: true),
+                    BuyerCommissionRate = table.Column<string>(type: "VARCHAR(10)", nullable: true),
                     IsActive = table.Column<bool>(type: "boolean", nullable: false),
                     CreatedByUserId = table.Column<long>(type: "bigint", nullable: false),
                     CreatedDate = table.Column<DateTime>(type: "TIMESTAMP(0)", nullable: false, defaultValueSql: "CURRENT_TIMESTAMP"),
@@ -983,6 +987,103 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         principalTable: "OfferContingencies",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "Definitions",
+                columns: new[] { "Id", "Description", "DmlDate", "DmlType", "DmlUserId", "IsActive", "Value" },
+                values: new object[,]
+                {
+                    { 1L, "Role of users", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "User_Role" },
+                    { 2L, "Status of users", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "User_Status" },
+                    { 3L, "MessageStatusKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "MessageStatusKey" },
+                    { 4L, "Property status", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Property_Status_Key" },
+                    { 5L, "Property listening status", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Property_Listening_Status_Key" },
+                    { 6L, "Property listening type", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Property_Listening_Type_Key" },
+                    { 7L, "Property type", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Property_Type_Key" },
+                    { 8L, "Feature Parameter", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Feature_Parameter_Key" },
+                    { 9L, "OfferStatusKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "OfferStatusKey" },
+                    { 10L, "DownPaymentTypeKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "DownPaymentTypeKey" },
+                    { 11L, "ContingencyTypeKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "ContingencyTypeKey" },
+                    { 13L, "HomePreferenceOptionKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HomePreferenceOptionKey" },
+                    { 14L, "HomePreferenceBuyingTimeFrameKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HomePreferenceBuyingTimeFrameKey" },
+                    { 15L, "HomePreferenceHomeTypeKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HomePreferenceHomeTypeKey" },
+                    { 16L, "HomePreferenceStatusKey", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HomePreferenceStatusKey" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "DefinitionDetails",
+                columns: new[] { "Id", "DefinitionId", "Description", "DmlDate", "DmlType", "DmlUserId", "IsActive", "Key", "Order", "Value" },
+                values: new object[,]
+                {
+                    { 1L, 1L, "Admin", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Admin", (short)0, "Admin" },
+                    { 2L, 1L, "Agent", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "Ag", (short)0, "Agent" },
+                    { 3L, 1L, "Customer", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "C", (short)0, "Customer" },
+                    { 4L, 2L, "Active", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "A", (short)0, "Active" },
+                    { 5L, 2L, "pending", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "P", (short)0, "pending" },
+                    { 6L, 2L, "banned", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "B", (short)0, "banned" },
+                    { 7L, 2L, "inactive", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "IA", (short)0, "InActive" },
+                    { 8L, 7L, "Home", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "1", (short)0, "Home" },
+                    { 9L, 7L, "Apartment", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "2", (short)0, "Apartment" },
+                    { 10L, 7L, "Town House", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "3", (short)0, "TownHouse" },
+                    { 11L, 7L, "Agent", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "1", (short)0, "Agent" },
+                    { 12L, 7L, "Owner", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "2", (short)0, "Owner" },
+                    { 13L, 5L, "active", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "A", (short)0, "Active" },
+                    { 14L, 5L, "inactive", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "IA", (short)0, "InActive" },
+                    { 15L, 4L, "For Sale", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "1", (short)0, "For_Sale" },
+                    { 16L, 4L, "Sold", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "2", (short)0, "Sold" },
+                    { 17L, 8L, "Garage Spaces", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "GarageSpaces", (short)0, "GarageSpaces" },
+                    { 18L, 8L, "Has Pool", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HasPool", (short)0, "HasPool" },
+                    { 19L, 8L, "Has Fireplace", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HasFireplace", (short)0, "HasFireplace" },
+                    { 20L, 8L, "Has Basement", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HasBasement", (short)0, "HasBasement" },
+                    { 21L, 8L, "Air Conditioning Type", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "AirConditioningType", (short)0, "AirConditioningType" },
+                    { 22L, 8L, "Heating Type", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "HeatingType", (short)0, "HeatingType" },
+                    { 23L, 10L, "%", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "%", (short)0, "%" },
+                    { 24L, 10L, "$", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "$", (short)0, "$" },
+                    { 25L, 9L, "Received", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "RC", (short)0, "Received" },
+                    { 26L, 9L, "Submitted", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "S", (short)0, "Submitted" },
+                    { 27L, 9L, "Accepted", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "A", (short)0, "Accepted" },
+                    { 28L, 9L, "AcceptedAsBackup", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "AB", (short)0, "AcceptedAsBackup" },
+                    { 29L, 9L, "Rejected", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "RJ", (short)0, "Rejected" },
+                    { 30L, 9L, "CounterOffer", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "CO", (short)0, "CounterOffer" },
+                    { 31L, 9L, "Draft", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "D", (short)0, "Draft" },
+                    { 32L, 9L, "Waiting for Co-buyer’s Signature", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "WCS", (short)0, "Waiting for Co-buyer’s Signature" },
+                    { 33L, 11L, "Mortgage", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "M", (short)0, "Mortgage" },
+                    { 34L, 11L, "Inspection", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "I", (short)0, "Inspection" },
+                    { 35L, 11L, "Pest Inspection", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "PI", (short)0, "Pest Inspection" },
+                    { 36L, 11L, "Radon", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "R", (short)0, "Radon" },
+                    { 37L, 11L, "Delivered", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "D", (short)0, "Delivered" },
+                    { 38L, 11L, "Read", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "R", (short)0, "Read" },
+                    { 39L, 3L, "Send", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "S", (short)0, "Send" },
+                    { 40L, 13L, "Garage", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "01", (short)0, "Garage" },
+                    { 41L, 13L, "Pool", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "02", (short)0, "Pool" },
+                    { 42L, 13L, "Outdoor Space", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "03", (short)0, "Outdoor Space" },
+                    { 43L, 13L, "View", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "04", (short)0, "View" },
+                    { 44L, 13L, "Central Air", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "05", (short)0, "Central Air" },
+                    { 45L, 13L, "Finished Basement", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "06", (short)0, "Finished Basement" },
+                    { 46L, 13L, "Open Floor Plan", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "07", (short)0, "Open Floor Plan" },
+                    { 47L, 13L, "Patio/Porch", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "08", (short)0, "Patio/Porch" },
+                    { 48L, 13L, "Large Kitchen", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "09", (short)0, "Large Kitchen" },
+                    { 49L, 13L, "Hardwood Floor", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "010", (short)0, "Hardwood Floor" },
+                    { 50L, 13L, "Good School District", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "011", (short)0, "Good School District" },
+                    { 51L, 13L, "Home Office", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "012", (short)0, "Home Office" },
+                    { 52L, 13L, "Fenced Backyard", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "013", (short)0, "Fenced Backyard" },
+                    { 53L, 13L, "Fireplace", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "014", (short)0, "Fireplace" },
+                    { 54L, 13L, "Recently Built", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "015", (short)0, "Recently Built" },
+                    { 55L, 13L, "No HOA", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "016", (short)0, "No HOA" },
+                    { 56L, 14L, "I'm just exploring", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "0", (short)0, "I'm just exploring" },
+                    { 57L, 14L, "Within a month", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "01", (short)0, "Within a month" },
+                    { 58L, 14L, "1-3 months", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "02", (short)0, "1-3 months" },
+                    { 59L, 14L, "3-6 months", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "03", (short)0, "3-6 months" },
+                    { 60L, 14L, "6-12 months", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "04", (short)0, "6-12 months" },
+                    { 61L, 14L, "12+ months", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "05", (short)0, "12+ months" },
+                    { 62L, 15L, "House", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "1", (short)0, "House" },
+                    { 63L, 15L, "Condo/Co-op", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "2", (short)0, "Condo/Co-op" },
+                    { 64L, 15L, "Townhome", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "3", (short)0, "Townhome" },
+                    { 65L, 15L, "Lot/Land", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "4", (short)0, "Lot/Land" },
+                    { 66L, 15L, "Multi-family", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "5", (short)0, "Multi-family" },
+                    { 67L, 15L, "Manufactured", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "5", (short)0, "Manufactured" },
+                    { 68L, 16L, "New", new DateTime(2025, 2, 1, 9, 0, 0, 0, DateTimeKind.Unspecified), "I", 1L, true, "1", (short)0, "New" }
                 });
 
             migrationBuilder.CreateIndex(

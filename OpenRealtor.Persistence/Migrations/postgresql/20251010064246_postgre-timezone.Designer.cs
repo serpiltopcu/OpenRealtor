@@ -12,8 +12,8 @@ using OpenRealtor.Persistence.Services;
 namespace OpenRealtor.Persistence.Migrations.postgresql
 {
     [DbContext(typeof(OpenRealtorPostgreSqlContext))]
-    [Migration("20250911133310_seed-data-definition-detail")]
-    partial class seeddatadefinitiondetail
+    [Migration("20251010064246_postgre-timezone")]
+    partial class postgretimezone
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -38,7 +38,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -230,7 +230,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1162,13 +1162,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1217,7 +1217,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("Rating")
@@ -1286,13 +1286,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1355,13 +1355,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1455,13 +1455,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1494,7 +1494,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<decimal>("MaxPrice")
@@ -1557,13 +1557,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1589,7 +1589,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferId")
@@ -1602,7 +1602,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("SignatureDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.HasKey("Id");
 
@@ -1686,13 +1686,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1715,7 +1715,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<decimal?>("MaximumOfferPrice")
@@ -1738,20 +1738,20 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime?>("ActionDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1768,7 +1768,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferContingencyDetailId")
@@ -1802,13 +1802,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1828,7 +1828,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferContingencyId")
@@ -1858,13 +1858,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1881,7 +1881,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("OfferDocumentId")
@@ -1912,8 +1912,11 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("VARCHAR(10)");
+
                     b.Property<DateTime?>("ClosingDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("ClosingTime")
                         .HasColumnType("VARCHAR(50)");
@@ -1923,7 +1926,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("CurrentStep")
@@ -1932,7 +1935,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -1961,7 +1964,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long?>("OfferId")
@@ -1969,13 +1972,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("BIGINT");
 
                     b.Property<DateTime?>("OfferValidityDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("OfferValidityTime")
                         .HasColumnType("VARCHAR(30)");
 
                     b.Property<DateTime?>("PSSignDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("PayOptionTypeKey")
                         .HasColumnType("VARCHAR(30)");
@@ -2020,13 +2023,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2054,7 +2057,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("UserDocumentId")
@@ -2084,13 +2087,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2124,7 +2127,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("LogDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("Name")
@@ -2165,7 +2168,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<long>("PropertyId")
@@ -2248,13 +2251,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2291,7 +2294,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("SignatureDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.HasKey("Id");
 
@@ -2317,13 +2320,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2361,7 +2364,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("TEXT");
 
                     b.Property<DateTime?>("SignatureDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.HasKey("Id");
 
@@ -2384,13 +2387,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2433,8 +2436,11 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
+                    b.Property<string>("BuyerCommissionRate")
+                        .HasColumnType("VARCHAR(10)");
+
                     b.Property<DateTime?>("ClosingDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("ClosingTime")
                         .HasColumnType("VARCHAR(50)");
@@ -2444,7 +2450,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<int>("CurrentStep")
@@ -2453,7 +2459,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2481,13 +2487,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("boolean");
 
                     b.Property<DateTime?>("OfferValidityDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("OfferValidityTime")
                         .HasColumnType("VARCHAR(30)");
 
                     b.Property<DateTime?>("PSSignDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("PayOptionTypeKey")
                         .HasColumnType("VARCHAR(30)");
@@ -2531,13 +2537,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2578,20 +2584,20 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
                     b.Property<DateTime?>("ActionDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<long>("CreatedByUserId")
                         .HasColumnType("bigint");
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2642,13 +2648,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2692,7 +2698,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2800,7 +2806,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2827,7 +2833,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("VARCHAR(100)");
 
                     b.Property<DateTime>("SentDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<string>("StatusKey")
                         .IsRequired()
@@ -2860,7 +2866,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("DmlDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -2877,7 +2883,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("VARCHAR(100)");
 
                     b.Property<DateTime>("ExpireDate")
-                        .HasColumnType("TIMESTAMP(0)");
+                        .HasColumnType("timestamp(0) without time zone");
 
                     b.Property<bool>("IsActive")
                         .HasColumnType("boolean");
@@ -2955,13 +2961,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -3035,13 +3041,13 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
@@ -3093,7 +3099,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DeviceId")
@@ -3102,7 +3108,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<DateTime?>("DmlDate")
                         .IsRequired()
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("TIMESTAMP(0)")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("DmlType")
