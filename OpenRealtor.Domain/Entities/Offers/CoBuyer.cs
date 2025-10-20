@@ -38,7 +38,7 @@ namespace OpenRealtor.Domain.Entities.Offers
             FirstName = arg.FirstName,
             LastName = arg.LastName,
             IsSameAddressWithBuyer = arg.IsSameAddressWithBuyer,
-            LogDate = DateTime.UtcNow,
+            LogDate = DateTime.Now,
             OfferId = arg.OfferId,
             CoBuyerLId = arg.Id,
             SignatureBase64 = arg.SignatureBase64,

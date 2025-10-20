@@ -41,7 +41,7 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.UpdateHomePrefe
                 entity.NiceToHaveKeys = JoinOrNull(request.NiceToHaveKeys);
                 entity.NewNiceOptions = JoinOrNull(request.NewNiceOptions);
 
-                entity.DmlDate = DateTime.UtcNow;
+                entity.DmlDate = DateTime.Now;
                 entity.DmlUserId = currentUserService.GetUserId();
 
                 await context.HomeSearchPreferenceLogs.AddAsync(Domain.Entities.HomeSearchPreferences.HomeSearchPreference.AddLog(entity), cancellationToken);

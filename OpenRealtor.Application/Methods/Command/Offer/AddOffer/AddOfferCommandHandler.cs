@@ -125,7 +125,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
 
         private async Task<Domain.Entities.Offers.Offer> AddOffer(AddOfferCommand request, CancellationToken ct)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             var dto = new Domain.Entities.Offers.Offer
             {
@@ -221,7 +221,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 IsActive = true,
                 SourceKey = referrerSource,
                 OtherText = otherText,
-                CreatedDate = DateTime.UtcNow,
+                CreatedDate = DateTime.Now,
                 CreatedByUserId = _userId
             }, ct);
 

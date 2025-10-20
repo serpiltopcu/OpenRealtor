@@ -32,7 +32,7 @@ namespace OpenRealtor.Domain.Entities.Users
             DmlUserId = arg.DmlUserId,
             File = arg.File,
             IsActive = arg.IsActive,
-            LogDate = DateTime.UtcNow,
+            LogDate = DateTime.Now,
             UserDocumentId = arg.Id
         };
 

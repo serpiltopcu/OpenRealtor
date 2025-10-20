@@ -37,10 +37,6 @@ public class UserTokenLogConfiguration(string providerName) : BaseEntityConfigur
            .IsRequired()
            .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
 
-        builder.Property(u => u.LoginDate)
-           .IsRequired()
-           .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
-
         builder.Property(u => u.IsActive)
            .IsRequired();
     }

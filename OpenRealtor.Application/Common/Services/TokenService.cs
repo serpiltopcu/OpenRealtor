@@ -115,6 +115,9 @@ namespace OpenRealtor.Application.Common.Services
 
         public void CreateUserTokenLog(long userId, TokenDto tokenDto)
         {
+            try
+            {
+
             context.UserTokenLogs.Add(new UserTokenLog()
             {
                 IsActive = true,
@@ -129,6 +132,12 @@ namespace OpenRealtor.Application.Common.Services
                 UserId = userId
             });
             context.SaveChanges();
+            }
+            catch (Exception ex)
+            {
+                var mes = ex;
+                throw;
+            }
         }
     }
 }

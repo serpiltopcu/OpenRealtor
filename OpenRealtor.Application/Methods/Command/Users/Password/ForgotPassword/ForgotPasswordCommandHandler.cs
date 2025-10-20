@@ -36,8 +36,8 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ForgotPassword
                 {
                     IsActive = true,
                     Code = code,
-                    ExpireDate = DateTime.UtcNow.AddDays(1),
-                    DmlDate = DateTime.UtcNow,
+                    ExpireDate = DateTime.Now.AddDays(1),
+                    DmlDate = DateTime.Now,
                     DmlType = DmlTypeModel.Insert,
                     Email = checkUser.Email,
                     TypeKey = EmailTypeModel.ForgotPassword

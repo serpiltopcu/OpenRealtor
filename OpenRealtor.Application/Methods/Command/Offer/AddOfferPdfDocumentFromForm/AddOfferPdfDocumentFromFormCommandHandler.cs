@@ -111,7 +111,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
                 Address = offer.PropertyAddress,
                 EmailType = emailType,
                 OfferId = EncryptDecryptHelper.Encrypt(offer.Id),
-                Date = DateTime.UtcNow,
+                Date = DateTime.Now,
                 Buyer = new Common.Dto.SendMailInfoQueryModel
                 {
                     Name = offer.BuyerName,
@@ -124,7 +124,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
         {
             offer.StatusKey = OfferStatusKeyModel.Received;
             offer.DmlType = DmlTypeModel.Update;
-            offer.DmlDate = DateTime.UtcNow;
+            offer.DmlDate = DateTime.Now;
             offer.DmlUserId = _userId;
 
             await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(offer), cancellationToken);

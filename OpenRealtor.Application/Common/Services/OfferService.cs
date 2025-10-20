@@ -27,7 +27,7 @@ namespace OpenRealtor.Application.Common.Services
 
         public async Task<DefaultResponse> UpdateOffer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken, int? currentStep = null)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             offer.BuyerCommissionRate  = request.BuyerCommissionRate;
             offer.PropertyAddress = request.PropertyAddress;
@@ -59,7 +59,7 @@ namespace OpenRealtor.Application.Common.Services
             if (request.ContingencyData is null)
                 return DefaultResponse.Successful();
 
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
             offer.Contingencies ??= new List<Domain.Entities.Offers.OfferContingency>();
 
             var touchedContingencies = new List<Domain.Entities.Offers.OfferContingency>();
@@ -226,7 +226,7 @@ ActionDate = actionDate
         Domain.Entities.Offers.Offer dto,
         CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
             dto.Contingencies ??= new List<Domain.Entities.Offers.OfferContingency>();
             if (request.ContingencyData is null) return dto;
 
@@ -366,7 +366,7 @@ ActionDate = actionDate
 
         public async Task<DefaultResponse> UpdateEscalationClause(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             if (request.EscalationClause == null || !request.EscalationClause.IsSelect)
             {
@@ -408,7 +408,7 @@ ActionDate = actionDate
 
         public async Task<DefaultResponse> UpdateBuyer(Domain.Entities.Offers.Offer offer, UpsertOfferCommandModel request, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
             if (offer.Buyer == null)
             {
                 var buyer = new Buyer
@@ -491,7 +491,7 @@ ActionDate = actionDate
 
         public async Task UpdatePdfAttachment(byte[] pdf, long offerId, string type, string attachmentName, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             var data = await context.OfferDocuments
                 .Include(a => a.Document)
@@ -539,7 +539,7 @@ ActionDate = actionDate
 
         public async Task<DefaultResponse<long>> AddPdfDocument(byte[] file, string fileName, string offerId, string typeKey, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
 
             var newDoc = new UserDocument
@@ -565,7 +565,7 @@ ActionDate = actionDate
 
         public async Task<DefaultResponse<long>> AddUserDocument(byte[] file, string typeKey, string contentTypeKey, string fileName, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             var newDoc = new UserDocument
             {
@@ -603,7 +603,7 @@ ActionDate = actionDate
                         PhoneNumber = request.CoBuyer.PhoneNumber,
                         IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer,
                         CreatedByUserId = _userId,
-                        CreatedDate = DateTime.UtcNow,
+                        CreatedDate = DateTime.Now,
                         DmlType = DmlTypeModel.Insert,
                         OfferId = offer.Id,
                         IsActive = true
@@ -649,7 +649,7 @@ ActionDate = actionDate
                 .Where(a => a.OfferId == offerId && !keepIds.Contains(a.Id))
                 .ToListAsync(cancellationToken);
 
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             foreach (var a in list)
             {
@@ -682,7 +682,7 @@ ActionDate = actionDate
 
         public async Task AddDocuments(List<string> docIds, string type, long offerId, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             var models = docIds.Select(a => new Domain.Entities.Offers.OfferDocument
             {
@@ -819,7 +819,7 @@ ActionDate = actionDate
         {
             var namePart = fullName.Replace(" ", "_");
             var addrPart = address[..Math.Min(15, address.Length)].Replace(" ", "_");
-            var datePart = DateTime.UtcNow.ToString("yyyyMMdd");
+            var datePart = DateTime.Now.ToString("yyyyMMdd");
             return $"{namePart}_{addrPart}_{datePart}.pdf";
         }
 

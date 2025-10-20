@@ -35,7 +35,7 @@ namespace OpenRealtor.Domain.Entities.Offers
             PhoneNumber = arg.PhoneNumber,
             FirstName = arg.FirstName,
             LastName = arg.LastName,
-            LogDate = DateTime.UtcNow,
+            LogDate = DateTime.Now,
             OfferId = arg.OfferId,
             BuyerId = arg.Id,
             SignatureBase64 = arg.SignatureBase64,

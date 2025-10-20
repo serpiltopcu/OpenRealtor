@@ -21,7 +21,7 @@ namespace OpenRealtor.Application.Methods.Command.Contact.AddContactRequest
                 Email = request.Email,
                 Message = request.Message,
                 CreatedByUserId = currentUserService.GetUserId(),
-                CreatedDate = DateTime.UtcNow,
+                CreatedDate = DateTime.Now,
                 IsActive = true,
                 StatusKey = ContacStatusKey.New
             }, cancellationToken);

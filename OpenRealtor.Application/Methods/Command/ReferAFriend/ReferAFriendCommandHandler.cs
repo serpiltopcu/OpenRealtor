@@ -21,7 +21,7 @@ namespace OpenRealtor.Application.Methods.Command.ReferAFriend
         {
             await context.ReferAFriends.AddAsync(new Domain.Entities.General.ReferAFriend()
             {
-                CreatedDate = DateTime.UtcNow,
+                CreatedDate = DateTime.Now,
                 TheirEmail = request.TheirEmail,
                 TheirName = request.TheirName,
                 YourEmail = request.YourEmail,

@@ -35,7 +35,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ResetPassword
             if (checkUser != null)
             {
                 checkUser.Password = BCrypt.Net.BCrypt.HashPassword(request.Password);
-                checkUser.DmlDate = DateTime.UtcNow;
+                checkUser.DmlDate = DateTime.Now;
                 checkUser.DmlType = DmlTypeModel.ResetPassword;
                 checkUser.DmlUserId = checkUser.Id;
 
@@ -43,7 +43,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Password.ResetPassword
             }
 
             checkToken.IsUsed = true;
-            checkToken.DmlDate = DateTime.UtcNow;
+            checkToken.DmlDate = DateTime.Now;
             checkToken.DmlType = DmlTypeModel.Update;
             checkToken.DmlUserId = checkUser.Id;
 

@@ -26,7 +26,7 @@ namespace OpenRealtor.Domain.Entities.Offers
             DmlDate = arg.DmlDate,
             DmlType = arg.DmlType,
             DmlUserId = arg.DmlUserId,
-            LogDate = DateTime.UtcNow,
+            LogDate = DateTime.Now,
             OfferId = arg.OfferId,
             IncrementAmount = arg.IncrementAmount,
             MaximumOfferPrice = arg.MaximumOfferPrice

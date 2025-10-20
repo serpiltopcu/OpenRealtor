@@ -30,7 +30,7 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.DeleteHomePrefe
             if(homePreference == null) return DefaultResponse.Failure("HomePreferenceIsNotFound");
 
             homePreference.IsActive = false;
-            homePreference.DmlDate = DateTime.UtcNow;
+            homePreference.DmlDate = DateTime.Now;
             homePreference.DmlType = DmlTypeModel.Delete;
             homePreference.DmlUserId = currentUserService.GetUserId();
 

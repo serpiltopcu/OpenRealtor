@@ -69,12 +69,12 @@
 
         public static string[] GetDatetimeType()
         {
-            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "timestamp(0) with time zone"];
+            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "timestamp(0) without time zone"];
         }
 
         public static string[] GetTimestampType()
         {
-            return ["TIMESTAMP(7)", "DATETIME2(7)", "DATETIME(6)", "TIMESTAMP with time zone"];
+            return ["TIMESTAMP(7)", "DATETIME2(7)", "DATETIME(6)", "TIMESTAMP without time zone"];
         }
 
         public static string[] GetVarBinaryType()

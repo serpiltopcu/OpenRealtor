@@ -29,7 +29,7 @@ namespace OpenRealtor.Domain.Entities.Offers
             DmlUserId = arg.DmlUserId,
             IsActive = arg.IsActive,
             IsSelect = arg.IsSelect,
-            LogDate = DateTime.UtcNow,
+            LogDate = DateTime.Now,
             OfferId = arg.OfferId,
             TypeKey = arg.TypeKey,
             OfferContingencyId = arg.Id

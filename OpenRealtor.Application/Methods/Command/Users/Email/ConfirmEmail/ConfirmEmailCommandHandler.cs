@@ -28,7 +28,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.ConfirmEmail
                 return DefaultResponse.Failure("User:TokenInvalidOrExpire");
             }
 
-            validation.DmlDate = DateTime.UtcNow;
+            validation.DmlDate = DateTime.Now;
             validation.DmlType = DmlTypeModel.Update;
             validation.IsUsed = true;
 
@@ -37,7 +37,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.ConfirmEmail
             {
                 user.IsEmailVerified = true;
                 user.DmlUserId = validation.UserId;
-                user.DmlDate = DateTime.UtcNow;
+                user.DmlDate = DateTime.Now;
                 user.DmlType = DmlTypeModel.Update;
             }
 

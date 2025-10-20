@@ -42,7 +42,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.UpdateProfile
             user.PhoneNumber = request.PhoneNumber;
             user.Address = request.Address;
 
-            user.DmlDate = DateTime.UtcNow;
+            user.DmlDate = DateTime.Now;
             user.DmlType = DmlTypeModel.Update;
             user.DmlUserId = currentUserService.GetUserId();
 

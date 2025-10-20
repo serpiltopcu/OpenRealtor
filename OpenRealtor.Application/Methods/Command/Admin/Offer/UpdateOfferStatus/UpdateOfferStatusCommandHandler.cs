@@ -48,11 +48,11 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
                     await details.ForEachAsync(a =>
                      {
                          a.IsActive = false;
-                         a.DmlDate = DateTime.UtcNow;
+                         a.DmlDate = DateTime.Now;
                          a.DmlType = DmlTypeModel.Update;
                          a.DmlUserId = _userId;
                          a.OfferContingency.IsActive = false;
-                         a.OfferContingency.DmlDate = DateTime.UtcNow;
+                         a.OfferContingency.DmlDate = DateTime.Now;
                          a.OfferContingency.DmlType = DmlTypeModel.Update;
                          a.OfferContingency.DmlUserId = _userId;
                      }, cancellationToken);
@@ -60,7 +60,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
 
                 offer.StatusKey = request.StatusKey;
                 offer.StatusReason = request.Reason;
-                offer.DmlDate = DateTime.UtcNow;
+                offer.DmlDate = DateTime.Now;
                 offer.DmlType = DmlTypeModel.Update;
                 offer.DmlUserId = _userId;
 
@@ -80,7 +80,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
 
         private async Task AddFullTaskAsync(Domain.Entities.Offers.Offer offer, CancellationToken cancellationToken)
         {
-            var now = DateTime.UtcNow;
+            var now = DateTime.Now;
 
             var otherData = await context.OfferContingencies
                 .Include(c => c.OfferContingencyDetails.Where(d => d.IsActive))
@@ -229,7 +229,7 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
                 data.ForEach(a =>
                 {
                     a.ActionDate = actionDate;
-                    a.DmlDate = DateTime.UtcNow;
+                    a.DmlDate = DateTime.Now;
                     a.DmlType = DmlTypeModel.Update;
                     a.DmlUserId = _userId;
                 });

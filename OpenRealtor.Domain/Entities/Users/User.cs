@@ -49,7 +49,7 @@ namespace OpenRealtor.Domain.Entities.Users
             RoleTypeKey = arg.RoleTypeKey,
             StatusKey = arg.StatusKey,
             Password = arg.Password,
-            LogDate = DateTime.UtcNow,
+            LogDate = DateTime.Now,
             UserId = arg.Id
         };
     }

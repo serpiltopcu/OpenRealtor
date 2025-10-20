@@ -25,7 +25,7 @@ namespace OpenRealtor.Application.Methods.Command.TaskTimeline.UpdateStatus
             if (task == null) return DefaultResponse.Failure("TaskIsNotFound");
 
             task.StatusKey = request.StatusKey;
-            task.DmlDate = DateTime.UtcNow;
+            task.DmlDate = DateTime.Now;
             task.DmlType = DmlTypeModel.Update;
             task.DmlUserId = currentUserService.GetUserId();
 

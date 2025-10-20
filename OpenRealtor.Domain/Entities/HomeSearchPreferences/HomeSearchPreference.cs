@@ -48,6 +48,6 @@ public class HomeSearchPreference : BaseEntity
         Phone = arg.Phone,
         StatusKey = arg.StatusKey,
         WantToLiveInKeys = arg.WantToLiveInKeys,
-        LogDate = DateTime.UtcNow
+        LogDate = DateTime.Now
     };
 }

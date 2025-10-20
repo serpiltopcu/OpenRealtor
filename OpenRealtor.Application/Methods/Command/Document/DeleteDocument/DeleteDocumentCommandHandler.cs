@@ -30,7 +30,7 @@ namespace OpenRealtor.Application.Methods.Command.Document.DeleteDocument
             if (document == null) return DefaultResponse.Failure("DocumentIsNotFound");
 
             document.IsActive = false;
-            document.DmlDate = DateTime.UtcNow;
+            document.DmlDate = DateTime.Now;
             document.DmlType = DmlTypeModel.Delete;
             document.DmlUserId = currentUserService.GetUserId();
 

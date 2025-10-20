@@ -39,7 +39,7 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.AddHomePreferen
                     Phone = request.PhoneNumber,
                     IsActive = true,
                     CreatedByUserId = currentUserService.GetUserId(),
-                    CreatedDate = DateTime.UtcNow,
+                    CreatedDate = DateTime.Now,
                     StatusKey = HomePreferenceStatusKeyModel.New,
 
                 };
@@ -54,7 +54,7 @@ namespace OpenRealtor.Application.Methods.Command.HomePreference.AddHomePreferen
                     IsActive = true,
                     SourceKey = request.ReferralSourceKey,
                     OtherText = request.ReferralSourceOther,
-                    CreatedDate = DateTime.UtcNow,
+                    CreatedDate = DateTime.Now,
                     CreatedByUserId = currentUserService.GetUserId()
                 }, cancellationToken);
                 await context.SaveChangesAsync(cancellationToken);

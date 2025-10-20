@@ -22,7 +22,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.AddRating
                 UserId = currentUserService.GetUserId(),
                 Rating = request.Rating,
                 Comment = request.Comment,
-                CreatedDate = DateTime.UtcNow
+                CreatedDate = DateTime.Now
             }, cancellationToken);
 
             await context.SaveChangesAsync(cancellationToken);

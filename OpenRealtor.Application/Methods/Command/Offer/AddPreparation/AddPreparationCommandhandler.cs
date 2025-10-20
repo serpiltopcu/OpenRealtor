@@ -29,7 +29,7 @@ internal class AddPreparationCommandhandler(IOpenRealtorContext context, ICurren
         if (existingStatus != null)
         {
             existingStatus.IsActive = true;
-            existingStatus.DmlDate = DateTime.UtcNow;
+            existingStatus.DmlDate = DateTime.Now;
             existingStatus.DmlUserId = _userId;
             existingStatus.DmlType = DmlTypeModel.Update;
         }
@@ -41,7 +41,7 @@ internal class AddPreparationCommandhandler(IOpenRealtorContext context, ICurren
                 HasPreApproval = true,
                 HasInitialDeposit = true,
                 IsActive = true,
-                DmlDate = DateTime.UtcNow,
+                DmlDate = DateTime.Now,
                 DmlUserId = _userId,
                 DmlType = DmlTypeModel.Insert
             }, cancellationToken);

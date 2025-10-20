@@ -56,9 +56,9 @@ public class RegisterCommandHandler(IOpenRealtorContext context, ITokenService t
                 IsActive = true,
                 Code = code,
                 Email = request.Email,
-                ExpireDate = DateTime.UtcNow.AddDays(1),
+                ExpireDate = DateTime.Now.AddDays(1),
                 UserId = newUser.Id,
-                DmlDate = DateTime.UtcNow,
+                DmlDate = DateTime.Now,
                 DmlType = DmlTypeModel.Insert,
                 DmlUserId = newUser.Id,
                 TypeKey = "R"

@@ -68,7 +68,7 @@ public class Offer : BaseEntity
         PSSignDate = arg.PSSignDate,
         PurchasePrice = arg.PurchasePrice,
         StatusKey = arg.StatusKey,
-        LogDate = DateTime.UtcNow,
+        LogDate = DateTime.Now,
         BuyerCommissionRate = arg.BuyerCommissionRate,
     };
 }

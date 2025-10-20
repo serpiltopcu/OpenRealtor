@@ -23,7 +23,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Sms.AddPhoneVerification
                 user.IsPhoneVerified = true;
                 user.PhoneNumber = request.PhoneNumber;
                 user.DmlUserId = currentUserService.GetUserId();
-                user.DmlDate = DateTime.UtcNow;
+                user.DmlDate = DateTime.Now;
                 user.DmlType = DmlTypeModel.Update;
             }
 

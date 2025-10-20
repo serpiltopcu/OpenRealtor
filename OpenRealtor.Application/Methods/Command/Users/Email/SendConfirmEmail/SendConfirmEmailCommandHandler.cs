@@ -23,7 +23,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
 
             if (validation != null)
             {
-                validation.DmlDate = DateTime.UtcNow;
+                validation.DmlDate = DateTime.Now;
                 validation.DmlType = DmlTypeModel.Update;
                 validation.IsActive = false;
                 validation.DmlUserId = _userId;
@@ -37,7 +37,7 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
             if(!request.Email.IsNullOrEmpty() && request.Email.Trim()!= userInfo.Email.Trim())
             {
                 userInfo.Email = request.Email.Trim();
-                userInfo.DmlDate = DateTime.UtcNow;
+                userInfo.DmlDate = DateTime.Now;
                 userInfo.DmlType = DmlTypeModel.Update;
 
                 await context.UserLogs.AddAsync(User.AddLog(userInfo), cancellationToken);
@@ -47,9 +47,9 @@ namespace OpenRealtor.Application.Methods.Command.Users.Email.SendConfirmEmail
             {
                 IsActive = true,
                 Code = code,
-                ExpireDate = DateTime.UtcNow.AddDays(1),
+                ExpireDate = DateTime.Now.AddDays(1),
                 UserId = _userId,
-                DmlDate = DateTime.UtcNow,
+                DmlDate = DateTime.Now,
                 DmlType = DmlTypeModel.Insert,
                 DmlUserId = _userId,
                 Email =request.Email ?? userInfo.Email,

@@ -29,7 +29,7 @@ namespace OpenRealtor.Application.Methods.Command.Document.UpdateDocumentName
                 return DefaultResponse.Failure("DocumentIsNotFound!");
 
             doc.FileName = request.FileName;
-            doc.DmlDate = DateTime.UtcNow;
+            doc.DmlDate = DateTime.Now;
             doc.DmlUserId = _userId;
             doc.DmlType = DmlTypeModel.Update;
 

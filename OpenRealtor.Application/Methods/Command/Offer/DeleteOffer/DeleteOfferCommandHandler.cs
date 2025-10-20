@@ -25,7 +25,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.DeleteOffer
             if(offer == null) return DefaultResponse.Failure("OfferIsNotFound");
 
             offer.IsActive = false;
-            offer.DmlDate = DateTime.UtcNow;
+            offer.DmlDate = DateTime.Now;
             offer.DmlType = DmlTypeModel.Delete;
             offer.DmlUserId = currentUserService.GetUserId();
 
