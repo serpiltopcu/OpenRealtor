@@ -22,11 +22,22 @@ namespace OpenRealtor.Application.Methods.Query.Admin.Dashboard.GetDashboardStat
 
             var offers = context.Offers.AsQueryable();
 
+         
             if (request.StartDate.HasValue)
-                offers = offers.Where(o => o.CreatedDate >= request.StartDate.Value);
+            {
+                var start = DateTime.SpecifyKind(request.StartDate.Value.Date, DateTimeKind.Unspecified); 
+                offers = offers.Where(o => o.CreatedDate >= start);
+            }
 
             if (request.EndDate.HasValue)
-                offers = offers.Where(o => o.CreatedDate <= request.EndDate.Value);
+            {
+                var endExclusive = DateTime.SpecifyKind(
+                    request.EndDate.Value.Date.AddDays(1),
+                    DateTimeKind.Unspecified
+                );
+                offers = offers.Where(o => o.CreatedDate < endExclusive); 
+            }
+
 
             var offerCounts = await offers
                    .GroupBy(o => 1)
