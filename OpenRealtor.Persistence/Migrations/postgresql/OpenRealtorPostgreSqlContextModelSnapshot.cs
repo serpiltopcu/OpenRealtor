@@ -1244,7 +1244,7 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     b.Property<DateTime>("CreatedDate")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
+                        .HasColumnType("timestamp(0) without time zone")
                         .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
                     b.Property<string>("StatusKey")
