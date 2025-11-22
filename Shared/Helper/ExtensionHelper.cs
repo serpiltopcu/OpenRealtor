@@ -59,7 +59,7 @@ namespace Shared.Helper
                     DateTimeStyles.RoundtripKind,
                     out var dto))
             {
-                return dto.UtcDateTime; // UTC'ye normalize
+                return dto.DateTime; 
             }
 
             // Tarih-only fallback’lar
@@ -75,5 +75,39 @@ namespace Shared.Helper
 
             return null;
         }
+
+        public static DateOnly? ConvertStringToDateOnly(this string? input)
+        {
+            if (string.IsNullOrWhiteSpace(input)) return null;
+
+            if (DateTimeOffset.TryParseExact(
+                input,
+                new[] { "o", "yyyy-MM-dd'T'HH:mm:ss.FFFFFFFK" },
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.RoundtripKind,
+                out var dto))
+            {
+                return DateOnly.FromDateTime(dto.Date);
+            }
+            if (DateTime.TryParseExact(
+                input,
+                new[] { "M/d/yyyy", "MM/dd/yyyy", "yyyy-MM-dd" },
+                CultureInfo.InvariantCulture,
+                DateTimeStyles.AssumeLocal,
+                out var d))
+            {
+                return DateOnly.FromDateTime(d);
+            }
+
+            return null;
+        }
+
+        public static DateTime ToDateTimeOffset(this DateOnly dateOnly)
+        {
+            var dateTime = dateOnly.ToDateTime(TimeOnly.MinValue, DateTimeKind.Unspecified);
+
+            return dateTime;
+        }
+
     }
 }

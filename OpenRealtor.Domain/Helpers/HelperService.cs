@@ -67,9 +67,15 @@
             return [$"NUMBER({p},{s})", $"DECIMAL({p},{s})", $"DECIMAL({p},{s})", $"DECIMAL({p},{s})"];
         }
 
+        public static string[] GetOnlyDateType()
+        {
+            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "DATE"];
+        }
+
+
         public static string[] GetDatetimeType()
         {
-            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "timestamp(0) without time zone"];
+            return ["TIMESTAMP(0)", "DATETIME2(0)", "DATETIME", "TIMESTAMP(0) without time zone"];
         }
 
         public static string[] GetTimestampType()

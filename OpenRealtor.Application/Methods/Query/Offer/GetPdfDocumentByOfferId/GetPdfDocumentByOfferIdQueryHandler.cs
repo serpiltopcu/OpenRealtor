@@ -39,7 +39,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetPdfDocumentByOfferId
 
             return DefaultResponse<GetPdfDocumentByOfferIdDto>.Successful(new GetPdfDocumentByOfferIdDto()
             {
-                File = pdf.Count >1 ? pdf.First(a=>a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument).Document.File : pdf.First().Document.File,
+                File = pdf.Any(a => a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument) ? pdf.First(a=>a.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument).Document.File : pdf.First(a => a.TypeKey == DocumentTypeKeyModel.BuyerPdfDocument).Document.File,
                 IsFirstOffer = pdf.Any(a => a.TypeKey == DocumentTypeKeyModel.MADocument),
                 MAFile = pdf.Any(a => a.TypeKey == DocumentTypeKeyModel.MADocument) ? pdf.First(a => a.TypeKey == DocumentTypeKeyModel.MADocument).Document.File : null
             });

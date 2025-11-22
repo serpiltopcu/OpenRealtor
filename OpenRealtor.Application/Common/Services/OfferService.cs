@@ -33,20 +33,20 @@ namespace OpenRealtor.Application.Common.Services
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
             offer.PurchasePrice = request.PurchasePrice;
-            offer.OfferValidityDate = request.OfferValidityDate.ConvertStringToDatetime();
+            offer.OfferValidityDate = request.OfferValidityDate.ConvertStringToDateOnly();
             offer.PayOptionTypeKey = request.PayOptionTypeKey;
             offer.DownPayment = request.DownPayment;
             offer.InitialDeposit = request.InitialDeposit;
             offer.AdditionalDeposit = request.AdditionalDeposit;
-            offer.PSSignDate = request.PSSignDate.ConvertStringToDatetime();
-            offer.ClosingDate = request.ClosingDate.ConvertStringToDatetime();
+            offer.PSSignDate = request.PSSignDate.ConvertStringToDateOnly();
+            offer.ClosingDate = request.ClosingDate.ConvertStringToDateOnly();
+            offer.ClosingTime = request.ClosingTime;
             offer.DmlUserId = _userId;
             offer.DmlDate = now;
             offer.DmlType = DmlTypeModel.Update;
             offer.CurrentStep = currentStep ?? 0;
 
             await context.OfferLogs.AddAsync(Offer.AddLog(offer), cancellationToken);
-
             return DefaultResponse.Successful();
         }
 
@@ -592,7 +592,8 @@ ActionDate = actionDate
         {
             if (request.Buyer.WillBuyWithSomeoneElse)
             {
-                if (offer.CoBuyer == null)
+                var coBuyerExist = await context.CoBuyers.IgnoreQueryFilters().FirstOrDefaultAsync(a => a.OfferId == offer.Id, cancellationToken);
+                if (coBuyerExist == null)
                 {
                     var coBuyer = new CoBuyer
                     {
@@ -614,15 +615,16 @@ ActionDate = actionDate
                 }
                 else
                 {
-                    offer.CoBuyer.Address = request.CoBuyer.Address;
-                    offer.CoBuyer.Email = request.CoBuyer.Email;
-                    offer.CoBuyer.FirstName = request.CoBuyer.FirstName;
-                    offer.CoBuyer.LastName = request.CoBuyer.LastName;
-                    offer.CoBuyer.PhoneNumber = request.CoBuyer.PhoneNumber;
-                    offer.CoBuyer.IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer;
-                    offer.CoBuyer.IsActive = true;
+                    coBuyerExist.Address = request.CoBuyer.Address;
+                    coBuyerExist.Email = request.CoBuyer.Email;
+                    coBuyerExist.FirstName = request.CoBuyer.FirstName;
+                    coBuyerExist.LastName = request.CoBuyer.LastName;
+                    coBuyerExist.PhoneNumber = request.CoBuyer.PhoneNumber;
+                    coBuyerExist.IsSameAddressWithBuyer = request.CoBuyer.IsSameAddressWithBuyer;
+                    coBuyerExist.IsActive = true;
+                    offer.CoBuyer = coBuyerExist;
                 }
-
+                await context.SaveChangesAsync(cancellationToken);
 
                 await context.CoBuyerLogs.AddAsync(CoBuyer.AddLog(offer.CoBuyer), cancellationToken);
             }
@@ -633,7 +635,7 @@ ActionDate = actionDate
                     offer.CoBuyer.IsActive = false;
                 }
             }
-
+            await context.SaveChangesAsync(cancellationToken);
             return DefaultResponse.Successful();
         }
 
@@ -646,7 +648,7 @@ ActionDate = actionDate
                 .ToHashSet();
 
             var list = await context.OfferDocuments
-                .Where(a => a.OfferId == offerId && !keepIds.Contains(a.Id))
+                .Where(a => a.OfferId == offerId && !keepIds.Contains(a.Id) && (a.TypeKey == DocumentTypeKeyModel.PreApproval || a.TypeKey == DocumentTypeKeyModel.CheckDocument ) )
                 .ToListAsync(cancellationToken);
 
             var now = DateTime.Now;
@@ -885,6 +887,21 @@ ActionDate = actionDate
         }
 
         public DateTime ShiftBusinessDays(DateTime start, int deltaBusinessDays)
+        {
+            var date = start;
+            var step = Math.Sign(deltaBusinessDays);
+            var remaining = Math.Abs(deltaBusinessDays);
+
+            while (remaining > 0)
+            {
+                date = date.AddDays(step);
+                if (date.DayOfWeek is not DayOfWeek.Saturday and not DayOfWeek.Sunday)
+                    remaining--;
+            }
+            return date;
+        }
+
+        public DateOnly ShiftBusinessDays(DateOnly start, int deltaBusinessDays)
         {
             var date = start;
             var step = Math.Sign(deltaBusinessDays);

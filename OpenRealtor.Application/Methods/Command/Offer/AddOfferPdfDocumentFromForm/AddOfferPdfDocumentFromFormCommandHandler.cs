@@ -35,7 +35,8 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
 
             var offerInfo = await context.Offers
                 .Where(o => o.Id == EncryptDecryptHelper.Decrypt(request.OfferId).Value)
-                .Select(o => new {
+                .Select(o => new
+                {
                     o.Id,
                     o.PropertyAddress,
                     BuyerName = o.Buyer.FirstName + " " + o.Buyer.LastName,
@@ -46,6 +47,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
                         o.CoBuyer.Email
                     }
                 })
+                .AsNoTracking()
                 .FirstOrDefaultAsync(ct);
 
             if (offerInfo is null)
@@ -54,7 +56,6 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
             var attachmentName = offerService.CreateAttachmentName(offerInfo.BuyerName, offerInfo.PropertyAddress);
 
             await using var s = request.File.OpenReadStream();
-           
 
             // 1) I/O: stream ile yaz (transaction yok)
             await using (var input = request.File.OpenReadStream())
@@ -70,16 +71,32 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
                     attachmentName,
                     ct);
             }
+
+
+            if (request.TypeKey == DocumentTypeKeyModel.CoBuyerPdfDocument)
+                await UpdateOfferStatus(offerInfo.Id, ct);
             await context.SaveChangesAsync(ct);
 
-            var tuple = (offerInfo.Id, offerInfo.PropertyAddress, offerInfo.BuyerName, offerInfo.BuyerEmail, offerInfo.CoBuyer?.Name, offerInfo.CoBuyer?.Email );
+            var tuple = (offerInfo.Id, offerInfo.PropertyAddress, offerInfo.BuyerName, offerInfo.BuyerEmail, offerInfo.CoBuyer?.Name, offerInfo.CoBuyer?.Email);
 
             backgroundTaskQueue.QueueBackgroundWorkItem(async _ => await SendMail(request.TypeKey, tuple, CancellationToken.None));
 
             return DefaultResponse.Successful();
         }
 
-        private async Task SendMail(string type, (long Id, string PropertyAddress, string BuyerName, string BuyerEmail, string coBuyerName,string coBuyerEmail) offer, CancellationToken cancellationToken)
+        private async Task UpdateOfferStatus(long offerId, CancellationToken cancellationToken)
+        {
+            var offer = await context.Offers.SingleAsync(a => a.Id == offerId, cancellationToken);
+
+            offer.StatusKey = OfferStatusKeyModel.Received;
+            offer.DmlType = DmlTypeModel.Update;
+            offer.DmlDate = DateTime.Now;
+            offer.DmlUserId = _userId;
+
+            await context.OfferLogs.AddAsync(Domain.Entities.Offers.Offer.AddLog(offer), cancellationToken);
+
+        }
+        private async Task SendMail(string type, (long Id, string PropertyAddress, string BuyerName, string BuyerEmail, string coBuyerName, string coBuyerEmail) offer, CancellationToken cancellationToken)
         {
             switch (type)
             {
@@ -99,7 +116,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOfferPdfDocumentFromF
             }
         }
 
-        private async Task SendMailInfoQueryModel(string emailType, (long Id, string PropertyAddress, string BuyerName, string BuyerEmail, string coBuyerName, string coBuyerEmail)  offer, CancellationToken ct)
+        private async Task SendMailInfoQueryModel(string emailType, (long Id, string PropertyAddress, string BuyerName, string BuyerEmail, string coBuyerName, string coBuyerEmail) offer, CancellationToken ct)
         {
             await offerService.AddPdfMail(new Common.Dto.SendMailQueryModel
             {

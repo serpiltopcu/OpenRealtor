@@ -43,7 +43,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                 {
                     CreatedDate = b.CreatedDate.ConvertToSpecialFormat(),
                     Id = EncryptDecryptHelper.Encrypt(b.Id),
-                    OfferValidityDate = b.OfferValidityDate.ConvertToSpecialFormat(),
+                    OfferValidityDate = b.OfferValidityDate.Value.ToDateTimeOffset().ConvertToSpecialFormat(),
                     PurchasePrice = b.PurchasePrice,
                     Status = offerService.GetStatus(b.StatusKey),
                     StatusKey = b.StatusKey,

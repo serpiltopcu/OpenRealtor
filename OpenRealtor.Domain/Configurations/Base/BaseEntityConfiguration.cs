@@ -15,14 +15,14 @@ namespace OpenRealtor.Domain.Configurations.Base
 
             builder.Property(e => e.CreatedDate)
                     .IsRequired()
-                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName))
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(bg => bg.CreatedByUserId).IsRequired();
             builder.Property(bg => bg.DmlUserId);
 
             builder.Property(e => e.DmlDate)
-                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName))
                     .IsRequired()
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 

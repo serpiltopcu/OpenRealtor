@@ -12,15 +12,15 @@ public class OfferLog : BaseLogEntity
     public string PropertyAddress { get; set; }
     public string PropertyUsingTypeKey { get; set; }
     public decimal? PurchasePrice { get; set; }
-    public DateTime? OfferValidityDate { get; set; }
+    public DateOnly? OfferValidityDate { get; set; }
     public string OfferValidityTime { get; set; }
     public string PayOptionTypeKey { get; set; }
     public string DownPaymentTypeKey { get; set; }
     public int? DownPayment { get; set; }
     public decimal? InitialDeposit { get; set; }
     public decimal? AdditionalDeposit { get; set; }
-    public DateTime? PSSignDate { get; set; }
-    public DateTime? ClosingDate { get; set; }
+    public DateOnly? PSSignDate { get; set; }
+    public DateOnly? ClosingDate { get; set; }
     public string ClosingTime { get; set; }
     public string StatusKey { get; set; }
     public bool IsDraft { get; set; }

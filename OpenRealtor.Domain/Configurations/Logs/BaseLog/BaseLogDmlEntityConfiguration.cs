@@ -13,7 +13,7 @@ namespace OpenRealtor.Domain.Configurations.Log.BaseLog
             builder.Property(a => a.IsActive);
             builder.Property(e => e.DmlDate)
                     .IsRequired()
-                    .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+                    .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName))
                     .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
 
             builder.Property(e => e.DmlUserId);
@@ -24,7 +24,7 @@ namespace OpenRealtor.Domain.Configurations.Log.BaseLog
                     .HasDefaultValue("I");
 
             builder.Property(e => e.LogDate)
-               .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName))
                .IsRequired()
                .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
         }

@@ -42,7 +42,8 @@ namespace OpenRealtor.Domain.Configurations.Offers
                     .HasColumnType(HelperService.GetColumnType(HelperService.GetLongStringType(), providerName));
 
             builder.Property(oc => oc.SignatureDate)
-                  .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+                  .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+                   ;
         }
     }
 }

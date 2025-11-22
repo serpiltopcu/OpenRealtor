@@ -100,6 +100,8 @@ namespace OpenRealtor.Persistence.Services
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
             modelBuilder.Entity<Message>()
                 .HasOne(m => m.Receiver)
                 .WithMany()
@@ -117,6 +119,10 @@ namespace OpenRealtor.Persistence.Services
              .WithMany()
              .HasForeignKey(m => m.FromUserId)
              .OnDelete(DeleteBehavior.NoAction);
+
+            modelBuilder.Entity<CoBuyer>()
+       .HasIndex(c => new { c.OfferId, c.IsActive })
+       .IsUnique();
 
             modelBuilder.Entity<Domain.Entities.Users.User>().HasQueryFilter(a => a.IsActive);
             modelBuilder.Entity<Domain.Entities.Offers.Offer>().HasQueryFilter(a => a.IsActive);
@@ -191,12 +197,12 @@ namespace OpenRealtor.Persistence.Services
 
             #region SeedData
             modelBuilder.Entity<Definition>().HasData(SeedData.DefinitionSeed.Data());
-           modelBuilder.Entity<DefinitionDetail>().HasData(SeedData.DefinitionDetailSeed.Data());
+            modelBuilder.Entity<DefinitionDetail>().HasData(SeedData.DefinitionDetailSeed.Data());
             #endregion
 
             base.OnModelCreating(modelBuilder);
 
-           
+
         }
     }
 }

@@ -12,7 +12,7 @@ namespace OpenRealtor.Domain.Configurations.Log.BaseLog
             builder.HasKey(e => e.Id);
 
             builder.Property(e => e.LogDate)
-               .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+               .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName))
                .IsRequired()
                .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
         }

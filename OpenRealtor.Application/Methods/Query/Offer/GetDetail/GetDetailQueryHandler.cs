@@ -92,7 +92,8 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                 PSSignDate = offerDetail.PSSignDate,
                 ReferralSourceTypeKey = offerDetail.ReferralSource?.SourceKey,
                 ReferralOtherText = offerDetail.ReferralSource?.OtherText,
-                CurrentStep = offerDetail.CurrentStep
+                CurrentStep = offerDetail.CurrentStep,
+                IsFirstOffer = IsFirstOffer(offerDetail)
             };
 
             dto = GetContingencies(offerDetail, dto);
@@ -104,6 +105,11 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
         private bool IsCoBuyer(string coBuyerEmail)
         {
             return coBuyerEmail == context.Users.FirstOrDefault(a => a.Id == currentUserService.GetUserId())?.Email;
+        }
+
+        private bool IsFirstOffer(Domain.Entities.Offers.Offer offer)
+        {
+            return offer.Documents.Any(a => a.TypeKey == DocumentTypeKeyModel.MADocument && a.IsActive);
         }
 
         private GetDetailDto GetDocuments(Domain.Entities.Offers.Offer offerDetail, GetDetailDto model)

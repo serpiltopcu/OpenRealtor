@@ -25,7 +25,7 @@ namespace OpenRealtor.Domain.Configurations.Logs.OfferLogs
                         .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(500), providerName));
 
             builder.Property(oc => oc.ActionDate)
-                        .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+                        .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
 
             builder.Property(oc => oc.StatusKey)
           .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(20), providerName));

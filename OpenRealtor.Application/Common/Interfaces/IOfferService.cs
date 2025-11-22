@@ -35,6 +35,7 @@ namespace OpenRealtor.Application.Common.Interfaces
         decimal? GetParamDecimal(OfferContingency oc, string key);
         bool? GetParamBool(OfferContingency oc, string key);
         DateTime ShiftBusinessDays(DateTime start, int deltaBusinessDays);
+        DateOnly ShiftBusinessDays(DateOnly start, int deltaBusinessDays);
 
     }
 }

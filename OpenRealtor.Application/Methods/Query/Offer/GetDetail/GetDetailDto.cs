@@ -12,14 +12,14 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
         public string PropertyAddress { get; set; }
         public string PropertyUsingTypeKey { get; set; }
         public decimal? PurchasePrice { get; set; }
-        public DateTime? OfferValidityDate { get; set; }
+        public DateOnly? OfferValidityDate { get; set; }
         public string OfferValidityTime { get; set; }
         public string PayOptionTypeKey { get; set; }
         public int? DownPayment { get; set; }
         public decimal? InitialDeposit { get; set; }
         public decimal? AdditionalDeposit { get; set; }
-        public DateTime? PSSignDate { get; set; }
-        public DateTime? ClosingDate { get; set; }
+        public DateOnly? PSSignDate { get; set; }
+        public DateOnly? ClosingDate { get; set; }
         public string ClosingTime { get; set; }
         public List<OfferDocumentModel> PreApprovalDocuments { get; set; }
         public List<OfferDocumentModel> CheckDocuments { get; set; }
@@ -32,6 +32,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
         public int CurrentStep { get; set; }
         public string StatusKey { get; set; }
         public string BuyerCommissionRate { get; set; }
+        public bool IsFirstOffer { get; set; }
     }
 
     public class OfferBuyerModel : OfferBuyerInfo

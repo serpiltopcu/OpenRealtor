@@ -6,6 +6,7 @@ using OpenRealtor.Domain.Interfaces;
 using Shared.Dto;
 using Shared.Dto.General;
 using Shared.Dto.OfferModel;
+using Shared.Helper;
 using Shared.Interfaces;
 using System.Globalization;
 
@@ -173,29 +174,29 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
                 var dateMinus1 = offerService.ShiftBusinessDays(acceptedDate, -1);
                 touchedDetails.Add(await UpsertDetailAsync(otherData,
                     ContingencyOtherDataTypeKeyModel.PS,
-                    Iso(offer.PSSignDate.Value), 9, dateMinus3));
+                    Iso(offer.PSSignDate.Value.ToDateTimeOffset()), 9, dateMinus3));
 
                 touchedDetails.Add(await UpsertDetailAsync(otherData,
                     ContingencyOtherDataTypeKeyModel.AdditionalDeposit,
-                    Iso(offer.PSSignDate.Value), 10, dateMinus1));
+                    Iso(offer.PSSignDate.Value.ToDateTimeOffset()), 10, dateMinus1));
             }
 
             if (offer.ClosingDate.HasValue)
             {
-                var dateMinus14 = offerService.ShiftBusinessDays(offer.ClosingDate.Value, -14);
-                var dateMinus3 = offerService.ShiftBusinessDays(offer.ClosingDate.Value, -3);
+                var dateMinus14 = offerService.ShiftBusinessDays(offer.ClosingDate.Value, -14).ToDateTimeOffset();
+                var dateMinus3 = offerService.ShiftBusinessDays(offer.ClosingDate.Value, -3).ToDateTimeOffset();
 
                 touchedDetails.Add(await UpsertDetailAsync(otherData,
                     ContingencyOtherDataTypeKeyModel.SecureHomeownersInsurance,
-                    Iso(offer.ClosingDate.Value.AddDays(-7)), 13, dateMinus14));
+                    Iso(offer.ClosingDate.Value.ToDateTimeOffset().AddDays(-7)), 13, dateMinus14));
 
                 touchedDetails.Add(await UpsertDetailAsync(otherData,
                    ContingencyOtherDataTypeKeyModel.FinalWalkthrough,
-                   Iso(offer.ClosingDate.Value.AddDays(-1)), 14, dateMinus3));
+                   Iso(offer.ClosingDate.Value.AddDays(-1).ToDateTimeOffset()), 14, dateMinus3));
 
                 touchedDetails.Add(await UpsertDetailAsync(otherData,
                    ContingencyOtherDataTypeKeyModel.ClosingDate,
-                   Iso(offer.ClosingDate.Value), 15, dateMinus3));
+                   Iso(offer.ClosingDate.Value.ToDateTimeOffset()), 15, dateMinus3));
             }
 
             await context.SaveChangesAsync(cancellationToken);

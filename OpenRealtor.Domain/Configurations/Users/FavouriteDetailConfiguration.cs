@@ -7,7 +7,7 @@ namespace OpenRealtor.Domain.Configurations.Users
 {
     public class FavouriteDetailConfiguration(string providerName) : BaseEntityConfiguration<FavouriteDetail>(providerName)
     {
-        public void Configure(EntityTypeBuilder<FavouriteDetail> builder)
+        public override void Configure(EntityTypeBuilder<FavouriteDetail> builder)
         {
             base.Configure(builder);
             builder.ToTable("FavouriteDetails");

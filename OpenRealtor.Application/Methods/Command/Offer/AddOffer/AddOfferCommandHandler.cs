@@ -28,13 +28,19 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             await using var tx = await context.Database.BeginTransactionAsync(ct);
 
             var draftId = EncryptDecryptHelper.Decrypt(request.DraftId);
+            bool newOffer = false;
             var offer = await CheckHasAndGetDraftOffer(request.PropertyAddress, draftId, ct);
 
             if (offer == null)
+            {
                 offer = await AddOffer(request, ct);
+                newOffer = true;
+            }
+                
 
             var upsert = MapToUpsert(request);
 
+           if(!newOffer)
             await offerService.UpdateOffer(offer, upsert, ct, request.IsDraft ? request.CurrentStep : 0);
 
             if (upsert.ContingencyData != null)
@@ -130,7 +136,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
             var dto = new Domain.Entities.Offers.Offer
             {
                 AdditionalDeposit = request.AdditionalDeposit,
-                ClosingDate = request.ClosingDate.ConvertStringToDatetime(),
+                ClosingDate = request.ClosingDate.ConvertStringToDateOnly(),
                 CreatedByUserId = _userId,
                 CreatedDate = now,
                 DmlDate = now,
@@ -139,10 +145,10 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                 DownPaymentTypeKey = DownPaymentTypeKeyModel.Percent,
                 IsActive = true,
                 InitialDeposit = request.InitialDeposit,
-                OfferValidityDate = request.OfferValidityDate.ConvertStringToDatetime(),
+                OfferValidityDate = request.OfferValidityDate.ConvertStringToDateOnly(),
                 PropertyAddress = request.PropertyAddress,
                 PropertyUsingTypeKey = request.PropertyUsingTypeKey,
-                PSSignDate = request.PSSignDate.ConvertStringToDatetime(),
+                PSSignDate = request.PSSignDate.ConvertStringToDateOnly(),
                 ClosingTime = request.ClosingTime,
                 OfferValidityTime = request.OfferValidityTime,
                 PayOptionTypeKey = request.PayOptionTypeKey,
@@ -206,7 +212,7 @@ namespace OpenRealtor.Application.Methods.Command.Offer.AddOffer
                     OfferId = dto.Id
                 };
             }
-
+            await context.SaveChangesAsync(ct);
             return dto;
         }
 

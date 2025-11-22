@@ -26,7 +26,7 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
            .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
         builder.Property(o => o.OfferValidityDate)
-           .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+           .HasColumnType(HelperService.GetColumnType(HelperService.GetOnlyDateType(), providerName));
 
         builder.Property(o => o.OfferValidityTime)
          .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(30), providerName));
@@ -47,10 +47,10 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
             .HasColumnType(HelperService.GetColumnType(HelperService.GetDecimalType(18, 2), providerName));
 
         builder.Property(o => o.PSSignDate)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetOnlyDateType(), providerName));
 
         builder.Property(o => o.ClosingDate)
-            .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName));
+            .HasColumnType(HelperService.GetColumnType(HelperService.GetOnlyDateType(), providerName));
 
         builder.Property(o => o.ClosingTime)
             .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(50), providerName));

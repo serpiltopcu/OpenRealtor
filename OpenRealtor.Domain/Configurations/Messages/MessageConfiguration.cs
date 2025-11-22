@@ -25,7 +25,7 @@ public class MessageConfiguration(string providerName) : IEntityTypeConfiguratio
 
         builder.Property(e => e.CreatedDate)
                    .IsRequired()
-                   .HasColumnType(HelperService.GetColumnType(HelperService.GetDatetimeType(), providerName))
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName))
                    .HasDefaultValueSql(HelperService.GetCurrentTimestampFunction(providerName));
     }
 }
