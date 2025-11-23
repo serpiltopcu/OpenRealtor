@@ -19,7 +19,7 @@ namespace OpenRealtor.Application.Methods.Query.Offer.CheckFirstOffer
 
             var checkOffer = await context.Offers.AnyAsync(a=>a.CreatedByUserId == currentUserService.GetUserId() && a.StatusKey != OfferStatusKeyModel.Draft && a.IsActive, cancellationToken: cancellationToken);
 
-            return DefaultResponse<bool>.Successful(checkOffer);
+            return DefaultResponse<bool>.Successful(!checkOffer);
         }
     }
 }

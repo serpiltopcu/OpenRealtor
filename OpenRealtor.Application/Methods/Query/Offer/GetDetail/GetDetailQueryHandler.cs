@@ -44,9 +44,6 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
             if (offerDetail == null)
                 return DefaultResponse<GetDetailDto>.Failure("OfferIsNotFound");
 
-            if (IsCoBuyer(offerDetail.CoBuyer?.Email))
-                return DefaultResponse<GetDetailDto>.Failure("YouAreNotAuthorizedToViewThisOffer");
-
             var dto = new GetDetailDto()
             {
                 Id = request.Id,
@@ -100,11 +97,6 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
             dto = GetDocuments(offerDetail, dto);
 
             return DefaultResponse<GetDetailDto>.Successful(dto);
-        }
-
-        private bool IsCoBuyer(string coBuyerEmail)
-        {
-            return coBuyerEmail == context.Users.FirstOrDefault(a => a.Id == currentUserService.GetUserId())?.Email;
         }
 
         private bool IsFirstOffer(Domain.Entities.Offers.Offer offer)
