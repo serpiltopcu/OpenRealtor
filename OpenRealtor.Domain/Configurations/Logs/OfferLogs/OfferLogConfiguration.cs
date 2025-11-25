@@ -71,6 +71,9 @@ public class OfferLogConfiguration(string providerName) : BaseLogEntityConfigura
 
         builder.Property(o => o.BuyerCommissionRate)
         .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
+
+        builder.Property(e => e.AcceptedDate)
+                  .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
     }
 }
 

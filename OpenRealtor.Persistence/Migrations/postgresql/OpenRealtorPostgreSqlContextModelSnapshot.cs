@@ -1906,6 +1906,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
+                    b.Property<DateTime?>("AcceptedDate")
+                        .HasColumnType("TIMESTAMP without time zone");
+
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");
 
@@ -2432,6 +2435,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                         .HasColumnType("BIGINT");
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime?>("AcceptedDate")
+                        .HasColumnType("TIMESTAMP without time zone");
 
                     b.Property<decimal?>("AdditionalDeposit")
                         .HasColumnType("DECIMAL(18,2)");

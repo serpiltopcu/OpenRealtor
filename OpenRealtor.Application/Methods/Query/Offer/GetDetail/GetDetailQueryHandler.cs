@@ -183,6 +183,14 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetDetail
                     ToDate = offerService.GetParamDate(mortgageContingency, OfferContingencyParameterTypeKeyModel.ToDate)
                 };
 
+            if (radonContingency != null)
+                model.ContingencyData.Radon = new OfferContingencyInfoModel
+                {
+                    IsSelect = radonContingency.IsSelect,
+                    FromDate = offerService.GetParamDate(radonContingency, OfferContingencyParameterTypeKeyModel.FromDate),
+                    ToDate = offerService.GetParamDate(radonContingency, OfferContingencyParameterTypeKeyModel.ToDate)
+                };
+
             return model;
         }
     }

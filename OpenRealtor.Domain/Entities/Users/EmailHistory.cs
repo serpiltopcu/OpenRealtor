@@ -17,6 +17,7 @@ namespace OpenRealtor.Domain.Entities.Users
         public string ErrorMessage { get; set; }
         public DateTime SentDate { get; set; }
         public string AttachmentIds { get; set; }
+        public string UniqueKey { get; set; }
 
     }
 }

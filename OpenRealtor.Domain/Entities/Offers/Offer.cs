@@ -30,6 +30,7 @@ public class Offer : BaseEntity
     public int CurrentStep { get; set; }
     public string StatusReason { get; set; }
     public string BuyerCommissionRate { get; set; }
+    public DateTime? AcceptedDate { get; set; }
 
     public Offer()
     {
@@ -70,5 +71,6 @@ public class Offer : BaseEntity
         StatusKey = arg.StatusKey,
         LogDate = DateTime.Now,
         BuyerCommissionRate = arg.BuyerCommissionRate,
+        AcceptedDate = arg.AcceptedDate
     };
 }

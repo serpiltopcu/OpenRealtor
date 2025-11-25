@@ -68,7 +68,10 @@ public class OfferConfiguration(string providerName) : BaseEntityConfiguration<O
         builder.Property(o => o.CurrentStep);
 
         builder.Property(o => o.BuyerCommissionRate)
-   .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
+                 .HasColumnType(HelperService.GetColumnType(HelperService.GetStringType(10), providerName));
+
+        builder.Property(e => e.AcceptedDate)
+                   .HasColumnType(HelperService.GetColumnType(HelperService.GetTimestampType(), providerName));
     }
 }
 

@@ -41,6 +41,8 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
                 if (request.StatusKey == OfferStatusKeyModel.Accepted)
                 {
                     await AddFullTaskAsync(offer, cancellationToken);
+
+                    offer.AcceptedDate = DateTime.Now;
                 }
 
                 if (request.StatusKey != OfferStatusKeyModel.Accepted)
@@ -112,8 +114,6 @@ namespace OpenRealtor.Application.Methods.Command.Admin.Offer.UpdateOfferStatus
             }
 
             static string Iso(DateTime dt) => dt.ToString("o", CultureInfo.InvariantCulture);
-
-
 
             async Task<OfferContingencyDetail> UpsertDetailAsync(OfferContingency oc, string key, string value, int order, DateTime? actionDate)
             {

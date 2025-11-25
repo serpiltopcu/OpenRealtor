@@ -27,4 +27,5 @@ public class OfferLog : BaseLogEntity
     public int CurrentStep { get; set; }
     public string StatusReason { get; set; }
     public string BuyerCommissionRate { get; set; }
+    public DateTime? AcceptedDate { get; set; }
 }
