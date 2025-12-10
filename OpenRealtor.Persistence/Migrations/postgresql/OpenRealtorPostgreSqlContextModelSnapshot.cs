@@ -2848,6 +2848,9 @@ namespace OpenRealtor.Persistence.Migrations.postgresql
                     b.Property<string>("Subject")
                         .HasColumnType("VARCHAR(500)");
 
+                    b.Property<string>("UniqueKey")
+                        .HasColumnType("VARCHAR(300)");
+
                     b.Property<long?>("UserId")
                         .HasColumnType("BIGINT");
 
