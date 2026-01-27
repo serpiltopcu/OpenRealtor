@@ -9,20 +9,20 @@ namespace OpenRealtor.Application.Common.Dto.OfferMail.Rules
         [
             new InitialDepositSameDayRule(),
 
-        new HomeInspectionDayAfterRule(),
-        new PestInspectionSameDayAsHomeInspectionRule(),
-        new RadonTestDay2AfterAcceptanceRule(),
+            new HomeInspectionDayAfterRule(),
+            new PestInspectionSameDayAsHomeInspectionRule(),
+            new RadonTestDay2AfterAcceptanceRule(),
 
-        new InspectionContingencyRevocationRule(),
-        new PestContingencyRevocationRule(),
-        new RadonContingencyRevocationRule(),
+            new InspectionContingencyRevocationRule(),
+            new PestContingencyRevocationRule(),
+            new RadonContingencyRevocationRule(),
 
-        new LoanApplicationDay2AfterAcceptanceRule(),
-        new LoanCommitmentOneWeekBeforeRule(),
+            new LoanApplicationDay2AfterAcceptanceRule(),
+            new LoanCommitmentOneWeekBeforeRule(),
 
-        new FinalWalkthroughThreeDaysBeforeClosingRule(),
-        new ClosingDayThreeDaysBeforeRule(),
-        new ClosingDaySameDayRule()
+            new FinalWalkthroughThreeDaysBeforeClosingRule(),
+            new ClosingDayThreeDaysBeforeRule(),
+            new ClosingDaySameDayRule()
         ];
 
         public IEnumerable<EmailMessage> Evaluate(IEnumerable<Offer> offers, DateTime utcNow)

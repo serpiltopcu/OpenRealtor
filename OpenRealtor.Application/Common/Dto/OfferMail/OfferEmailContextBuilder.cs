@@ -84,7 +84,7 @@ namespace OpenRealtor.Application.Common.Dto.OfferMail
                 .OfferContingencyDetails
                 .Where(a => a.IsActive)
                 .ToList()
-                ?? new List<OfferContingencyDetail>();
+                ?? [];
         }
     }
 

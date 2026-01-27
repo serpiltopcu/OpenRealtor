@@ -26,7 +26,6 @@ namespace OpenRealtor.Application.Common.Services.OfferEmail
             {
                 var nowUtc = DateTime.UtcNow;
 
-                // her gün 01:00 UTC'de çalıştır (istersen farklı zaman)
                 if (nowUtc.Hour ==10 )
                 {
                     using var scope = scopeFactory.CreateScope();
@@ -45,11 +44,10 @@ namespace OpenRealtor.Application.Common.Services.OfferEmail
 
                     foreach (var msg in messages)
                     {
-                        //if (await deduper.AlreadySent(msg.UniqueKey, stoppingToken))
-                        //    continue;
+                        if (await deduper.AlreadySent(msg.UniqueKey, stoppingToken))
+                            continue;
 
-                        await sender.SendMail([msg.To], msg.Subject, msg.HtmlBody);
-                       // await deduper.MarkSent(msg.UniqueKey, stoppingToken);
+                        await sender.SendMail([msg.To], msg.Subject, msg.HtmlBody, null,null, msg.UniqueKey);
                     }
                 }
 

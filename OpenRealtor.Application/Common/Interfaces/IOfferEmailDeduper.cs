@@ -9,6 +9,6 @@ namespace OpenRealtor.Application.Common.Interfaces
     public interface IOfferEmailDeduper
     {
         Task<bool> AlreadySent(string key, CancellationToken ct);
-        Task MarkSent(string key, CancellationToken ct);
+       // Task MarkSent(string key, CancellationToken ct);
     }
 }

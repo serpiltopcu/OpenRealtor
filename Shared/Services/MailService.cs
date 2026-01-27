@@ -20,7 +20,7 @@ namespace Shared.Services
             return string.Concat(Enumerable.Range(0, length).Select(_ => rng.Next(0, 10).ToString()));
         }
 
-        public async Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, List<MailAttachmentInfoModel> files = null, long? userId = null)
+        public async Task<DefaultResponse> SendMail(List<string> toEmails, string subject, string body, List<MailAttachmentInfoModel> files = null, long? userId = null, string uniqueKey = null)
         {
             MailMessage message = new();
             try
@@ -86,7 +86,7 @@ namespace Shared.Services
                 _error = ex.InnerException?.Message ?? ex.Message;
             }
 
-            AddEmailLog(message, _error == null, string.Join(", ", toEmails), _error, files);
+            AddEmailLog(message, _error == null, string.Join(", ", toEmails), _error, files, null, uniqueKey);
 
             if (_error == null)
                 return DefaultResponse.Successful();
@@ -110,7 +110,7 @@ namespace Shared.Services
             };
         }
 
-        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, List<MailAttachmentInfoModel> files, long? userId = null)
+        private void AddEmailLog(MailMessage mail, bool isSuccess, string toEmail, string exception, List<MailAttachmentInfoModel> files, long? userId = null, string uniqueKey = null)
         {
             string fileIds = null;
 
@@ -135,7 +135,8 @@ namespace Shared.Services
                 ErrorMessage = exception,
                 Subject = mail.Subject,
                 IsActive = true,
-                AttachmentIds = fileIds
+                AttachmentIds = fileIds,
+                UniqueKey = uniqueKey
             });
 
             context.SaveChanges();

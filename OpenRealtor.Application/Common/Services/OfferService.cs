@@ -29,7 +29,7 @@ namespace OpenRealtor.Application.Common.Services
         {
             var now = DateTime.Now;
 
-            offer.BuyerCommissionRate  = request.BuyerCommissionRate;
+            offer.BuyerCommissionRate = request.BuyerCommissionRate;
             offer.PropertyAddress = request.PropertyAddress;
             offer.PropertyUsingTypeKey = request.PropertyUsingTypeKey;
             offer.PurchasePrice = request.PurchasePrice;
@@ -118,8 +118,8 @@ namespace OpenRealtor.Application.Common.Services
                         IsActive = true,
                         StatusKey = OfferTaskStatusKeyModel.NotStarted,
                         DmlType = DmlTypeModel.Insert,
-Order = order,  
-ActionDate = actionDate
+                        Order = order,
+                        ActionDate = actionDate
                     };
                     await context.OfferContingencyDetails.AddAsync(d, cancellationToken);
                     await context.SaveChangesAsync(cancellationToken);
@@ -154,70 +154,70 @@ ActionDate = actionDate
                 }
             }
 
-                if (request.ContingencyData.OtherContingency is not null && request.ContingencyData.OtherContingency.IsSelect)
+            if (request.ContingencyData.OtherContingency is not null && request.ContingencyData.OtherContingency.IsSelect)
             {
-                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Other, request.ContingencyData.OtherContingency.IsSelect);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.Address,
-                        request.ContingencyData.OtherContingency.Address, 0);
-                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
-                }
+                var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Other, request.ContingencyData.OtherContingency.IsSelect);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.Address,
+                    request.ContingencyData.OtherContingency.Address, 0);
+                await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+            }
 
-                if (request.ContingencyData.LeadPaint is not null && request.ContingencyData.LeadPaint.IsSelect)
+            if (request.ContingencyData.LeadPaint is not null && request.ContingencyData.LeadPaint.IsSelect)
             {
-                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.LeadPaint, request.ContingencyData.LeadPaint.IsSelect);
-                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
-                }
+                var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.LeadPaint, request.ContingencyData.LeadPaint.IsSelect);
+                await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+            }
 
-                if (request.ContingencyData.Pest is not null && request.ContingencyData.Pest.IsSelect)
-                {
-                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.PEST, request.ContingencyData.Pest.IsSelect);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Pest.FromDate, 4);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Pest.ToDate, 7, request.ContingencyData.Pest.FromDate.ConvertStringToDatetime());
-                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
-                }
+            if (request.ContingencyData.Pest is not null && request.ContingencyData.Pest.IsSelect)
+            {
+                var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.PEST, request.ContingencyData.Pest.IsSelect);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Pest.FromDate, 4);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Pest.ToDate, 7, request.ContingencyData.Pest.FromDate.ConvertStringToDatetime());
+                await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+            }
 
-                if (request.ContingencyData.Radon is not null && request.ContingencyData.Radon.IsSelect)
-                {
-                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Radon, request.ContingencyData.Radon.IsSelect);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Radon.FromDate, 5);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Radon.ToDate, 8, request.ContingencyData.Radon.FromDate.ConvertStringToDatetime());
-                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
-                }
+            if (request.ContingencyData.Radon is not null && request.ContingencyData.Radon.IsSelect)
+            {
+                var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Radon, request.ContingencyData.Radon.IsSelect);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Radon.FromDate, 5);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Radon.ToDate, 8, request.ContingencyData.Radon.FromDate.ConvertStringToDatetime());
+                await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+            }
 
-                if (request.ContingencyData.Inspection is not null && request.ContingencyData.Inspection.IsSelect)
-                {
-                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Inspection, request.ContingencyData.Inspection.IsSelect);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Inspection.FromDate, 3);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Inspection.ToDate,6, request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime());
+            if (request.ContingencyData.Inspection is not null && request.ContingencyData.Inspection.IsSelect)
+            {
+                var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Inspection, request.ContingencyData.Inspection.IsSelect);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Inspection.FromDate, 3);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Inspection.ToDate, 6, request.ContingencyData.Inspection.FromDate.ConvertStringToDatetime());
 
                 await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.IsDefectAllowance, S(request.ContingencyData.Inspection.IsDefectAllowance), 0);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.DefectAllowance, S(request.ContingencyData.Inspection.DefectAllowance),0);
-                    await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
-                }
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.DefectAllowance, S(request.ContingencyData.Inspection.DefectAllowance), 0);
+                await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
+            }
 
-                if (request.ContingencyData.Mortgage is not null && request.ContingencyData.Mortgage.IsSelect)
-                {
-                    var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Mortgage, request.ContingencyData.Mortgage.IsSelect);
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Mortgage.FromDate, 11, ShiftBusinessDays(request.PSSignDate.ConvertStringToDatetime().Value, 1));
-                    await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Mortgage.ToDate, 12, ShiftBusinessDays(request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime().Value, 1));
+            if (request.ContingencyData.Mortgage is not null && request.ContingencyData.Mortgage.IsSelect)
+            {
+                var oc = await GetOrCreateAsync(ContingencyTypeKeyModel.Mortgage, request.ContingencyData.Mortgage.IsSelect);
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.FromDate, request.ContingencyData.Mortgage.FromDate, 11, ShiftBusinessDays(request.PSSignDate.ConvertStringToDatetime().Value, 1));
+                await UpsertDetailAsync(oc.Id, OfferContingencyParameterTypeKeyModel.ToDate, request.ContingencyData.Mortgage.ToDate, 12, ShiftBusinessDays(request.ContingencyData.Mortgage.FromDate.ConvertStringToDatetime().Value, 1));
 
                 await DeactivateDetailsIfNotSelectedAsync(oc.Id, oc.IsSelect);
-                }
+            }
 
-                await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
 
-                if (touchedContingencies.Count > 0)
-                    await context.OfferContingencyLogs.AddRangeAsync(
-                        OfferContingency.AddLog(touchedContingencies), cancellationToken);
+            if (touchedContingencies.Count > 0)
+                await context.OfferContingencyLogs.AddRangeAsync(
+                    OfferContingency.AddLog(touchedContingencies), cancellationToken);
 
-                if (touchedDetails.Count > 0)
-                    await context.OfferContingencyDetailLogs.AddRangeAsync(
-                        OfferContingencyDetail.AddLog(touchedDetails), cancellationToken);
+            if (touchedDetails.Count > 0)
+                await context.OfferContingencyDetailLogs.AddRangeAsync(
+                    OfferContingencyDetail.AddLog(touchedDetails), cancellationToken);
 
-                await context.SaveChangesAsync(cancellationToken);
+            await context.SaveChangesAsync(cancellationToken);
 
-                return DefaultResponse.Successful();
-         
+            return DefaultResponse.Successful();
+
         }
 
 
@@ -648,7 +648,7 @@ ActionDate = actionDate
                 .ToHashSet();
 
             var list = await context.OfferDocuments
-                .Where(a => a.OfferId == offerId && !keepIds.Contains(a.Id) && (a.TypeKey == DocumentTypeKeyModel.PreApproval || a.TypeKey == DocumentTypeKeyModel.CheckDocument ) )
+                .Where(a => a.OfferId == offerId && !keepIds.Contains(a.Id) && (a.TypeKey == DocumentTypeKeyModel.PreApproval || a.TypeKey == DocumentTypeKeyModel.CheckDocument))
                 .ToListAsync(cancellationToken);
 
             var now = DateTime.Now;
@@ -711,10 +711,10 @@ ActionDate = actionDate
             long offerId = EncryptDecryptHelper.Decrypt(data.OfferId) ?? 0;
             if (offerId == 0) return;
 
-         
-                using var scope = serviceProvider.CreateScope();
-               var dbContext = scope.ServiceProvider.GetRequiredService<IOpenRealtorContext>();
-            
+
+            using var scope = serviceProvider.CreateScope();
+            var dbContext = scope.ServiceProvider.GetRequiredService<IOpenRealtorContext>();
+
 
             var attachments = await dbContext.OfferDocuments
                 .Include(a => a.Document)
