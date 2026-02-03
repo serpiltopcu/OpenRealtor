@@ -20,10 +20,10 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
 
         private async Task<DefaultResponse<List<GetListDto>>> GetList(GetListQuery request, CancellationToken cancellationToken)
         {
-            var userInfo = await context.Users.FirstAsync(a=>a.Id == currentUserService.GetUserId(), cancellationToken);
+            var userInfo = await context.Users.FirstAsync(a => a.Id == currentUserService.GetUserId(), cancellationToken);
 
             var dto = await context.Offers
-                .Include(a=>a.CoBuyer)
+                .Include(a => a.CoBuyer)
                 .AsNoTracking()
                 .Where(a => a.CreatedByUserId == currentUserService.GetUserId() || (a.CoBuyer != null && a.CoBuyer.Email == userInfo.Email)).ToListAsync(cancellationToken);
 
@@ -43,19 +43,19 @@ namespace OpenRealtor.Application.Methods.Query.Offer.GetList
                 {
                     CreatedDate = b.CreatedDate.ConvertToSpecialFormat(),
                     Id = EncryptDecryptHelper.Encrypt(b.Id),
-                    OfferValidityDate = b.OfferValidityDate.Value.ToDateTimeOffset().ConvertToSpecialFormat(),
+                    OfferValidityDate = b.OfferValidityDate.HasValue ? b.OfferValidityDate.Value.ToDateTimeOffset().ConvertToSpecialFormat() : null,
                     PurchasePrice = b.PurchasePrice,
                     Status = offerService.GetStatus(b.StatusKey),
                     StatusKey = b.StatusKey,
                     IsDraft = b.IsDraft,
                     StatusReason = b.StatusReason,
-                    IsCoBuyer = b.CoBuyer!= null && b.CoBuyer.Email == userInfo.Email
+                    IsCoBuyer = b.CoBuyer != null && b.CoBuyer.Email == userInfo.Email
                 }).ToList()
             }).ToList();
 
             return DefaultResponse<List<GetListDto>>.Successful(model);
         }
 
-       
+
     }
 }
